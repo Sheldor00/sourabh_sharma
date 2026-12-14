@@ -1,559 +1,975 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Sourabh Sharma</title>
+    <title>Sourabh Sharma | 2D Animator, VFX & Motion Designer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="Portfolio of Sourabh Sharma — Canada-based 2D Animator, Game Visuals & VFX Specialist, and Motion Designer.">
+    <meta name="author" content="Sourabh Sharma">
 
-    <!--[if lt IE 9]>
-	<script src="js/html5shiv.js"></script>
-	<![endif]-->
-
-    <!-- CSS Files
-    ================================================== -->
-    <link rel="stylesheet" href="css/bootstrap.css" type="text/css">
-    <link rel="stylesheet" href="css/animate.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.carousel.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.theme.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.transitions.css" type="text/css">
-    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
-    <link rel="stylesheet" href="css/style.css" type="text/css">
-	<link rel="stylesheet" href="css/coloring.css" type="text/css">
-	<link rel="stylesheet" href="css/custom.css" type="text/css">
-
-    <!-- color scheme -->
-    <link rel="stylesheet" href="css/colors/blue.css" type="text/css">
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --surface: rgba(255, 255, 255, 0.04);
+            --surface-hover: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(56, 189, 248, 0.45);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Ambient Background Glows */
+        .ambient-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+        .glow-1 { top: -120px; left: -120px; background: var(--accent); }
+        .glow-2 { bottom: 10%; right: -120px; background: var(--accent-2); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Floating Liquid Glass Navbar */
+        .floating-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: calc(100% - 32px);
+            max-width: 1080px;
+            background: rgba(15, 19, 29, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .btn-cv {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #050811;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 0 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .status-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 20%, var(--accent) 65%, var(--accent-2) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #090b10;
+            padding: 13px 26px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-glass {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 13px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .btn-glass:hover {
+            background: var(--surface-hover);
+        }
+
+        .hero-reel-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #111520;
+            aspect-ratio: 4 / 4.5;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-reel-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reel-overlay-tag {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(9, 11, 16, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        /* Section Common */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-kicker {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: clamp(28px, 3.5vw, 40px);
+            letter-spacing: -0.8px;
+        }
+
+        /* Bento Grid System */
+        .bento-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+        }
+
+        .bento-card:hover {
+            border-color: var(--border-glow);
+            background: var(--surface-hover);
+            transform: translateY(-3px);
+        }
+
+        /* Experiences & Education Bento */
+        .exp-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .exp-summary { grid-column: span 12; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .exp-work { grid-column: span 7; }
+        .exp-edu { grid-column: span 5; }
+
+        .stat-pills {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 12px 18px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-pill strong {
+            display: block;
+            font-size: 22px;
+            color: var(--accent);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .stat-pill span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .timeline-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .timeline-role {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .timeline-year {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Portfolio Filter & Bento Grid */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-dark);
+            border-color: var(--text-main);
+        }
+
+        .portfolio-bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .work-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #111520;
+            aspect-ratio: 16 / 11;
+            cursor: pointer;
+        }
+
+        .work-card.featured {
+            grid-column: span 2;
+            aspect-ratio: 16 / 9;
+        }
+
+        .work-card img, .work-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .work-card:hover img, .work-card:hover video {
+            transform: scale(1.05);
+        }
+
+        .work-caption {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 11, 16, 0.9) 10%, transparent 65%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+        }
+
+        .work-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .work-caption h3 {
+            font-size: 20px;
+        }
+
+        /* Services Bento */
+        .services-bento {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Contact Bento */
+        .contact-bento {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .social-pill {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .modern-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .modern-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .modern-input:focus {
+            border-color: var(--accent);
+        }
+
+        textarea.modern-input {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #050811;
+            border: none;
+            border-radius: 14px;
+            padding: 14px 24px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.92;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .contact-bento, .services-bento, .portfolio-bento {
+                grid-template-columns: 1fr;
+            }
+            .exp-work, .exp-edu, .work-card.featured {
+                grid-column: span 1;
+            }
+            .nav-links {
+                display: none;
+            }
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
-<body id="homepage" class="homepage">
-	
-	<div id="bg-overlay"></div>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
 
-    <div id="wrapper" class="fullwidth no-padding">
-        <div id="main">
+    <!-- Floating Glass Navigation -->
+    <nav class="floating-nav">
+        <a href="#section-home" class="logo">
+            <span class="logo-dot"></span>
+            Motion Sourabh
+        </a>
 
-            <!-- TOP BAR BEGIN -->
-            <div id="top-bar" class="transparent dark">
-                <a href="index.html">
-                <div id="logo" style="background-size: cover;"> 
-                    <span style="--i:1;">M</span>
-                    <span style="--i:2;">o</span> 
-                    <span style="--i:3;">t</span> 
-                    <span style="--i:4;">i</span> 
-                    <span style="--i:5;">o</span> 
-                    <span style="--i:6;">n</span> 
-                    <span style="--i:7;">&nbsp;</span>
-                    <span style="--i:7;">S</span>
-                    <span style="--i:8;">o</span>
-                    <span style="--i:9;">u</span>
-                    <span style="--i:10;">r</span>
-                    <span style="--i:11;">a</span>
-                    <span style="--i:12;">b</span>
-                    <span style="--i:13;">h</span>
-                </div></a>
+        <ul class="nav-links">
+            <li><a href="#section-home" class="active">Home</a></li>
+            <li><a href="#section-experiences">Experience</a></li>
+            <li><a href="#section-portfolio">Portfolio</a></li>
+            <li><a href="#section-services">Services</a></li>
+            <li><a href="#section-contact">Contact</a></li>
+        </ul>
 
-                <nav>
-                    <ul id="mainmenu">
-                        <li><a href="#section-home" class="active"><span>01</span>Home</a></li>
-                        <li><a href="#section-experiences"><span>02</span>Experiences</a></li>
-                        <li><a href="#section-portfolio"><span>03</span>Portfolio</a></li>
-                        <li><a href="#section-services"><span>04</span>Services</a></li>
-<!--                        <li><a href="#section-blog"><span>06</span>Blog</a></li>-->
-                        <li><a href="#section-contact"><span>05</span>Contact</a></li>
-                    </ul>
-                </nav>
+        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="btn-cv">
+            <i class="fa fa-download"></i> Download CV
+        </a>
+    </nav>
 
-                <span id="menu-btn">
-					<span class="lt"></span>
-					<span class="lm"></span>
-					<span class="lb"></span>
-				</span>
-
-                <div id="mp-col">
-                    <a href="images/ui/2k23.pdf"  download="2k23" class="btn-download light"><span class="id-color"><i class="fa fa-file-pdf-o"></i></span>Download CV</a>
-                </div>
-
-                <div class="clearfix"></div>
-
-            </div>
-            <!-- TOP BAR CLOSE -->
-
-            <!-- CONTENT BEGIN -->
-            <div id="content"> 
-                <div class="page-deco">226-808-8770</div>    
-                <div class="social-icons-fixed">
-                    <div class="sc-inner">
-                        <a href="https://www.facebook.com/stayraw00" target="_blank"><i class="fa fa-facebook fa-lg"></i></a>
-                        <a href="https://www.instagram.com/motion_sourabh" target="_blank"><i class="fa fa-instagram fa-lg"></i></a>
-                        <a href="https://www.artstation.com/motionsourabh" target="_blank"><i class="fa fa-id-card"></i></a>
-                        <a href="https://www.linkedin.com/in/motionsourabh" target="_blank"><i class="fa fa-linkedin fa-lg"></i></a>
-                        <a href="mailto:
-sourabh.s3282@gmail.com"><i class="fa fa-envelope-o fa-lg"></i></a>
+    <!-- HERO SECTION -->
+    <header id="section-home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="status-badge">
+                        <span class="status-pulse"></span>
+                        Cambridge, ON • Available for Projects
+                    </div>
+                    <h1>
+                        Crafting <span class="gradient-text">2D Animation, Game VFX</span> & Motion Stories.
+                    </h1>
+                    <p>
+                        Hi, I'm <strong>Sourabh Sharma</strong> — a Canada-based 2D Animator and Visual Effects Specialist bringing games, digital products, and brand stories to life.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#section-portfolio" class="btn-primary">Explore Work</a>
+                        <a href="#section-contact" class="btn-glass">Let's Talk</a>
                     </div>
                 </div>
 
-                <!-- section begin -->
-                <section id="section-home" aria-label="section" class="full-height no-top no-bottom text-light" data-bgimage="url(images/background/1.jpg)">
-                    <video src="images/videos/videoplayback-3.mp4" loop muted autoplay class="banner-v"></video>
-                    <div class="overlay-bg t50">
-                        <div class="middle">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12 text-center">
-<!--                                        <p class="lead"><span class="id-color">Hi, welcome to my personal website.</span></p>-->
-                                        <div class="spacer20"></div>
-                                        <div class="h1_big">My name Sourabh Sharma, a
-                                            <br> Canada based
-                                            <div class="typed-strings">
-                                                <p>Visual Designer</p>
-                                                <p>2D Animator</p>
-                                                <p>Game Designer</p>
-                                            </div>
-                                            <div class="typed"></div>
-                                        </div>
-                                        <div class="spacer60"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="hero-reel-card">
+                    <video src="images/videos/videoplayback-3.mp4" loop muted autoplay playsinline poster="images/background/1.jpg"></video>
+                    <div class="reel-overlay-tag">
+                        <span><strong>Showreel Preview</strong></span>
+                        <span style="color: var(--accent);">2D • VFX • UI</span>
                     </div>
-
-                    <a href="#section-experiences" class="scroll-to">
-                        <span class="arrow bounce">
-							<i class="arrow_down"></i>
-                        </span>
-                    </a>
-                    <div class="sticky-bottom"><i class="arrow_down"></i></div>
-                </section>
-                <!-- section close -->
-
-
-
-                <!-- section begin -->
-                <section id="section-experiences" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <img src="images/misc/2.jpg" alt="">
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-                                    <p class="lead">
-                                       Experience in creating storyboards, videos and motion graphics for web and other platforms for 5+ years. Produced and worked on numerous digital media projects for clients around the world. Lead a small team of 2D animators and graphic designers at a startup as a motion designer and helped the company grow its business. Received a monetary prize at a film making competition and achieved top position. 
-                                    </p>
-
-                                    <div class="spacer30"></div>
-
-                                    <div class="de_tab tab_style_2">
-                                        <ul class="de_nav">
-                                            <li class="active">
-                                                <span>Works</span>
-                                            </li>
-                                            <li>
-                                                <span>Education</span>
-                                            </li>
-                                        </ul>
-
-                                        <div class="de_tab_content text-left">
-
-                                            <div class="tab_single_content">
-                                                <div class="exp-box">
-                                                    <h5>2021 - 2022</h5>
-                                                    <h4>Team Lead at Adhyay Studio</h4> 
-                                                </div>
-                                                <div class="exp-box">
-                                                    <h5>2018 - 2021</h5>
-                                                    <h4>2D Animator at Big Bee Studios</h4> 
-                                                </div>
-                                                <div class="exp-box">
-                                                    <h5>2018</h5>
-                                                    <h4>Motion Designer at Armaan Production</h4>  
-                                                </div>
-                                                  <div class="exp-box">
-                                                    <h5>2017 - 2018  </h5>
-                                                    <h4>Animator, Graphic Designer at PurplePink Studios</h4> 
-                                                </div>
-                                            </div>
-
-                                            <div class="tab_single_content">
-						    <div class="exp-box">
-                                                    <h5>2022 - Now  </h5>
-                                                    <h4>Virtual Reality Production, Conestoga Colleges</h4> 
-                                                </div> 
-                                                     <div class="exp-box">
-                                                    <h5>2014 - 2017  </h5>
-                                                    <h4>Bachelor of Animation & Multimedia, CHANDIGARH UNIVERSITY</h4> 
-                                                </div>  
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </section>
-                <!-- section close -->
-
-                <!-- section begin -->
-                <section id="section-portfolio" aria-label="section-portfolio" class="fluid overwidth">
-                    <div class="container-fluid">
-                        <div id="album-carousel-2" class="owl-carousel owl-theme">
-                            <div class="carousel-item click" data-bgimage="url(images/ui/img-1.jpg)" data-url="">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>London Sky</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/ui/img-2.jpg)" data-url="images/ui/img-2.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Brave Tidet</h2>
-                                           
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/videos/video_cas.mp4)" data-url="images/videos/video_cas.mp4">  
-                                <video src="images/videos/video_cas.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Visual Advertisment</h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="carousel-item click" data-bgimage="url(images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg)" data-url="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Game UI Panel</h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/ui/Santa-Delivers.jpg)" data-url="images/ui/Santa-Delivers.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Game Design</h2>
-                                            
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="carousel-item click" data-bgimage="url(images/videos/rainanimate.mp4)" data-url="images/videos/rainanimate.mp4">  
-                                <video src="images/videos/rainanimate.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Yellow Umbrella</h2>
-                                         
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="carousel-item click video-cstm" data-bgimage="url(images/videos/video-1.mp4)" data-url="images/videos/video-1.mp4">
-                                <video src="images/videos/video-1.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Social Media Influencer </h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            
-                        </div>
-                    </div>
-					
-					<div class="pf-nav left"><i class="arrow_left"></i></div>
-					<div class="pf-nav right"><i class="arrow_right"></i></div>
-                </section>
-                <!-- section close -->
-
-                <!-- section begin
-                <section id="section-blog" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <img src="images/misc/3.jpg" alt="">
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">28</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">The Best Website Design of 2020</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">26</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">Make Better User Interface</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">24</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">The Importance Of Web Design</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">22</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">10 Web Design Tips From Experts</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">18</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">Make Responsive Website Layouts</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </section> -->
-                <!-- section close -->
-                                <!-- section begin -->
-                                <section id="section-services" class="fluid">
-                                    <div class="container-fluid">
-                                        <div class="row-fluid table">
-                                            <div class="col-md-6 va-top">
-                                                <div class="img-fx">
-                <!--                                    <img src="images/misc/1.jpg" alt="">-->   
-                                                        <video src="images/misc/video-left.mp4" loop muted autoplay class="video-left-section"></video>
-                                                    <div class="img-url"></div>
-                                                </div>
-                                            </div>
-                
-                                            <div class="col-md-6">
-                                                <div class="content-wrap">
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_lightbulb id-color"></i>
-                                                                <h3>Visual Designer</h3> 
-                                                            </div>
-                                                            <i class="big icon_lightbulb id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_flowchart_alt id-color"></i>
-                                                                <h3>2D Animator</h3> 
-                                                            </div>
-                                                            <i class="big icon_flowchart_alt id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_cogs id-color"></i>
-                                                                <h3>Game Designer</h3> 
-                                                            </div>
-                                                            <i class="big icon_cogs id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                </div>
-                                            </div>
-                
-                                            <div class="clearfix"></div>
-                                        </div>
-                                    </div>
-                                </section>
-                                <!-- section close -->
-
-                
-
-                <!-- section begin -->
-                <section id="section-contact" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <video src="images/videos/contact.mp4" alt="" loop muted autoplay />
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-                                    <div class="in-box">
-                                        <ul class="data">
-                                            <li>
-                                                <div>E-mail</div>
-                                                <div>sourabh.s3282@gmail.com</div>
-                                            </li>
-                                            <li>
-                                                <div>Phone</div>
-                                                <div> 226-808-8770 </div> 
-                                            </li>
-                                            <li>
-                                                <div>Artstation</div>
-                                                <div>www.artstation.com/motionsourabh</div>
-                                            </li>
-                                            <li>
-                                                <div>Address</div>
-                                                <div>Cambridge-ON-Canada</div>
-                                            </li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="spacer60"></div>
-
-                                    <h3>Send message</h3>
-                                    <div class="spacer20"></div>
-                                    <form name="contactForm" id='contact_form' class="form-transparent" method="post" action='email.php'>
-
-                                        <div class="field-set">
-                                            <input type='text' name='name' id='name' class="form-control" placeholder="Your Name">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <input type='text' name='email' id='email' class="form-control" placeholder="Your Email">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <input type='text' name='phone' id='phone' class="form-control" placeholder="Your Phone">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <textarea name='message' id='message' class="form-control" placeholder="Your Message"></textarea>
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div id='submit'>
-                                            <input type='submit' id='send_message' value='Send' class="btn btn-custom">
-                                        </div>
-                                        <div id='mail_success' class='success'>Your message has been sent successfully.
-                                        </div>
-                                        <div id='mail_fail' class='error'>Sorry, error occured this time sending your message.</div>
-
-                                    </form>
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </section>
-                <!-- section close -->
-
-            </div>
-            <!-- CONTENT CLOSE -->
-
-        </div>
-
-        <div id="preloader">
-            <div class="s1">
-                <span></span>
-                <span></span>
+                </div>
             </div>
         </div>
-    </div>
+    </header>
 
-    <!-- Javascript Files
-    ================================================== -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.isotope.min.js"></script>
-    <script src="js/easing.js"></script>
-    <script src="js/owl.carousel.js"></script>
-    <script src="js/jquery.countTo.js"></script>
-    <script src="js/validation.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/enquire.min.js"></script>
-    <script src="js/jquery.stellar.min.js"></script>
-    <script src="js/jquery.plugin.js"></script>
-    <script src="js/jquery.scrollTo.min.js"></script>
-    <script src="js/typed.js"></script>
-    <script src="js/typed-custom.js"></script>
-    <script src="js/designesia.js"></script>
+    <!-- EXPERIENCE & EDUCATION BENTO -->
+    <section id="section-experiences">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Background</span>
+                    <h2 class="section-title">Experience & Education</h2>
+                </div>
+            </div>
 
+            <div class="exp-bento-grid">
+                <div class="bento-card exp-summary">
+                    <p style="max-width: 650px; color: var(--text-muted);">
+                        5+ years of experience creating game animations, visual effects, storyboards, and motion graphics for global clients. Former Game Art Team Lead and 1st-place filmmaking competition winner.
+                    </p>
+                    <div class="stat-pills">
+                        <div class="stat-pill">
+                            <strong>5+</strong>
+                            <span>Years Exp.</span>
+                        </div>
+                        <div class="stat-pill">
+                            <strong>1st</strong>
+                            <span>Film Award</span>
+                        </div>
+                        <div class="stat-pill">
+                            <strong>Global</strong>
+                            <span>Clients</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-card exp-work">
+                    <h3 style="margin-bottom: 14px;">Work History</h3>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">Team Lead — Game Art & Animation</div>
+                            <div class="timeline-company">Adhyay Studios</div>
+                        </div>
+                        <span class="timeline-year">2021 – 2022</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">2D Animator</div>
+                            <div class="timeline-company">Big Bee Studios</div>
+                        </div>
+                        <span class="timeline-year">2018 – 2021</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">Motion Designer</div>
+                            <div class="timeline-company">Armaan Production</div>
+                        </div>
+                        <span class="timeline-year">2018</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">Animator & Graphic Designer</div>
+                            <div class="timeline-company">PurplePink Studios</div>
+                        </div>
+                        <span class="timeline-year">2017 – 2018</span>
+                    </div>
+                </div>
+
+                <div class="bento-card exp-edu">
+                    <h3 style="margin-bottom: 14px;">Education</h3>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">Virtual Reality Production</div>
+                            <div class="timeline-company">Conestoga College, Canada</div>
+                        </div>
+                        <span class="timeline-year">2022 – Present</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-role">B.Sc. Animation & Multimedia</div>
+                            <div class="timeline-company">Chandigarh University</div>
+                        </div>
+                        <span class="timeline-year">2014 – 2017</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO BENTO -->
+    <section id="section-portfolio">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Selected Works</span>
+                    <h2 class="section-title">Featured Portfolio</h2>
+                </div>
+
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="motion">Animation & Video</button>
+                    <button class="filter-btn" data-filter="game">Game UI & Art</button>
+                </div>
+            </div>
+
+            <div class="portfolio-bento">
+                <div class="work-card featured" data-category="motion">
+                    <video src="images/videos/video_cas.mp4" loop muted autoplay playsinline></video>
+                    <div class="work-caption">
+                        <span class="work-tag">Motion & Commercial</span>
+                        <h3>Visual Advertisement</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="game">
+                    <img src="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg" alt="Game UI Panel">
+                    <div class="work-caption">
+                        <span class="work-tag">Game Interface</span>
+                        <h3>Game UI Panel</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="motion">
+                    <video src="images/videos/rainanimate.mp4" loop muted autoplay playsinline></video>
+                    <div class="work-caption">
+                        <span class="work-tag">2D Animation</span>
+                        <h3>Yellow Umbrella</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="game">
+                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers Game Art">
+                    <div class="work-caption">
+                        <span class="work-tag">Game Visuals</span>
+                        <h3>Santa Delivers</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="motion">
+                    <video src="images/videos/video-1.mp4" loop muted autoplay playsinline></video>
+                    <div class="work-caption">
+                        <span class="work-tag">Social Media Motion</span>
+                        <h3>Influencer Reel</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="game">
+                    <img src="images/ui/img-1.jpg" alt="London Sky">
+                    <div class="work-caption">
+                        <span class="work-tag">Visual Design</span>
+                        <h3>London Sky</h3>
+                    </div>
+                </div>
+
+                <div class="work-card" data-category="game">
+                    <img src="images/ui/img-2.jpg" alt="Brave Tide">
+                    <div class="work-caption">
+                        <span class="work-tag">Concept & Layout</span>
+                        <h3>Brave Tide</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES BENTO -->
+    <section id="section-services">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">What I Do</span>
+                    <h2 class="section-title">Services & Expertise</h2>
+                </div>
+            </div>
+
+            <div class="services-bento">
+                <div class="bento-card service-card">
+                    <div class="service-icon"><i class="fa fa-film"></i></div>
+                    <h3>2D Animation & Game VFX</h3>
+                    <p>Smooth character animations, dynamic visual effects, and frame-accurate motion built for mobile and PC games.</p>
+                </div>
+
+                <div class="bento-card service-card">
+                    <div class="service-icon"><i class="fa fa-magic"></i></div>
+                    <h3>Motion Graphics & Ads</h3>
+                    <p>High-impact promotional videos, social media reels, and clean visual storytelling tailored for digital platforms.</p>
+                </div>
+
+                <div class="bento-card service-card">
+                    <div class="service-icon"><i class="fa fa-gamepad"></i></div>
+                    <h3>Game UI & Visual Layouts</h3>
+                    <p>Polished game screens, HUD elements, and cohesive visual assets designed for clarity and player engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT BENTO -->
+    <section id="section-contact">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Get In Touch</span>
+                    <h2 class="section-title">Start a Project</h2>
+                </div>
+            </div>
+
+            <div class="contact-bento">
+                <div class="bento-card">
+                    <h3 style="margin-bottom: 10px;">Contact Information</h3>
+                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">
+                        Reach out for freelance animation, game VFX, or studio collaborations.
+                    </p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa fa-envelope-o"></i></div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Email</div>
+                            <div>sourabh.s3282@gmail.com</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa fa-phone"></i></div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Phone</div>
+                            <div>226-808-8770</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa fa-map-marker"></i></div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Location</div>
+                            <div>Cambridge, ON, Canada</div>
+                        </div>
+                    </div>
+
+                    <div class="social-row">
+                        <a href="https://www.artstation.com/motionsourabh" target="_blank" class="social-pill" aria-label="ArtStation"><i class="fa fa-id-card"></i></a>
+                        <a href="https://www.linkedin.com/in/motionsourabh" target="_blank" class="social-pill" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                        <a href="https://www.instagram.com/motion_sourabh" target="_blank" class="social-pill" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/stayraw00" target="_blank" class="social-pill" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <div class="bento-card">
+                    <h3 style="margin-bottom: 18px;">Send a Direct Message</h3>
+                    <form name="contactForm" id="contact_form" class="modern-form" method="post" action="email.php">
+                        <div class="form-row-2">
+                            <input type="text" name="name" id="name" class="modern-input" placeholder="Your Name" required>
+                            <input type="email" name="email" id="email" class="modern-input" placeholder="Your Email" required>
+                        </div>
+                        <input type="text" name="phone" id="phone" class="modern-input" placeholder="Phone Number (Optional)">
+                        <textarea name="message" id="message" class="modern-input" placeholder="Tell me about your project..." required></textarea>
+                        <button type="submit" id="send_message" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 Sourabh Sharma (Motion Sourabh). All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Lightweight Vanilla JS for Portfolio Filtering -->
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const workCards = document.querySelectorAll('.work-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                workCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 
-</html> eh code ae mai kuch images v remove krniya ohdi place te manu video chahdi ae
+</html>
