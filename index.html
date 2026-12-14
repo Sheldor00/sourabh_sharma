@@ -192,7 +192,7 @@
             box-shadow: 0 0 24px rgba(255, 212, 0, 0.45);
         }
 
-        /* HERO STAGE WITH GEOMETRIC HUD ANIMATION */
+        /* HERO STAGE: CENTRE GEOMETRIC HUD WHILE VIDEO LOADS -> BG VIDEO WHEN PLAYING */
         .hero-stage {
             position: relative;
             width: 100%;
@@ -203,11 +203,29 @@
             display: flex;
             align-items: flex-end;
             padding-bottom: 52px;
-            cursor: pointer;
+            background-color: var(--bg-void);
             background-image:
                 linear-gradient(rgba(255, 212, 0, 0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(255, 212, 0, 0.04) 1px, transparent 1px);
             background-size: 48px 48px;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+            pointer-events: none;
+        }
+
+        .hero-stage.video-active .hero-bg-video {
+            opacity: 1;
         }
 
         /* Pure Code Centre Geometric HUD Canvas */
@@ -219,7 +237,13 @@
             width: min(460px, 86vw);
             height: min(460px, 86vw);
             z-index: 1;
+            opacity: 1;
+            transition: opacity 0.55s ease;
             pointer-events: none;
+        }
+
+        .hero-stage.video-active #heroHudCanvas {
+            opacity: 0;
         }
 
         .hero-fx-overlay {
@@ -228,8 +252,8 @@
             z-index: 2;
             pointer-events: none;
             background:
-                radial-gradient(circle at 50% 42%, rgba(255, 212, 0, 0.08) 0%, transparent 52%),
-                linear-gradient(to top, rgba(13, 13, 16, 0.96) 6%, rgba(13, 13, 16, 0.2) 55%, rgba(13, 13, 16, 0.55) 100%);
+                radial-gradient(circle at 50% 42%, rgba(255, 212, 0, 0.06) 0%, transparent 55%),
+                linear-gradient(to top, rgba(13, 13, 16, 0.96) 6%, rgba(13, 13, 16, 0.22) 55%, rgba(13, 13, 16, 0.52) 100%);
         }
 
         .hud-corner {
@@ -251,7 +275,6 @@
             position: relative;
             z-index: 4;
             width: 100%;
-            cursor: default;
         }
 
         .hero-flex {
@@ -1071,8 +1094,12 @@
         </a>
     </header>
 
-    <!-- HERO STAGE WITH CENTRE GEOMETRIC HUD ANIMATION (CLICK STAGE TO PLAY SHOWREEL) -->
-    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0;" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Hero Showreel')">
+    <!-- HERO STAGE: GEOMETRIC HUD RUNS UNTIL GAME TITLE VIDEO PLAYS IN BACKGROUND -->
+    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0;">
+        <video id="heroBgVideo" class="hero-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+            <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
+        </video>
+
         <canvas id="heroHudCanvas"></canvas>
         <div class="hero-fx-overlay"></div>
 
@@ -1081,7 +1108,7 @@
         <div class="hud-corner bl"></div>
         <div class="hud-corner br"></div>
 
-        <div class="container hero-inner" onclick="event.stopPropagation()">
+        <div class="container hero-inner">
             <div class="hero-flex">
                 <div>
                     <div class="hero-tag">Cambridge, ON // Game VFX &amp; Motion Artist</div>
@@ -1572,15 +1599,45 @@
     </div>
 
     <script>
-        // 1. Low-Memory Centre Geometric HUD Animation
-        (function initCentreHud() {
+        // 1. Hero Background Video + Centre Geometric HUD Handshake
+        (function initHeroVideoAndHud() {
+            const heroStage = document.getElementById('section-home');
+            const heroVideo = document.getElementById('heroBgVideo');
             const hudCanvas = document.getElementById('heroHudCanvas');
-            if (!hudCanvas) return;
+            if (!heroStage || !heroVideo || !hudCanvas) return;
+
             const hctx = hudCanvas.getContext('2d');
             let size = 440;
             let dpr = 1;
             let angle = 0;
-            let animId = null;
+            let isVideoPlaying = false;
+
+            function syncVideoState() {
+                const playing = !heroVideo.paused && !heroVideo.ended && heroVideo.readyState >= 2;
+                isVideoPlaying = playing;
+                heroStage.classList.toggle('video-active', playing);
+            }
+
+            heroVideo.addEventListener('playing', syncVideoState);
+            heroVideo.addEventListener('canplay', () => {
+                heroVideo.play().then(syncVideoState).catch(syncVideoState);
+            });
+            heroVideo.addEventListener('pause', syncVideoState);
+            heroVideo.addEventListener('error', () => {
+                isVideoPlaying = false;
+                heroStage.classList.remove('video-active');
+            });
+
+            // Attempt initial play cleanly
+            heroVideo.play().then(syncVideoState).catch(syncVideoState);
+
+            // If browser blocks autoplay until first touch/click, start video on first interaction
+            function unlockVideoOnGesture() {
+                if (heroVideo.paused) {
+                    heroVideo.play().then(syncVideoState).catch(() => {});
+                }
+            }
+            window.addEventListener('pointerdown', unlockVideoOnGesture, { once: true, passive: true });
 
             function setupHud() {
                 const rect = hudCanvas.getBoundingClientRect();
@@ -1606,95 +1663,92 @@
             }
 
             function renderHud() {
-                if (document.hidden) {
-                    animId = requestAnimationFrame(renderHud);
-                    return;
-                }
+                if (!document.hidden && !isVideoPlaying) {
+                    hctx.clearRect(0, 0, size, size);
+                    const cx = size / 2;
+                    const cy = size / 2;
+                    const R = size * 0.42;
 
-                hctx.clearRect(0, 0, size, size);
-                const cx = size / 2;
-                const cy = size / 2;
-                const R = size * 0.42;
-
-                // Crosshairs
-                hctx.strokeStyle = 'rgba(255, 212, 0, 0.16)';
-                hctx.lineWidth = 1;
-                hctx.beginPath();
-                hctx.moveTo(cx - R * 1.12, cy);
-                hctx.lineTo(cx + R * 1.12, cy);
-                hctx.moveTo(cx, cy - R * 1.12);
-                hctx.lineTo(cx, cy + R * 1.12);
-                hctx.stroke();
-
-                // Outer tick ring
-                hctx.save();
-                hctx.translate(cx, cy);
-                hctx.rotate(angle * 0.35);
-                const ticks = 60;
-                for (let i = 0; i < ticks; i++) {
-                    const a = (i * Math.PI * 2) / ticks;
-                    const inner = i % 5 === 0 ? R * 0.91 : R * 0.95;
+                    // Crosshairs
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.16)';
+                    hctx.lineWidth = 1;
                     hctx.beginPath();
-                    hctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
-                    hctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
-                    hctx.strokeStyle = i % 5 === 0 ? 'rgba(255, 212, 0, 0.7)' : 'rgba(255, 212, 0, 0.25)';
-                    hctx.lineWidth = i % 5 === 0 ? 1.5 : 1;
+                    hctx.moveTo(cx - R * 1.12, cy);
+                    hctx.lineTo(cx + R * 1.12, cy);
+                    hctx.moveTo(cx, cy - R * 1.12);
+                    hctx.lineTo(cx, cy + R * 1.12);
                     hctx.stroke();
-                }
-                hctx.restore();
 
-                // Rotating segmented arcs
-                hctx.lineWidth = 3;
-                hctx.strokeStyle = 'rgba(255, 212, 0, 0.78)';
-                for (let i = 0; i < 3; i++) {
-                    const start = angle * 0.9 + (i * Math.PI * 2) / 3;
+                    // Outer tick ring
+                    hctx.save();
+                    hctx.translate(cx, cy);
+                    hctx.rotate(angle * 0.35);
+                    const ticks = 60;
+                    for (let i = 0; i < ticks; i++) {
+                        const a = (i * Math.PI * 2) / ticks;
+                        const inner = i % 5 === 0 ? R * 0.91 : R * 0.95;
+                        hctx.beginPath();
+                        hctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+                        hctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+                        hctx.strokeStyle = i % 5 === 0 ? 'rgba(255, 212, 0, 0.7)' : 'rgba(255, 212, 0, 0.25)';
+                        hctx.lineWidth = i % 5 === 0 ? 1.5 : 1;
+                        hctx.stroke();
+                    }
+                    hctx.restore();
+
+                    // Rotating segmented arcs
+                    hctx.lineWidth = 3;
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.78)';
+                    for (let i = 0; i < 3; i++) {
+                        const start = angle * 0.9 + (i * Math.PI * 2) / 3;
+                        hctx.beginPath();
+                        hctx.arc(cx, cy, R * 0.78, start, start + Math.PI * 0.42);
+                        hctx.stroke();
+                    }
+
+                    // Counter-rotating amber ring
+                    hctx.lineWidth = 1.6;
+                    hctx.strokeStyle = 'rgba(255, 158, 0, 0.65)';
+                    for (let i = 0; i < 4; i++) {
+                        const start = -angle * 1.25 + (i * Math.PI) / 2;
+                        hctx.beginPath();
+                        hctx.arc(cx, cy, R * 0.63, start, start + 0.55);
+                        hctx.stroke();
+                    }
+
+                    // Rotating HUD Polygons
+                    hctx.lineWidth = 1.4;
+                    hctx.strokeStyle = 'rgba(255, 240, 140, 0.75)';
+                    drawPolygon(cx, cy, R * 0.48, 5, angle * 1.1);
+                    hctx.strokeStyle = 'rgba(255, 180, 0, 0.55)';
+                    drawPolygon(cx, cy, R * 0.48, 5, -angle * 1.1 + Math.PI / 5);
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.85)';
+                    drawPolygon(cx, cy, R * 0.31, 3, angle * 1.8);
+
+                    // Orbiting energy node
+                    const orbX = cx + Math.cos(angle * 2.2) * (R * 0.63);
+                    const orbY = cy + Math.sin(angle * 2.2) * (R * 0.63);
                     hctx.beginPath();
-                    hctx.arc(cx, cy, R * 0.78, start, start + Math.PI * 0.42);
-                    hctx.stroke();
-                }
+                    hctx.arc(orbX, orbY, 3.5, 0, Math.PI * 2);
+                    hctx.fillStyle = '#fff394';
+                    hctx.fill();
 
-                // Counter-rotating amber ring
-                hctx.lineWidth = 1.6;
-                hctx.strokeStyle = 'rgba(255, 158, 0, 0.65)';
-                for (let i = 0; i < 4; i++) {
-                    const start = -angle * 1.25 + (i * Math.PI) / 2;
+                    // Pulsing Core
+                    const pulse = 1 + Math.sin(angle * 4) * 0.14;
                     hctx.beginPath();
-                    hctx.arc(cx, cy, R * 0.63, start, start + 0.55);
+                    hctx.arc(cx, cy, R * 0.11 * pulse, 0, Math.PI * 2);
+                    hctx.strokeStyle = '#ffd400';
+                    hctx.lineWidth = 2;
                     hctx.stroke();
+
+                    hctx.beginPath();
+                    hctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                    hctx.fillStyle = '#ffd400';
+                    hctx.fill();
+
+                    angle += 0.012;
                 }
-
-                // Rotating Sacred/HUD Polygons
-                hctx.lineWidth = 1.4;
-                hctx.strokeStyle = 'rgba(255, 240, 140, 0.75)';
-                drawPolygon(cx, cy, R * 0.48, 5, angle * 1.1);
-                hctx.strokeStyle = 'rgba(255, 180, 0, 0.55)';
-                drawPolygon(cx, cy, R * 0.48, 5, -angle * 1.1 + Math.PI / 5);
-                hctx.strokeStyle = 'rgba(255, 212, 0, 0.85)';
-                drawPolygon(cx, cy, R * 0.31, 3, angle * 1.8);
-
-                // Orbiting energy node
-                const orbX = cx + Math.cos(angle * 2.2) * (R * 0.63);
-                const orbY = cy + Math.sin(angle * 2.2) * (R * 0.63);
-                hctx.beginPath();
-                hctx.arc(orbX, orbY, 3.5, 0, Math.PI * 2);
-                hctx.fillStyle = '#fff394';
-                hctx.fill();
-
-                // Pulsing Core
-                const pulse = 1 + Math.sin(angle * 4) * 0.14;
-                hctx.beginPath();
-                hctx.arc(cx, cy, R * 0.11 * pulse, 0, Math.PI * 2);
-                hctx.strokeStyle = '#ffd400';
-                hctx.lineWidth = 2;
-                hctx.stroke();
-
-                hctx.beginPath();
-                hctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
-                hctx.fillStyle = '#ffd400';
-                hctx.fill();
-
-                angle += 0.012;
-                animId = requestAnimationFrame(renderHud);
+                requestAnimationFrame(renderHud);
             }
 
             renderHud();
