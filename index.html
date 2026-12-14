@@ -3,27 +3,30 @@
 
 <head>
     <meta charset="utf-8">
-    <title>SOURABH SHARMA // 2D Animator & Game VFX Artist</title>
+    <title>SOURABH SHARMA // 2D Animator &amp; Game VFX Artist</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Sourabh Sharma — Canada-based 2D Animator, Game VFX Artist, and Motion Designer.">
     <meta name="author" content="Sourabh Sharma">
 
-    <!-- Gaming & VFX Studio Typography -->
+    <!-- Angular / Gaming & VFX Studio Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik+Glitch&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
         :root {
-            --bg-void: #050608;
-            --bg-panel: #0b0d13;
-            --bg-card: #10131c;
-            --border-dim: rgba(255, 255, 255, 0.09);
-            --neon-lime: #b8ff2c;
-            --neon-cyan: #00e5ff;
-            --text-main: #f3f5f8;
-            --text-dim: #8b94a5;
+            --bg-void: #0d0d10;
+            --bg-panel: #1a1a1d;
+            --bg-card: #151519;
+            --border-dim: rgba(255, 255, 255, 0.1);
+            --accent-crimson: #c3073f;
+            --accent-magenta: #950740;
+            --accent-maroon: #6f2232;
+            --accent-slate: #4e4e50;
+            --text-main: #f5f3f5;
+            --text-dim: #9a98a0;
+            --font-display: 'Rubik Glitch', 'Orbitron', sans-serif;
             --font-hud: 'Orbitron', sans-serif;
             --font-body: 'Rajdhani', sans-serif;
             --font-code: 'JetBrains Mono', monospace;
@@ -81,20 +84,20 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            background: rgba(5, 6, 8, 0.82);
+            background: rgba(26, 26, 29, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-dim);
         }
 
-        /* Animated MOTION SOURABH Logo */
+        /* Animated MOTION SOURABH Logo (Bright White + Sweep) */
         .logo-mark {
             position: relative;
             font-family: var(--font-hud);
             font-weight: 800;
             font-size: 18px;
             letter-spacing: 1px;
-            color: var(--text-main);
+            color: #ffffff;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -106,11 +109,13 @@
 
         .logo-text-anim {
             position: relative;
-            background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, var(--neon-cyan) 50%, var(--neon-lime) 55%, #ffffff 65%, #ffffff 100%);
+            color: #ffffff;
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 38%, #ff6b95 50%, #ff2a6d 54%, #ffffff 66%, #ffffff 100%);
             background-size: 250% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
             animation: logoSweep 5s linear infinite;
         }
 
@@ -123,9 +128,9 @@
             font-family: var(--font-code);
             font-size: 10px;
             padding: 3px 8px;
-            background: rgba(184, 255, 44, 0.14);
-            border: 1px solid var(--neon-lime);
-            color: var(--neon-lime);
+            background: rgba(195, 7, 63, 0.18);
+            border: 1px solid var(--accent-crimson);
+            color: #ff6b95;
             clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
             animation: chipPulse 2.4s ease-in-out infinite;
             transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
@@ -133,18 +138,18 @@
 
         .logo-mark:hover .logo-chip {
             transform: translateX(2px) scale(1.05);
-            background: var(--neon-lime);
-            color: #050608;
+            background: var(--accent-crimson);
+            color: #ffffff;
         }
 
         @keyframes chipPulse {
             0%, 100% {
-                box-shadow: 0 0 0 rgba(184, 255, 44, 0);
-                border-color: var(--neon-lime);
+                box-shadow: 0 0 0 rgba(195, 7, 63, 0);
+                border-color: var(--accent-crimson);
             }
             50% {
-                box-shadow: 0 0 12px rgba(184, 255, 44, 0.45);
-                border-color: var(--neon-cyan);
+                box-shadow: 0 0 12px rgba(195, 7, 63, 0.55);
+                border-color: #ff6b95;
             }
         }
 
@@ -165,7 +170,7 @@
         }
 
         .nav-links a:hover, .nav-links a.active {
-            color: var(--neon-lime);
+            color: #ff6b95;
         }
 
         .cv-btn {
@@ -174,20 +179,21 @@
             font-weight: 700;
             letter-spacing: 0.8px;
             padding: 10px 18px;
-            background: var(--neon-lime);
-            color: #050608;
+            background: var(--accent-crimson);
+            color: #ffffff;
             text-decoration: none;
             white-space: nowrap;
             clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
         .cv-btn:hover {
+            background: var(--accent-magenta);
             transform: translateY(-2px);
-            box-shadow: 0 0 24px rgba(184, 255, 44, 0.45);
+            box-shadow: 0 0 24px rgba(195, 7, 63, 0.45);
         }
 
-        /* FULL-SCREEN HERO VIDEO */
+        /* STILL HERO STAGE (PLAYS ON CLICK) */
         .hero-stage {
             position: relative;
             width: 100%;
@@ -198,6 +204,7 @@
             display: flex;
             align-items: flex-end;
             padding-bottom: 56px;
+            cursor: pointer;
         }
 
         .hero-bg-video {
@@ -218,17 +225,17 @@
             z-index: 1;
             pointer-events: none;
             background:
-                linear-gradient(to top, rgba(5, 6, 8, 0.92) 4%, rgba(5, 6, 8, 0.25) 45%, rgba(5, 6, 8, 0.45) 100%);
+                linear-gradient(to top, rgba(13, 13, 16, 0.94) 4%, rgba(26, 26, 29, 0.28) 48%, rgba(13, 13, 16, 0.5) 100%);
         }
 
         .hud-corner {
             position: absolute;
             width: 24px;
             height: 24px;
-            border-color: var(--neon-cyan);
+            border-color: var(--accent-crimson);
             border-style: solid;
             z-index: 2;
-            opacity: 0.65;
+            opacity: 0.75;
             pointer-events: none;
         }
         .tl { top: 82px; left: 24px; border-width: 2px 0 0 2px; }
@@ -240,6 +247,7 @@
             position: relative;
             z-index: 3;
             width: 100%;
+            cursor: default;
         }
 
         .hero-flex {
@@ -255,7 +263,7 @@
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: var(--neon-cyan);
+            color: #ff6b95;
             margin-bottom: 10px;
             display: inline-flex;
             align-items: center;
@@ -266,8 +274,8 @@
             content: "";
             width: 8px;
             height: 8px;
-            background: var(--neon-lime);
-            box-shadow: 0 0 10px var(--neon-lime);
+            background: var(--accent-crimson);
+            box-shadow: 0 0 10px var(--accent-crimson);
             animation: blinkDot 1.4s steps(2, start) infinite;
         }
 
@@ -275,12 +283,13 @@
             50% { opacity: 0.25; }
         }
 
-        /* Animated Main Title Screen */
+        /* Animated Angular Main Title Screen */
         .hero-heading {
-            font-size: clamp(30px, 5.4vw, 74px);
-            font-weight: 900;
-            line-height: 0.98;
-            letter-spacing: -0.8px;
+            font-family: var(--font-display);
+            font-size: clamp(28px, 5vw, 68px);
+            font-weight: 400;
+            line-height: 1.04;
+            letter-spacing: 0.5px;
             margin-bottom: 14px;
             animation: titleBoot 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
@@ -288,7 +297,7 @@
         @keyframes titleBoot {
             0% {
                 opacity: 0;
-                transform: translateY(24px) skewX(-4deg);
+                transform: translateY(24px) skewX(-6deg);
                 filter: blur(6px);
             }
             100% {
@@ -301,8 +310,8 @@
         .hero-heading .accent {
             position: relative;
             display: inline-block;
-            color: var(--neon-lime);
-            text-shadow: 0 0 24px rgba(184, 255, 44, 0.3);
+            color: var(--accent-crimson);
+            text-shadow: 0 0 24px rgba(195, 7, 63, 0.45);
             animation: vfxGlowPulse 3.2s ease-in-out infinite;
         }
 
@@ -319,23 +328,23 @@
         }
 
         .hero-heading .accent::before {
-            color: var(--neon-cyan);
+            color: #ff6b95;
             z-index: -1;
             animation: glitchCyan 6s infinite;
         }
 
         .hero-heading .accent::after {
-            color: #ff2a6d;
+            color: var(--accent-maroon);
             z-index: -1;
             animation: glitchRed 6s infinite;
         }
 
         @keyframes vfxGlowPulse {
             0%, 100% {
-                text-shadow: 0 0 20px rgba(184, 255, 44, 0.25), 0 0 40px rgba(0, 229, 255, 0.08);
+                text-shadow: 0 0 18px rgba(195, 7, 63, 0.35), 0 0 36px rgba(149, 7, 64, 0.2);
             }
             50% {
-                text-shadow: 0 0 32px rgba(184, 255, 44, 0.55), 0 0 55px rgba(0, 229, 255, 0.22);
+                text-shadow: 0 0 30px rgba(195, 7, 63, 0.7), 0 0 50px rgba(255, 107, 149, 0.3);
             }
         }
 
@@ -356,7 +365,7 @@
         .hero-desc {
             max-width: 540px;
             font-size: 16px;
-            color: #dde3ec;
+            color: #e4e1e6;
             margin-bottom: 22px;
             font-weight: 500;
         }
@@ -373,15 +382,15 @@
             font-weight: 700;
             letter-spacing: 1px;
             padding: 13px 22px;
-            background: var(--neon-lime);
-            color: #050608;
+            background: var(--accent-crimson);
+            color: #ffffff;
             text-decoration: none;
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .btn-cyber:hover {
-            background: #ffffff;
+            background: var(--accent-magenta);
             transform: translateY(-2px);
         }
 
@@ -391,16 +400,16 @@
             font-weight: 700;
             letter-spacing: 1px;
             padding: 13px 20px;
-            background: rgba(16, 19, 28, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(26, 26, 29, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             color: var(--text-main);
             text-decoration: none;
             transition: border-color 0.2s ease, color 0.2s ease;
         }
 
         .btn-ghost:hover {
-            border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
+            border-color: var(--accent-crimson);
+            color: #ff6b95;
         }
 
         .yt-reels-box {
@@ -414,9 +423,9 @@
             align-items: center;
             gap: 12px;
             padding: 12px 18px;
-            background: rgba(11, 13, 19, 0.85);
+            background: rgba(26, 26, 29, 0.88);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 229, 255, 0.35);
+            border: 1px solid rgba(195, 7, 63, 0.45);
             text-decoration: none;
             color: var(--text-main);
             clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -425,13 +434,13 @@
 
         .yt-reel-link:hover {
             transform: translateX(-4px);
-            border-color: var(--neon-lime);
+            border-color: #ff6b95;
         }
 
         .yt-icon {
             width: 36px;
             height: 36px;
-            background: #ff0033;
+            background: var(--accent-crimson);
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -446,7 +455,7 @@
             position: relative;
             padding: 88px 0;
             border-top: 1px solid var(--border-dim);
-            background: rgba(5, 6, 8, 0.55);
+            background: rgba(13, 13, 16, 0.62);
         }
 
         .section-top {
@@ -461,7 +470,7 @@
         .sec-label {
             font-family: var(--font-code);
             font-size: 12px;
-            color: var(--neon-cyan);
+            color: #ff6b95;
             letter-spacing: 2px;
             text-transform: uppercase;
             display: block;
@@ -485,7 +494,7 @@
         .char-sheet {
             position: sticky;
             top: 88px;
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
             overflow: hidden;
@@ -510,7 +519,7 @@
             left: 0;
             right: 0;
             padding: 18px;
-            background: linear-gradient(to top, #0b0d13 15%, transparent 100%);
+            background: linear-gradient(to top, #1a1a1d 15%, transparent 100%);
         }
 
         .char-body {
@@ -540,7 +549,7 @@
             display: block;
             font-family: var(--font-hud);
             font-size: 18px;
-            color: var(--neon-lime);
+            color: #ff6b95;
         }
 
         .stat-cell span {
@@ -556,9 +565,9 @@
         }
 
         .hud-panel {
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
-            border-left: 3px solid var(--neon-lime);
+            border-left: 3px solid var(--accent-crimson);
             padding: 26px;
         }
 
@@ -598,9 +607,9 @@
         .exp-period {
             font-family: var(--font-code);
             font-size: 12px;
-            color: var(--neon-lime);
-            background: rgba(184, 255, 44, 0.08);
-            border: 1px solid rgba(184, 255, 44, 0.28);
+            color: #ff6b95;
+            background: rgba(195, 7, 63, 0.14);
+            border: 1px solid rgba(195, 7, 63, 0.4);
             padding: 5px 12px;
         }
 
@@ -616,7 +625,7 @@
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             color: var(--text-dim);
             padding: 10px 16px;
@@ -625,9 +634,9 @@
         }
 
         .f-btn.active, .f-btn:hover {
-            background: var(--neon-lime);
-            color: #050608;
-            border-color: var(--neon-lime);
+            background: var(--accent-crimson);
+            color: #ffffff;
+            border-color: var(--accent-crimson);
             font-weight: 700;
         }
 
@@ -639,7 +648,7 @@
 
         .vault-card {
             position: relative;
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             aspect-ratio: 16 / 10;
             overflow: hidden;
@@ -653,8 +662,8 @@
 
         .vault-card:hover {
             transform: translateY(-4px);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 14px 34px rgba(0, 229, 255, 0.14);
+            border-color: var(--accent-crimson);
+            box-shadow: 0 14px 34px rgba(195, 7, 63, 0.22);
         }
 
         .vault-card video, .vault-card img {
@@ -667,7 +676,7 @@
         .vault-meta {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 8%, rgba(5, 6, 8, 0.12) 60%, transparent 100%);
+            background: linear-gradient(to top, rgba(13, 13, 16, 0.94) 8%, rgba(26, 26, 29, 0.14) 60%, transparent 100%);
             padding: 18px;
             display: flex;
             justify-content: space-between;
@@ -678,7 +687,7 @@
             font-family: var(--font-code);
             font-size: 11px;
             text-transform: uppercase;
-            color: var(--neon-cyan);
+            color: #ff6b95;
             display: block;
             margin-bottom: 2px;
         }
@@ -693,7 +702,7 @@
         .zoom-icon {
             width: 34px;
             height: 34px;
-            background: rgba(5, 6, 8, 0.85);
+            background: rgba(13, 13, 16, 0.88);
             border: 1px solid var(--border-dim);
             color: var(--text-main);
             display: flex;
@@ -703,9 +712,9 @@
         }
 
         .vault-card:hover .zoom-icon {
-            background: var(--neon-cyan);
-            color: #050608;
-            border-color: var(--neon-cyan);
+            background: var(--accent-crimson);
+            color: #ffffff;
+            border-color: var(--accent-crimson);
         }
 
         /* SERVICES */
@@ -721,7 +730,7 @@
             min-height: 300px;
             overflow: hidden;
             cursor: pointer;
-            background: var(--bg-card);
+            background: var(--bg-panel);
         }
 
         .srv-video video {
@@ -736,7 +745,7 @@
         }
 
         .srv-box {
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             padding: 22px 24px;
             display: flex;
@@ -746,15 +755,15 @@
         }
 
         .srv-box:hover {
-            border-color: var(--neon-lime);
+            border-color: var(--accent-crimson);
         }
 
         .srv-badge {
             width: 44px;
             height: 44px;
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-            color: var(--neon-cyan);
+            background: rgba(195, 7, 63, 0.14);
+            border: 1px solid rgba(195, 7, 63, 0.4);
+            color: #ff6b95;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -770,7 +779,7 @@
         }
 
         .contact-box {
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             overflow: hidden;
         }
@@ -778,7 +787,7 @@
         .contact-vid {
             height: 210px;
             overflow: hidden;
-            background: var(--bg-panel);
+            background: var(--bg-void);
         }
 
         .contact-vid video {
@@ -827,13 +836,13 @@
         }
 
         .social-links a:hover {
-            background: var(--neon-lime);
-            color: #050608;
-            border-color: var(--neon-lime);
+            background: var(--accent-crimson);
+            color: #ffffff;
+            border-color: var(--accent-crimson);
         }
 
         .msg-panel {
-            background: var(--bg-card);
+            background: var(--bg-panel);
             border: 1px solid var(--border-dim);
             padding: 28px;
         }
@@ -851,13 +860,13 @@
         }
 
         .hud-input:focus {
-            border-color: var(--neon-cyan);
+            border-color: var(--accent-crimson);
         }
 
         .send-btn {
             width: 100%;
-            background: var(--neon-lime);
-            color: #050608;
+            background: var(--accent-crimson);
+            color: #ffffff;
             border: none;
             padding: 15px;
             font-family: var(--font-hud);
@@ -866,6 +875,11 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
             cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .send-btn:hover {
+            background: var(--accent-magenta);
         }
 
         /* FULL-SCREEN LIGHTBOX */
@@ -873,7 +887,7 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(3, 4, 6, 0.95);
+            background: rgba(10, 10, 13, 0.95);
             backdrop-filter: blur(14px);
             display: none;
             align-items: center;
@@ -889,7 +903,7 @@
             width: 100%;
             max-width: 1120px;
             background: var(--bg-panel);
-            border: 1px solid var(--neon-cyan);
+            border: 1px solid var(--accent-crimson);
             overflow: hidden;
         }
 
@@ -912,8 +926,8 @@
         }
 
         .lb-close:hover {
-            background: var(--neon-lime);
-            color: #050608;
+            background: var(--accent-crimson);
+            color: #ffffff;
         }
 
         .lb-content {
@@ -983,11 +997,11 @@
                 padding-bottom: 28px;
             }
             .hero-fx-overlay {
-                background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 10%, rgba(5, 6, 8, 0.18) 55%, rgba(5, 6, 8, 0.35) 100%);
+                background: linear-gradient(to top, rgba(13, 13, 16, 0.95) 10%, rgba(26, 26, 29, 0.2) 55%, rgba(13, 13, 16, 0.38) 100%);
             }
             .hero-heading {
-                font-size: 28px;
-                line-height: 1.05;
+                font-size: 26px;
+                line-height: 1.08;
             }
             .hero-desc {
                 font-size: 14px;
@@ -1044,9 +1058,9 @@
         </a>
     </header>
 
-    <!-- FULL-SCREEN HERO VIDEO SECTION -->
-    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0; background: transparent;">
-        <video id="heroBgVideo" class="hero-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="images/background/1.jpg">
+    <!-- STILL HERO STAGE (PLAYS ON CLICK) -->
+    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0; background: transparent;" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Hero Showreel')">
+        <video id="heroBgVideo" class="hero-bg-video" loop muted playsinline webkit-playsinline preload="metadata" poster="images/background/1.jpg">
             <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
         </video>
         <div class="hero-fx-overlay"></div>
@@ -1056,16 +1070,16 @@
         <div class="hud-corner bl"></div>
         <div class="hud-corner br"></div>
 
-        <div class="container hero-inner">
+        <div class="container hero-inner" onclick="event.stopPropagation()">
             <div class="hero-flex">
                 <div>
-                    <div class="hero-tag">Cambridge, ON // Game & Motion Studio</div>
+                    <div class="hero-tag">Cambridge, ON // Game &amp; Motion Studio</div>
                     <h1 class="hero-heading">
                         SOURABH SHARMA<br>
-                        <span class="accent">2D ANIMATOR & VFX</span>
+                        <span class="accent">2D ANIMATOR &amp; VFX</span>
                     </h1>
                     <p class="hero-desc">
-                        5+ years crafting high-impact game animations, combat visual effects, interactive UI, and motion graphics for mobile & PC titles.
+                        5+ years crafting high-impact game animations, combat visual effects, interactive UI, and motion graphics for mobile &amp; PC titles.
                     </p>
                     <div class="hero-btns">
                         <a href="#section-portfolio" class="btn-cyber">EXPLORE WORK</a>
@@ -1079,7 +1093,7 @@
                         <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
                         <div>
                             <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 01</div>
-                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--neon-cyan);">YouTube →</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: #ff6b95;">YouTube &rarr;</div>
                         </div>
                     </a>
 
@@ -1087,7 +1101,7 @@
                         <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
                         <div>
                             <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 02</div>
-                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--neon-cyan);">YouTube →</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: #ff6b95;">YouTube &rarr;</div>
                         </div>
                     </a>
                 </div>
@@ -1101,7 +1115,7 @@
             <div class="section-top">
                 <div>
                     <span class="sec-label">02 // Career Log</span>
-                    <h2 class="sec-heading">Experience & Education</h2>
+                    <h2 class="sec-heading">Experience &amp; Education</h2>
                 </div>
             </div>
 
@@ -1111,7 +1125,7 @@
                         <img src="images/misc/2.jpg" alt="Sourabh Sharma">
                         <div class="char-overlay">
                             <strong style="font-family: var(--font-hud); font-size: 16px; display: block;">SOURABH SHARMA</strong>
-                            <span style="font-family: var(--font-code); font-size: 11px; color: var(--neon-lime);">GAME VFX & MOTION ARTIST</span>
+                            <span style="font-family: var(--font-code); font-size: 11px; color: #ff6b95;">GAME VFX &amp; MOTION ARTIST</span>
                         </div>
                     </div>
                     <div class="char-body">
@@ -1149,7 +1163,7 @@
 
                         <div class="exp-entry">
                             <div>
-                                <div class="exp-role">Team Lead — Game Art & Animation</div>
+                                <div class="exp-role">Team Lead — Game Art &amp; Animation</div>
                                 <div class="exp-studio">Adhyay Studio</div>
                             </div>
                             <span class="exp-period">2021 - 2022</span>
@@ -1173,14 +1187,14 @@
 
                         <div class="exp-entry">
                             <div>
-                                <div class="exp-role">Animator & Graphic Designer</div>
+                                <div class="exp-role">Animator &amp; Graphic Designer</div>
                                 <div class="exp-studio">PurplePink Studios</div>
                             </div>
                             <span class="exp-period">2017 - 2018</span>
                         </div>
                     </div>
 
-                    <div class="hud-panel" style="border-left-color: var(--neon-cyan);">
+                    <div class="hud-panel" style="border-left-color: var(--accent-magenta);">
                         <h3>Education</h3>
 
                         <div class="exp-entry">
@@ -1188,15 +1202,15 @@
                                 <div class="exp-role">Virtual Reality Production</div>
                                 <div class="exp-studio">Conestoga College, Canada</div>
                             </div>
-                            <span class="exp-period" style="color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.08);">2022 - 2023</span>
+                            <span class="exp-period" style="color: #ff9ebb; border-color: rgba(149, 7, 64, 0.5); background: rgba(149, 7, 64, 0.16);">2022 - 2023</span>
                         </div>
 
                         <div class="exp-entry">
                             <div>
-                                <div class="exp-role">Bachelor of Animation & Multimedia</div>
+                                <div class="exp-role">Bachelor of Animation &amp; Multimedia</div>
                                 <div class="exp-studio">Chandigarh University</div>
                             </div>
-                            <span class="exp-period" style="color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.08);">2014 - 2017</span>
+                            <span class="exp-period" style="color: #ff9ebb; border-color: rgba(149, 7, 64, 0.5); background: rgba(149, 7, 64, 0.16);">2014 - 2017</span>
                         </div>
                     </div>
                 </div>
@@ -1210,95 +1224,96 @@
             <div class="section-top">
                 <div>
                     <span class="sec-label">03 // Production Vault</span>
-                    <h2 class="sec-heading">Portfolio & VFX Reels</h2>
+                    <h2 class="sec-heading">Portfolio &amp; VFX Reels</h2>
                 </div>
 
                 <div class="filter-group">
                     <button class="f-btn active" data-filter="all">All</button>
-                    <button class="f-btn" data-filter="video">Videos & VFX</button>
+                    <button class="f-btn" data-filter="video">Videos &amp; VFX</button>
                     <button class="f-btn" data-filter="gif">Animated GIFs</button>
-                    <button class="f-btn" data-filter="game">Game UI & Art</button>
+                    <button class="f-btn" data-filter="game">Game UI &amp; Art</button>
                 </div>
             </div>
 
             <div class="vault-grid">
                 <div class="vault-card span-2" data-cat="video" onclick="openLightbox('video', 'images/videos/1123.mp4', 'VFX Sequence 1123')">
-                    <video src="images/videos/1123.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/1123.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
-                            <span class="vault-type">Featured VFX & Motion</span>
+                            <span class="vault-type">Featured VFX &amp; Motion</span>
                             <div class="vault-name">VFX Sequence 1123</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/monsters.mp4', 'Monsters — Game Animation & VFX')">
-                    <video src="images/videos/monsters.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/monsters.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
-                            <span class="vault-type">Game VFX & Animation</span>
+                            <span class="vault-type">Game VFX &amp; Animation</span>
                             <div class="vault-name">Monsters</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/tower-of-might-new-update.mp4', 'Tower of Might — New Update')">
-                    <video src="images/videos/tower-of-might-new-update.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/tower-of-might-new-update.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Game Promo</span>
                             <div class="vault-name">Tower of Might Update</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army.mp4', 'Army — Battle Animation')">
-                    <video src="images/videos/army.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/army.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Game Animation</span>
                             <div class="vault-name">Army</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army%202.mp4', 'Army 2 — Combat Sequence')">
-                    <video src="images/videos/army%202.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/army%202.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Game Animation</span>
                             <div class="vault-name">Army 2</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/img-3.mp4', 'Visual Motion 03')">
-                    <video src="images/videos/img-3.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/img-3.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Motion Graphics</span>
                             <div class="vault-name">Visual Motion 03</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/bandicam-2022-07-07-10-21-35-209.mp4', 'In-Game FX Demo')">
-                    <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Gameplay Capture</span>
                             <div class="vault-name">In-Game FX Demo</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
+                <!-- Animated GIFs -->
                 <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/Food%20Delivery%20App_x264.gif', 'Food Delivery App — Animated GIF')">
                     <img src="images/videos/Food%20Delivery%20App_x264.gif" alt="Food Delivery App">
                     <div class="vault-meta">
@@ -1332,50 +1347,74 @@
                     </div>
                 </div>
 
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/ezgif.com-gif-maker%20(3).gif', 'Minion Motion Loop 01')">
+                    <img src="images/blog/ezgif.com-gif-maker%20(3).gif" alt="Minion Motion Loop 01">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Minion Motion Loop 01</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/animation_gray%20(1).gif', 'Gray Minion Animation')">
+                    <img src="images/blog/animation_gray%20(1).gif" alt="Gray Minion Animation">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Gray Minion Animation</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/ezgif.com-gif-maker%20(9).gif', 'Minion Motion Loop 02')">
+                    <img src="images/blog/ezgif.com-gif-maker%20(9).gif" alt="Minion Motion Loop 02">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Minion Motion Loop 02</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <!-- Videos -->
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video_cas.mp4', 'Visual Advertisement')">
-                    <video src="images/videos/video_cas.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/video_cas.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Commercial Motion</span>
                             <div class="vault-name">Visual Advertisement</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella')">
-                    <video src="images/videos/rainanimate.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/rainanimate.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Animation</span>
                             <div class="vault-name">Yellow Umbrella</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video-1.mp4', 'Social Media Motion')">
-                    <video src="images/videos/video-1.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/videos/video-1.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Social Motion</span>
                             <div class="vault-name">Influencer Reel</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg', 'Royal Rescue — Game UI Panel')">
-                    <img src="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg" alt="Game UI Panel">
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Game UI</span>
-                            <div class="vault-name">Royal Rescue UI Panel</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
-                    </div>
-                </div>
-
+                <!-- Game UI & Art -->
                 <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/Santa-Delivers.jpg', 'Santa Delivers — Game Design')">
                     <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers">
                     <div class="vault-meta">
@@ -1387,23 +1426,12 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/img-1.jpg', 'London Sky')">
-                    <img src="images/ui/img-1.jpg" alt="London Sky">
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/blog/Mion.jpg', 'Minion Character Key Art')">
+                    <img src="images/blog/Mion.jpg" alt="Minion Character Key Art">
                     <div class="vault-meta">
                         <div>
-                            <span class="vault-type">Visual Art</span>
-                            <div class="vault-name">London Sky</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
-                    </div>
-                </div>
-
-                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/img-2.jpg', 'Brave Tide')">
-                    <img src="images/ui/img-2.jpg" alt="Brave Tide">
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Visual Art</span>
-                            <div class="vault-name">Brave Tide</div>
+                            <span class="vault-type">Game Art</span>
+                            <div class="vault-name">Minion Character Key Art</div>
                         </div>
                         <span class="zoom-icon"><i class="fa fa-expand"></i></span>
                     </div>
@@ -1418,19 +1446,19 @@
             <div class="section-top">
                 <div>
                     <span class="sec-label">04 // Specialties</span>
-                    <h2 class="sec-heading">Services & VFX Pipeline</h2>
+                    <h2 class="sec-heading">Services &amp; VFX Pipeline</h2>
                 </div>
             </div>
 
             <div class="srv-grid">
                 <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Studio Craft Reel')">
-                    <video src="images/misc/video-left.mp4" loop muted playsinline preload="metadata"></video>
+                    <video src="images/misc/video-left.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Studio Reel</span>
-                            <div class="vault-name">Open Fullscreen</div>
+                            <div class="vault-name">Click to Play</div>
                         </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
                     </div>
                 </div>
 
@@ -1438,7 +1466,7 @@
                     <div class="srv-box">
                         <div class="srv-badge"><i class="fa fa-bolt"></i></div>
                         <div>
-                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game VFX & 2D Animation</h3>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game VFX &amp; 2D Animation</h3>
                             <p style="color: var(--text-dim);">
                                 Dynamic combat effects, particle bursts, character animation cycles, and Spine/frame-by-frame motion built for mobile and PC games.
                             </p>
@@ -1448,7 +1476,7 @@
                     <div class="srv-box">
                         <div class="srv-badge"><i class="fa fa-film"></i></div>
                         <div>
-                            <h3 style="font-size: 18px; margin-bottom: 6px;">Motion Graphics & Social Media Ads</h3>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Motion Graphics &amp; Social Media Ads</h3>
                             <p style="color: var(--text-dim);">
                                 High-retention video ads, animated GIFs, promo trailers, and social media visual campaigns.
                             </p>
@@ -1458,7 +1486,7 @@
                     <div class="srv-box">
                         <div class="srv-badge"><i class="fa fa-gamepad"></i></div>
                         <div>
-                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game UI & Key Art</h3>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game UI &amp; Key Art</h3>
                             <p style="color: var(--text-dim);">
                                 Match result screens, HUD panels, promotional banners, and polished visual assets for games.
                             </p>
@@ -1482,7 +1510,7 @@
             <div class="contact-grid">
                 <div class="contact-box">
                     <div class="contact-vid" onclick="openLightbox('video', 'images/videos/contact.mp4', 'Contact Showreel')" style="cursor: pointer;">
-                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" loop muted playsinline preload="metadata"></video>
+                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" muted playsinline preload="metadata"></video>
                     </div>
                     <div class="contact-info">
                         <div class="info-line">
@@ -1537,14 +1565,14 @@
         <div class="lightbox-box" onclick="event.stopPropagation()">
             <div class="lightbox-bar">
                 <strong id="lightboxTitle" style="font-family: var(--font-hud); font-size: 14px;">Preview</strong>
-                <button class="lb-close" onclick="forceCloseLightbox()" aria-label="Close">×</button>
+                <button class="lb-close" onclick="forceCloseLightbox()" aria-label="Close">&times;</button>
             </div>
             <div id="lightboxStage" class="lb-content"></div>
         </div>
     </div>
 
     <script>
-        // 1. Pure Code Animated VFX Particle & Energy Grid
+        // 1. Pure Code Animated VFX Particle & Energy Grid (Crimson + Slate Palette)
         const canvas = document.getElementById('vfx-bg-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -1569,7 +1597,7 @@
                 vx: (Math.random() - 0.5) * 0.65,
                 vy: (Math.random() - 0.5) * 0.65,
                 r: Math.random() * 2 + 1,
-                lime: i % 3 === 0
+                crimson: i % 3 === 0
             });
         }
 
@@ -1596,7 +1624,7 @@
 
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.lime ? 'rgba(184, 255, 44, 0.45)' : 'rgba(0, 229, 255, 0.4)';
+                ctx.fillStyle = p.crimson ? 'rgba(195, 7, 63, 0.55)' : 'rgba(154, 152, 160, 0.35)';
                 ctx.fill();
 
                 for (let j = i + 1; j < particles.length; j++) {
@@ -1606,7 +1634,7 @@
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = `rgba(0, 229, 255, ${0.12 * (1 - d / 115)})`;
+                        ctx.strokeStyle = `rgba(195, 7, 63, ${0.14 * (1 - d / 115)})`;
                         ctx.lineWidth = 0.7;
                         ctx.stroke();
                     }
@@ -1616,28 +1644,7 @@
         }
         animateVFX();
 
-        // 2. Hero Autoplay & Hover Preview on Cards
-        window.addEventListener('DOMContentLoaded', () => {
-            const heroVid = document.getElementById('heroBgVideo');
-            if (heroVid) {
-                heroVid.muted = true;
-                heroVid.play().catch(() => {
-                    document.addEventListener('touchstart', () => heroVid.play(), { once: true });
-                });
-            }
-
-            document.querySelectorAll('.vault-card').forEach(card => {
-                const vid = card.querySelector('video');
-                if (!vid) return;
-                card.addEventListener('mouseenter', () => vid.play().catch(() => {}));
-                card.addEventListener('mouseleave', () => {
-                    vid.pause();
-                    vid.currentTime = 0;
-                });
-            });
-        });
-
-        // 3. Portfolio Filter Tabs
+        // 2. Portfolio Filter Tabs
         const filterBtns = document.querySelectorAll('.f-btn');
         const vaultCards = document.querySelectorAll('.vault-card');
 
@@ -1657,7 +1664,7 @@
             });
         });
 
-        // 4. Fullscreen Lightbox Preview
+        // 3. Fullscreen Lightbox Preview (Plays Only When Clicked)
         const lightbox = document.getElementById('mediaLightbox');
         const lightboxStage = document.getElementById('lightboxStage');
         const lightboxTitle = document.getElementById('lightboxTitle');
