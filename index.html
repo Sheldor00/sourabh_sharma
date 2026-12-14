@@ -81,33 +81,71 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            background: rgba(5, 6, 8, 0.78);
+            background: rgba(5, 6, 8, 0.82);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-dim);
         }
 
+        /* Animated MOTION SOURABH Logo */
         .logo-mark {
+            position: relative;
             font-family: var(--font-hud);
             font-weight: 800;
             font-size: 18px;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
             color: var(--text-main);
             text-decoration: none;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 10px;
             white-space: nowrap;
+            overflow: hidden;
+            padding: 2px 4px;
+        }
+
+        .logo-text-anim {
+            position: relative;
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, var(--neon-cyan) 50%, var(--neon-lime) 55%, #ffffff 65%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoSweep 5s linear infinite;
+        }
+
+        @keyframes logoSweep {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
         }
 
         .logo-chip {
             font-family: var(--font-code);
             font-size: 10px;
             padding: 3px 8px;
-            background: rgba(184, 255, 44, 0.12);
+            background: rgba(184, 255, 44, 0.14);
             border: 1px solid var(--neon-lime);
             color: var(--neon-lime);
             clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+            animation: chipPulse 2.4s ease-in-out infinite;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .logo-mark:hover .logo-chip {
+            transform: translateX(2px) scale(1.05);
+            background: var(--neon-lime);
+            color: #050608;
+        }
+
+        @keyframes chipPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(184, 255, 44, 0);
+                border-color: var(--neon-lime);
+            }
+            50% {
+                box-shadow: 0 0 12px rgba(184, 255, 44, 0.45);
+                border-color: var(--neon-cyan);
+            }
         }
 
         .nav-links {
@@ -230,19 +268,89 @@
             height: 8px;
             background: var(--neon-lime);
             box-shadow: 0 0 10px var(--neon-lime);
+            animation: blinkDot 1.4s steps(2, start) infinite;
         }
 
+        @keyframes blinkDot {
+            50% { opacity: 0.25; }
+        }
+
+        /* Animated Main Title Screen */
         .hero-heading {
             font-size: clamp(30px, 5.4vw, 74px);
             font-weight: 900;
             line-height: 0.98;
             letter-spacing: -0.8px;
             margin-bottom: 14px;
+            animation: titleBoot 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes titleBoot {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) skewX(-4deg);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) skewX(0);
+                filter: blur(0);
+            }
         }
 
         .hero-heading .accent {
+            position: relative;
+            display: inline-block;
             color: var(--neon-lime);
-            text-shadow: 0 0 24px rgba(184, 255, 44, 0.25);
+            text-shadow: 0 0 24px rgba(184, 255, 44, 0.3);
+            animation: vfxGlowPulse 3.2s ease-in-out infinite;
+        }
+
+        .hero-heading .accent::before,
+        .hero-heading .accent::after {
+            content: "2D ANIMATOR & VFX";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-heading .accent::before {
+            color: var(--neon-cyan);
+            z-index: -1;
+            animation: glitchCyan 6s infinite;
+        }
+
+        .hero-heading .accent::after {
+            color: #ff2a6d;
+            z-index: -1;
+            animation: glitchRed 6s infinite;
+        }
+
+        @keyframes vfxGlowPulse {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(184, 255, 44, 0.25), 0 0 40px rgba(0, 229, 255, 0.08);
+            }
+            50% {
+                text-shadow: 0 0 32px rgba(184, 255, 44, 0.55), 0 0 55px rgba(0, 229, 255, 0.22);
+            }
+        }
+
+        @keyframes glitchCyan {
+            0%, 92%, 100% { opacity: 0; transform: translate(0, 0); }
+            93% { opacity: 0.75; transform: translate(-3px, -1px); clip-path: inset(15% 0 55% 0); }
+            95% { opacity: 0.75; transform: translate(2px, 1px); clip-path: inset(60% 0 15% 0); }
+            96% { opacity: 0; transform: translate(0, 0); }
+        }
+
+        @keyframes glitchRed {
+            0%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
+            94% { opacity: 0.7; transform: translate(3px, 1px); clip-path: inset(40% 0 30% 0); }
+            96% { opacity: 0.7; transform: translate(-2px, -1px); clip-path: inset(10% 0 70% 0); }
+            97% { opacity: 0; transform: translate(0, 0); }
         }
 
         .hero-desc {
@@ -919,7 +1027,7 @@
     <!-- Top Game HUD Nav -->
     <header class="hud-header">
         <a href="#section-home" class="logo-mark">
-            MOTION SOURABH
+            <span class="logo-text-anim">MOTION SOURABH</span>
             <span class="logo-chip">VFX // 2D</span>
         </a>
 
@@ -1036,7 +1144,7 @@
                                 <div class="exp-role">Social Media Designer</div>
                                 <div class="exp-studio">Scorpius Immigration Services</div>
                             </div>
-                            <span class="exp-period">Sep 2023 - Jan 2025</span>
+                            <span class="exp-period">2023 - 2025</span>
                         </div>
 
                         <div class="exp-entry">
