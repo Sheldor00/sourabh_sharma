@@ -8,7 +8,7 @@
     <meta name="description" content="Sourabh Sharma — Canada-based 2D Animator, Game VFX Artist, and Motion Designer.">
     <meta name="author" content="Sourabh Sharma">
 
-    <!-- Angular / Gaming & VFX Studio Typography -->
+    <!-- Angular / Gaming & VFX Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik+Glitch&display=swap" rel="stylesheet">
@@ -20,12 +20,12 @@
             --bg-panel: #1a1a1d;
             --bg-card: #151519;
             --border-dim: rgba(255, 255, 255, 0.1);
-            --accent-crimson: #c3073f;
-            --accent-magenta: #950740;
-            --accent-maroon: #6f2232;
+            --accent-yellow: #ffd400;
+            --accent-amber: #ff9e00;
+            --accent-gold-dim: rgba(255, 212, 0, 0.14);
             --accent-slate: #4e4e50;
-            --text-main: #f5f3f5;
-            --text-dim: #9a98a0;
+            --text-main: #f5f4f0;
+            --text-dim: #9e9d99;
             --font-display: 'Rubik Glitch', 'Orbitron', sans-serif;
             --font-hud: 'Orbitron', sans-serif;
             --font-body: 'Rajdhani', sans-serif;
@@ -56,7 +56,7 @@
             text-transform: uppercase;
         }
 
-        /* Animated VFX Background Canvas */
+        /* Background Subtle Particle Canvas */
         #vfx-bg-canvas {
             position: fixed;
             inset: 0;
@@ -84,13 +84,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            background: rgba(26, 26, 29, 0.85);
+            background: rgba(26, 26, 29, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-dim);
         }
 
-        /* Animated MOTION SOURABH Logo (Bright White + Sweep) */
         .logo-mark {
             position: relative;
             font-family: var(--font-hud);
@@ -110,7 +109,7 @@
         .logo-text-anim {
             position: relative;
             color: #ffffff;
-            background: linear-gradient(90deg, #ffffff 0%, #ffffff 38%, #ff6b95 50%, #ff2a6d 54%, #ffffff 66%, #ffffff 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 38%, var(--accent-yellow) 50%, var(--accent-amber) 54%, #ffffff 66%, #ffffff 100%);
             background-size: 250% auto;
             -webkit-background-clip: text;
             background-clip: text;
@@ -128,9 +127,9 @@
             font-family: var(--font-code);
             font-size: 10px;
             padding: 3px 8px;
-            background: rgba(195, 7, 63, 0.18);
-            border: 1px solid var(--accent-crimson);
-            color: #ff6b95;
+            background: var(--accent-gold-dim);
+            border: 1px solid var(--accent-yellow);
+            color: var(--accent-yellow);
             clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
             animation: chipPulse 2.4s ease-in-out infinite;
             transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
@@ -138,18 +137,18 @@
 
         .logo-mark:hover .logo-chip {
             transform: translateX(2px) scale(1.05);
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
         }
 
         @keyframes chipPulse {
             0%, 100% {
-                box-shadow: 0 0 0 rgba(195, 7, 63, 0);
-                border-color: var(--accent-crimson);
+                box-shadow: 0 0 0 rgba(255, 212, 0, 0);
+                border-color: var(--accent-yellow);
             }
             50% {
-                box-shadow: 0 0 12px rgba(195, 7, 63, 0.55);
-                border-color: #ff6b95;
+                box-shadow: 0 0 12px rgba(255, 212, 0, 0.5);
+                border-color: #fff08a;
             }
         }
 
@@ -170,17 +169,17 @@
         }
 
         .nav-links a:hover, .nav-links a.active {
-            color: #ff6b95;
+            color: var(--accent-yellow);
         }
 
         .cv-btn {
             font-family: var(--font-hud);
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.8px;
             padding: 10px 18px;
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
             text-decoration: none;
             white-space: nowrap;
             clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -188,53 +187,58 @@
         }
 
         .cv-btn:hover {
-            background: var(--accent-magenta);
+            background: #ffe033;
             transform: translateY(-2px);
-            box-shadow: 0 0 24px rgba(195, 7, 63, 0.45);
+            box-shadow: 0 0 24px rgba(255, 212, 0, 0.45);
         }
 
-        /* STILL HERO STAGE (PLAYS ON CLICK) */
+        /* HERO STAGE WITH GEOMETRIC HUD ANIMATION */
         .hero-stage {
             position: relative;
             width: 100%;
             height: 100vh;
             height: 100dvh;
-            min-height: 600px;
+            min-height: 640px;
             overflow: hidden;
             display: flex;
             align-items: flex-end;
-            padding-bottom: 56px;
+            padding-bottom: 52px;
             cursor: pointer;
+            background-image:
+                linear-gradient(rgba(255, 212, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 212, 0, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
         }
 
-        .hero-bg-video {
+        /* Pure Code Centre Geometric HUD Canvas */
+        #heroHudCanvas {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            z-index: 0;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(460px, 86vw);
+            height: min(460px, 86vw);
+            z-index: 1;
             pointer-events: none;
         }
 
         .hero-fx-overlay {
             position: absolute;
             inset: 0;
-            z-index: 1;
+            z-index: 2;
             pointer-events: none;
             background:
-                linear-gradient(to top, rgba(13, 13, 16, 0.94) 4%, rgba(26, 26, 29, 0.28) 48%, rgba(13, 13, 16, 0.5) 100%);
+                radial-gradient(circle at 50% 42%, rgba(255, 212, 0, 0.08) 0%, transparent 52%),
+                linear-gradient(to top, rgba(13, 13, 16, 0.96) 6%, rgba(13, 13, 16, 0.2) 55%, rgba(13, 13, 16, 0.55) 100%);
         }
 
         .hud-corner {
             position: absolute;
             width: 24px;
             height: 24px;
-            border-color: var(--accent-crimson);
+            border-color: var(--accent-yellow);
             border-style: solid;
-            z-index: 2;
+            z-index: 3;
             opacity: 0.75;
             pointer-events: none;
         }
@@ -245,7 +249,7 @@
 
         .hero-inner {
             position: relative;
-            z-index: 3;
+            z-index: 4;
             width: 100%;
             cursor: default;
         }
@@ -263,7 +267,7 @@
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            color: #ff6b95;
+            color: var(--accent-yellow);
             margin-bottom: 10px;
             display: inline-flex;
             align-items: center;
@@ -274,8 +278,8 @@
             content: "";
             width: 8px;
             height: 8px;
-            background: var(--accent-crimson);
-            box-shadow: 0 0 10px var(--accent-crimson);
+            background: var(--accent-yellow);
+            box-shadow: 0 0 10px var(--accent-yellow);
             animation: blinkDot 1.4s steps(2, start) infinite;
         }
 
@@ -283,89 +287,79 @@
             50% { opacity: 0.25; }
         }
 
-        /* Animated Angular Main Title Screen */
+        /* Animated Main Title */
         .hero-heading {
             font-family: var(--font-display);
-            font-size: clamp(28px, 5vw, 68px);
+            font-size: clamp(28px, 5vw, 66px);
             font-weight: 400;
-            line-height: 1.04;
+            line-height: 1.05;
             letter-spacing: 0.5px;
             margin-bottom: 14px;
-            animation: titleBoot 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: titleEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        @keyframes titleBoot {
+        @keyframes titleEntrance {
             0% {
                 opacity: 0;
-                transform: translateY(24px) skewX(-6deg);
-                filter: blur(6px);
+                transform: translateY(22px) skewX(-5deg);
             }
             100% {
                 opacity: 1;
                 transform: translateY(0) skewX(0);
-                filter: blur(0);
             }
+        }
+
+        .hero-heading .title-line-top {
+            display: inline-block;
+            color: #ffffff;
+            animation: titleFloat 4.5s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
         }
 
         .hero-heading .accent {
             position: relative;
             display: inline-block;
-            color: var(--accent-crimson);
-            text-shadow: 0 0 24px rgba(195, 7, 63, 0.45);
-            animation: vfxGlowPulse 3.2s ease-in-out infinite;
+            color: var(--accent-yellow);
+            animation: yellowPulse 2.8s ease-in-out infinite;
         }
 
-        .hero-heading .accent::before,
-        .hero-heading .accent::after {
+        .hero-heading .accent::before {
             content: "2D ANIMATOR & VFX";
             position: absolute;
             top: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
+            color: var(--accent-amber);
             opacity: 0;
+            pointer-events: none;
+            animation: hudJitter 4.2s infinite;
         }
 
-        .hero-heading .accent::before {
-            color: #ff6b95;
-            z-index: -1;
-            animation: glitchCyan 6s infinite;
-        }
-
-        .hero-heading .accent::after {
-            color: var(--accent-maroon);
-            z-index: -1;
-            animation: glitchRed 6s infinite;
-        }
-
-        @keyframes vfxGlowPulse {
+        @keyframes yellowPulse {
             0%, 100% {
-                text-shadow: 0 0 18px rgba(195, 7, 63, 0.35), 0 0 36px rgba(149, 7, 64, 0.2);
+                text-shadow: 0 0 14px rgba(255, 212, 0, 0.35), 0 0 28px rgba(255, 158, 0, 0.2);
+                transform: scale(1);
             }
             50% {
-                text-shadow: 0 0 30px rgba(195, 7, 63, 0.7), 0 0 50px rgba(255, 107, 149, 0.3);
+                text-shadow: 0 0 26px rgba(255, 212, 0, 0.75), 0 0 46px rgba(255, 158, 0, 0.45);
+                transform: scale(1.015);
             }
         }
 
-        @keyframes glitchCyan {
-            0%, 92%, 100% { opacity: 0; transform: translate(0, 0); }
-            93% { opacity: 0.75; transform: translate(-3px, -1px); clip-path: inset(15% 0 55% 0); }
-            95% { opacity: 0.75; transform: translate(2px, 1px); clip-path: inset(60% 0 15% 0); }
-            96% { opacity: 0; transform: translate(0, 0); }
-        }
-
-        @keyframes glitchRed {
-            0%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
-            94% { opacity: 0.7; transform: translate(3px, 1px); clip-path: inset(40% 0 30% 0); }
-            96% { opacity: 0.7; transform: translate(-2px, -1px); clip-path: inset(10% 0 70% 0); }
-            97% { opacity: 0; transform: translate(0, 0); }
+        @keyframes hudJitter {
+            0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
+            90% { opacity: 0.85; transform: translate(-3px, -1px); clip-path: inset(15% 0 55% 0); }
+            92% { opacity: 0.85; transform: translate(3px, 1px); clip-path: inset(58% 0 12% 0); }
+            94% { opacity: 0; transform: translate(0, 0); }
         }
 
         .hero-desc {
             max-width: 540px;
             font-size: 16px;
-            color: #e4e1e6;
+            color: #e4e3df;
             margin-bottom: 22px;
             font-weight: 500;
         }
@@ -379,18 +373,18 @@
         .btn-cyber {
             font-family: var(--font-hud);
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 1px;
             padding: 13px 22px;
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
             text-decoration: none;
             clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
             transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .btn-cyber:hover {
-            background: var(--accent-magenta);
+            background: #ffe033;
             transform: translateY(-2px);
         }
 
@@ -400,16 +394,16 @@
             font-weight: 700;
             letter-spacing: 1px;
             padding: 13px 20px;
-            background: rgba(26, 26, 29, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(26, 26, 29, 0.82);
+            border: 1px solid rgba(255, 212, 0, 0.35);
             color: var(--text-main);
             text-decoration: none;
             transition: border-color 0.2s ease, color 0.2s ease;
         }
 
         .btn-ghost:hover {
-            border-color: var(--accent-crimson);
-            color: #ff6b95;
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
         }
 
         .yt-reels-box {
@@ -425,7 +419,7 @@
             padding: 12px 18px;
             background: rgba(26, 26, 29, 0.88);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(195, 7, 63, 0.45);
+            border: 1px solid rgba(255, 212, 0, 0.38);
             text-decoration: none;
             color: var(--text-main);
             clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -434,14 +428,14 @@
 
         .yt-reel-link:hover {
             transform: translateX(-4px);
-            border-color: #ff6b95;
+            border-color: var(--accent-yellow);
         }
 
         .yt-icon {
             width: 36px;
             height: 36px;
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -455,7 +449,7 @@
             position: relative;
             padding: 88px 0;
             border-top: 1px solid var(--border-dim);
-            background: rgba(13, 13, 16, 0.62);
+            background: rgba(13, 13, 16, 0.72);
         }
 
         .section-top {
@@ -470,7 +464,7 @@
         .sec-label {
             font-family: var(--font-code);
             font-size: 12px;
-            color: #ff6b95;
+            color: var(--accent-yellow);
             letter-spacing: 2px;
             text-transform: uppercase;
             display: block;
@@ -483,7 +477,7 @@
             letter-spacing: -0.5px;
         }
 
-        /* PROFILE (2.jpg) & EXPERIENCE */
+        /* PROFILE & EXPERIENCE */
         .profile-exp-grid {
             display: grid;
             grid-template-columns: 370px 1fr;
@@ -549,7 +543,7 @@
             display: block;
             font-family: var(--font-hud);
             font-size: 18px;
-            color: #ff6b95;
+            color: var(--accent-yellow);
         }
 
         .stat-cell span {
@@ -567,7 +561,7 @@
         .hud-panel {
             background: var(--bg-panel);
             border: 1px solid var(--border-dim);
-            border-left: 3px solid var(--accent-crimson);
+            border-left: 3px solid var(--accent-yellow);
             padding: 26px;
         }
 
@@ -578,19 +572,24 @@
             color: var(--text-main);
         }
 
+        /* Aligned Dates */
         .exp-entry {
             padding: 15px 0;
             border-bottom: 1px solid var(--border-dim);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 16px;
         }
 
         .exp-entry:last-child {
             border-bottom: none;
             padding-bottom: 0;
+        }
+
+        .exp-entry > div:first-child {
+            flex: 1;
+            min-width: 0;
         }
 
         .exp-role {
@@ -607,10 +606,14 @@
         .exp-period {
             font-family: var(--font-code);
             font-size: 12px;
-            color: #ff6b95;
-            background: rgba(195, 7, 63, 0.14);
-            border: 1px solid rgba(195, 7, 63, 0.4);
-            padding: 5px 12px;
+            color: var(--accent-yellow);
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(255, 212, 0, 0.42);
+            padding: 6px 12px;
+            min-width: 125px;
+            text-align: center;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         /* PORTFOLIO GRID */
@@ -634,9 +637,9 @@
         }
 
         .f-btn.active, .f-btn:hover {
-            background: var(--accent-crimson);
-            color: #ffffff;
-            border-color: var(--accent-crimson);
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
             font-weight: 700;
         }
 
@@ -662,8 +665,8 @@
 
         .vault-card:hover {
             transform: translateY(-4px);
-            border-color: var(--accent-crimson);
-            box-shadow: 0 14px 34px rgba(195, 7, 63, 0.22);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 14px 34px rgba(255, 212, 0, 0.16);
         }
 
         .vault-card video, .vault-card img {
@@ -687,7 +690,7 @@
             font-family: var(--font-code);
             font-size: 11px;
             text-transform: uppercase;
-            color: #ff6b95;
+            color: var(--accent-yellow);
             display: block;
             margin-bottom: 2px;
         }
@@ -712,9 +715,9 @@
         }
 
         .vault-card:hover .zoom-icon {
-            background: var(--accent-crimson);
-            color: #ffffff;
-            border-color: var(--accent-crimson);
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
         }
 
         /* SERVICES */
@@ -755,15 +758,15 @@
         }
 
         .srv-box:hover {
-            border-color: var(--accent-crimson);
+            border-color: var(--accent-yellow);
         }
 
         .srv-badge {
             width: 44px;
             height: 44px;
-            background: rgba(195, 7, 63, 0.14);
-            border: 1px solid rgba(195, 7, 63, 0.4);
-            color: #ff6b95;
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(255, 212, 0, 0.42);
+            color: var(--accent-yellow);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -836,9 +839,9 @@
         }
 
         .social-links a:hover {
-            background: var(--accent-crimson);
-            color: #ffffff;
-            border-color: var(--accent-crimson);
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
         }
 
         .msg-panel {
@@ -860,13 +863,13 @@
         }
 
         .hud-input:focus {
-            border-color: var(--accent-crimson);
+            border-color: var(--accent-yellow);
         }
 
         .send-btn {
             width: 100%;
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
             border: none;
             padding: 15px;
             font-family: var(--font-hud);
@@ -879,7 +882,7 @@
         }
 
         .send-btn:hover {
-            background: var(--accent-magenta);
+            background: #ffe033;
         }
 
         /* FULL-SCREEN LIGHTBOX */
@@ -903,7 +906,7 @@
             width: 100%;
             max-width: 1120px;
             background: var(--bg-panel);
-            border: 1px solid var(--accent-crimson);
+            border: 1px solid var(--accent-yellow);
             overflow: hidden;
         }
 
@@ -926,8 +929,8 @@
         }
 
         .lb-close:hover {
-            background: var(--accent-crimson);
-            color: #ffffff;
+            background: var(--accent-yellow);
+            color: #0d0d10;
         }
 
         .lb-content {
@@ -993,11 +996,13 @@
             }
             .hero-stage {
                 height: 100svh;
-                min-height: 580px;
+                min-height: 600px;
                 padding-bottom: 28px;
             }
-            .hero-fx-overlay {
-                background: linear-gradient(to top, rgba(13, 13, 16, 0.95) 10%, rgba(26, 26, 29, 0.2) 55%, rgba(13, 13, 16, 0.38) 100%);
+            #heroHudCanvas {
+                top: 37%;
+                width: 310px;
+                height: 310px;
             }
             .hero-heading {
                 font-size: 26px;
@@ -1029,13 +1034,21 @@
                 height: 30px;
                 font-size: 13px;
             }
+            .exp-role {
+                font-size: 17px;
+            }
+            .exp-period {
+                min-width: 105px;
+                padding: 5px 8px;
+                font-size: 11px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Pure Code VFX Particle & Grid Canvas -->
+    <!-- Low-Memory Background Particle Canvas -->
     <canvas id="vfx-bg-canvas"></canvas>
 
     <!-- Top Game HUD Nav -->
@@ -1058,11 +1071,9 @@
         </a>
     </header>
 
-    <!-- STILL HERO STAGE (PLAYS ON CLICK) -->
-    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0; background: transparent;" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Hero Showreel')">
-        <video id="heroBgVideo" class="hero-bg-video" loop muted playsinline webkit-playsinline preload="metadata" poster="images/background/1.jpg">
-            <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
-        </video>
+    <!-- HERO STAGE WITH CENTRE GEOMETRIC HUD ANIMATION (CLICK STAGE TO PLAY SHOWREEL) -->
+    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0;" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Hero Showreel')">
+        <canvas id="heroHudCanvas"></canvas>
         <div class="hero-fx-overlay"></div>
 
         <div class="hud-corner tl"></div>
@@ -1073,9 +1084,9 @@
         <div class="container hero-inner" onclick="event.stopPropagation()">
             <div class="hero-flex">
                 <div>
-                    <div class="hero-tag">Cambridge, ON // Game &amp; Motion Studio</div>
+                    <div class="hero-tag">Cambridge, ON // Game VFX &amp; Motion Artist</div>
                     <h1 class="hero-heading">
-                        SOURABH SHARMA<br>
+                        <span class="title-line-top">SOURABH SHARMA</span><br>
                         <span class="accent">2D ANIMATOR &amp; VFX</span>
                     </h1>
                     <p class="hero-desc">
@@ -1093,7 +1104,7 @@
                         <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
                         <div>
                             <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 01</div>
-                            <div style="font-family: var(--font-code); font-size: 10px; color: #ff6b95;">YouTube &rarr;</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--accent-yellow);">YouTube &rarr;</div>
                         </div>
                     </a>
 
@@ -1101,7 +1112,7 @@
                         <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
                         <div>
                             <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 02</div>
-                            <div style="font-family: var(--font-code); font-size: 10px; color: #ff6b95;">YouTube &rarr;</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--accent-yellow);">YouTube &rarr;</div>
                         </div>
                     </a>
                 </div>
@@ -1125,7 +1136,7 @@
                         <img src="images/misc/2.jpg" alt="Sourabh Sharma">
                         <div class="char-overlay">
                             <strong style="font-family: var(--font-hud); font-size: 16px; display: block;">SOURABH SHARMA</strong>
-                            <span style="font-family: var(--font-code); font-size: 11px; color: #ff6b95;">GAME VFX &amp; MOTION ARTIST</span>
+                            <span style="font-family: var(--font-code); font-size: 11px; color: var(--accent-yellow);">GAME VFX &amp; MOTION ARTIST</span>
                         </div>
                     </div>
                     <div class="char-body">
@@ -1194,7 +1205,7 @@
                         </div>
                     </div>
 
-                    <div class="hud-panel" style="border-left-color: var(--accent-magenta);">
+                    <div class="hud-panel" style="border-left-color: var(--accent-amber);">
                         <h3>Education</h3>
 
                         <div class="exp-entry">
@@ -1202,7 +1213,7 @@
                                 <div class="exp-role">Virtual Reality Production</div>
                                 <div class="exp-studio">Conestoga College, Canada</div>
                             </div>
-                            <span class="exp-period" style="color: #ff9ebb; border-color: rgba(149, 7, 64, 0.5); background: rgba(149, 7, 64, 0.16);">2022 - 2023</span>
+                            <span class="exp-period">2022 - 2023</span>
                         </div>
 
                         <div class="exp-entry">
@@ -1210,7 +1221,7 @@
                                 <div class="exp-role">Bachelor of Animation &amp; Multimedia</div>
                                 <div class="exp-studio">Chandigarh University</div>
                             </div>
-                            <span class="exp-period" style="color: #ff9ebb; border-color: rgba(149, 7, 64, 0.5); background: rgba(149, 7, 64, 0.16);">2014 - 2017</span>
+                            <span class="exp-period">2014 - 2017</span>
                         </div>
                     </div>
                 </div>
@@ -1347,34 +1358,23 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/ezgif.com-gif-maker%20(3).gif', 'Minion Motion Loop 01')">
-                    <img src="images/blog/ezgif.com-gif-maker%20(3).gif" alt="Minion Motion Loop 01">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Collage.gif', 'Collage Motion GIF')">
+                    <img src="images/ui/Collage.gif" alt="Collage Motion GIF">
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
-                            <div class="vault-name">Minion Motion Loop 01</div>
+                            <div class="vault-name">Collage Motion GIF</div>
                         </div>
                         <span class="zoom-icon"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/animation_gray%20(1).gif', 'Gray Minion Animation')">
-                    <img src="images/blog/animation_gray%20(1).gif" alt="Gray Minion Animation">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Fire01.gif', 'Fire VFX Loop 01')">
+                    <img src="images/ui/Fire01.gif" alt="Fire VFX Loop 01">
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
-                            <div class="vault-name">Gray Minion Animation</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
-                    </div>
-                </div>
-
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/blog/ezgif.com-gif-maker%20(9).gif', 'Minion Motion Loop 02')">
-                    <img src="images/blog/ezgif.com-gif-maker%20(9).gif" alt="Minion Motion Loop 02">
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Animated GIF</span>
-                            <div class="vault-name">Minion Motion Loop 02</div>
+                            <div class="vault-name">Fire VFX Loop 01</div>
                         </div>
                         <span class="zoom-icon"><i class="fa fa-expand"></i></span>
                     </div>
@@ -1451,11 +1451,11 @@
             </div>
 
             <div class="srv-grid">
-                <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Studio Craft Reel')">
+                <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Craft Reel')">
                     <video src="images/misc/video-left.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
                         <div>
-                            <span class="vault-type">Studio Reel</span>
+                            <span class="vault-type">Craft Reel</span>
                             <div class="vault-name">Click to Play</div>
                         </div>
                         <span class="zoom-icon"><i class="fa fa-play"></i></span>
@@ -1572,11 +1572,138 @@
     </div>
 
     <script>
-        // 1. Pure Code Animated VFX Particle & Energy Grid (Crimson + Slate Palette)
+        // 1. Low-Memory Centre Geometric HUD Animation
+        (function initCentreHud() {
+            const hudCanvas = document.getElementById('heroHudCanvas');
+            if (!hudCanvas) return;
+            const hctx = hudCanvas.getContext('2d');
+            let size = 440;
+            let dpr = 1;
+            let angle = 0;
+            let animId = null;
+
+            function setupHud() {
+                const rect = hudCanvas.getBoundingClientRect();
+                size = Math.max(260, Math.floor(rect.width || 440));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                hudCanvas.width = size * dpr;
+                hudCanvas.height = size * dpr;
+                hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            setupHud();
+            window.addEventListener('resize', setupHud);
+
+            function drawPolygon(cx, cy, radius, sides, rot) {
+                hctx.beginPath();
+                for (let i = 0; i <= sides; i++) {
+                    const a = rot + (i * Math.PI * 2) / sides;
+                    const x = cx + Math.cos(a) * radius;
+                    const y = cy + Math.sin(a) * radius;
+                    if (i === 0) hctx.moveTo(x, y);
+                    else hctx.lineTo(x, y);
+                }
+                hctx.stroke();
+            }
+
+            function renderHud() {
+                if (document.hidden) {
+                    animId = requestAnimationFrame(renderHud);
+                    return;
+                }
+
+                hctx.clearRect(0, 0, size, size);
+                const cx = size / 2;
+                const cy = size / 2;
+                const R = size * 0.42;
+
+                // Crosshairs
+                hctx.strokeStyle = 'rgba(255, 212, 0, 0.16)';
+                hctx.lineWidth = 1;
+                hctx.beginPath();
+                hctx.moveTo(cx - R * 1.12, cy);
+                hctx.lineTo(cx + R * 1.12, cy);
+                hctx.moveTo(cx, cy - R * 1.12);
+                hctx.lineTo(cx, cy + R * 1.12);
+                hctx.stroke();
+
+                // Outer tick ring
+                hctx.save();
+                hctx.translate(cx, cy);
+                hctx.rotate(angle * 0.35);
+                const ticks = 60;
+                for (let i = 0; i < ticks; i++) {
+                    const a = (i * Math.PI * 2) / ticks;
+                    const inner = i % 5 === 0 ? R * 0.91 : R * 0.95;
+                    hctx.beginPath();
+                    hctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+                    hctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+                    hctx.strokeStyle = i % 5 === 0 ? 'rgba(255, 212, 0, 0.7)' : 'rgba(255, 212, 0, 0.25)';
+                    hctx.lineWidth = i % 5 === 0 ? 1.5 : 1;
+                    hctx.stroke();
+                }
+                hctx.restore();
+
+                // Rotating segmented arcs
+                hctx.lineWidth = 3;
+                hctx.strokeStyle = 'rgba(255, 212, 0, 0.78)';
+                for (let i = 0; i < 3; i++) {
+                    const start = angle * 0.9 + (i * Math.PI * 2) / 3;
+                    hctx.beginPath();
+                    hctx.arc(cx, cy, R * 0.78, start, start + Math.PI * 0.42);
+                    hctx.stroke();
+                }
+
+                // Counter-rotating amber ring
+                hctx.lineWidth = 1.6;
+                hctx.strokeStyle = 'rgba(255, 158, 0, 0.65)';
+                for (let i = 0; i < 4; i++) {
+                    const start = -angle * 1.25 + (i * Math.PI) / 2;
+                    hctx.beginPath();
+                    hctx.arc(cx, cy, R * 0.63, start, start + 0.55);
+                    hctx.stroke();
+                }
+
+                // Rotating Sacred/HUD Polygons
+                hctx.lineWidth = 1.4;
+                hctx.strokeStyle = 'rgba(255, 240, 140, 0.75)';
+                drawPolygon(cx, cy, R * 0.48, 5, angle * 1.1);
+                hctx.strokeStyle = 'rgba(255, 180, 0, 0.55)';
+                drawPolygon(cx, cy, R * 0.48, 5, -angle * 1.1 + Math.PI / 5);
+                hctx.strokeStyle = 'rgba(255, 212, 0, 0.85)';
+                drawPolygon(cx, cy, R * 0.31, 3, angle * 1.8);
+
+                // Orbiting energy node
+                const orbX = cx + Math.cos(angle * 2.2) * (R * 0.63);
+                const orbY = cy + Math.sin(angle * 2.2) * (R * 0.63);
+                hctx.beginPath();
+                hctx.arc(orbX, orbY, 3.5, 0, Math.PI * 2);
+                hctx.fillStyle = '#fff394';
+                hctx.fill();
+
+                // Pulsing Core
+                const pulse = 1 + Math.sin(angle * 4) * 0.14;
+                hctx.beginPath();
+                hctx.arc(cx, cy, R * 0.11 * pulse, 0, Math.PI * 2);
+                hctx.strokeStyle = '#ffd400';
+                hctx.lineWidth = 2;
+                hctx.stroke();
+
+                hctx.beginPath();
+                hctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                hctx.fillStyle = '#ffd400';
+                hctx.fill();
+
+                angle += 0.012;
+                animId = requestAnimationFrame(renderHud);
+            }
+
+            renderHud();
+        })();
+
+        // 2. Low-Memory Subtle Background Particles
         const canvas = document.getElementById('vfx-bg-canvas');
         const ctx = canvas.getContext('2d');
         let particles = [];
-        const mouse = { x: null, y: null };
 
         function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -1584,67 +1711,40 @@
         }
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
 
-        const count = Math.min(65, Math.floor(window.innerWidth / 24));
+        const count = Math.min(36, Math.floor(window.innerWidth / 38));
         for (let i = 0; i < count; i++) {
             particles.push({
                 x: Math.random() * canvas.width,
                 y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.65,
-                vy: (Math.random() - 0.5) * 0.65,
-                r: Math.random() * 2 + 1,
-                crimson: i % 3 === 0
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: Math.random() * 1.8 + 0.8,
+                gold: i % 3 === 0
             });
         }
 
         function animateVFX() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (!document.hidden) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
-
-                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = mouse.x - p.x;
-                    const dy = mouse.y - p.y;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < 130) {
-                        p.x -= dx * 0.008;
-                        p.y -= dy * 0.008;
-                    }
-                }
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.crimson ? 'rgba(195, 7, 63, 0.55)' : 'rgba(154, 152, 160, 0.35)';
-                ctx.fill();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const q = particles[j];
-                    const d = Math.hypot(p.x - q.x, p.y - q.y);
-                    if (d < 115) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(q.x, q.y);
-                        ctx.strokeStyle = `rgba(195, 7, 63, ${0.14 * (1 - d / 115)})`;
-                        ctx.lineWidth = 0.7;
-                        ctx.stroke();
-                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold ? 'rgba(255, 212, 0, 0.42)' : 'rgba(158, 157, 153, 0.25)';
+                    ctx.fill();
                 }
             }
             requestAnimationFrame(animateVFX);
         }
         animateVFX();
 
-        // 2. Portfolio Filter Tabs
+        // 3. Portfolio Filter Tabs
         const filterBtns = document.querySelectorAll('.f-btn');
         const vaultCards = document.querySelectorAll('.vault-card');
 
@@ -1664,7 +1764,7 @@
             });
         });
 
-        // 3. Fullscreen Lightbox Preview (Plays Only When Clicked)
+        // 4. Fullscreen Lightbox Preview (Plays Only When Clicked)
         const lightbox = document.getElementById('mediaLightbox');
         const lightboxStage = document.getElementById('lightboxStage');
         const lightboxTitle = document.getElementById('lightboxTitle');
