@@ -3,30 +3,31 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Sourabh Sharma | 2D Animator, VFX & Motion Designer</title>
+    <title>Sourabh Sharma — 2D Animator, Game VFX & Motion Director</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Sourabh Sharma — Canada-based 2D Animator, Game Visuals & VFX Specialist, and Motion Designer.">
+    <meta name="description" content="Portfolio of Sourabh Sharma — Canada-based 2D Animator, Game VFX Artist, and Motion Designer.">
     <meta name="author" content="Sourabh Sharma">
 
-    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <!-- Distinctive Display & Editorial Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <style>
         :root {
-            --bg-dark: #090b10;
-            --surface: rgba(255, 255, 255, 0.04);
-            --surface-hover: rgba(255, 255, 255, 0.08);
-            --border: rgba(255, 255, 255, 0.1);
-            --border-glow: rgba(56, 189, 248, 0.45);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-2: #818cf8;
-            --radius-lg: 24px;
-            --radius-md: 16px;
+            --bg: #07080b;
+            --bg-elevated: #0e1017;
+            --card: #12151f;
+            --border: rgba(255, 255, 255, 0.11);
+            --text: #f4f4f6;
+            --muted: #9ca3af;
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.25);
+            --cyan: #22d3ee;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * {
@@ -40,509 +41,657 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        h1, h2, h3, h4, .brand-font {
-            font-family: 'Space Grotesk', sans-serif;
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
         }
 
-        /* Ambient Background Glows */
-        .ambient-glow {
+        /* Subtle Film Grain Overlay */
+        body::after {
+            content: "";
             position: fixed;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: -1;
+            inset: 0;
             pointer-events: none;
-            opacity: 0.25;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: radial-gradient(#ffffff 0.75px, transparent 0.75px);
+            background-size: 18px 18px;
         }
-        .glow-1 { top: -120px; left: -120px; background: var(--accent); }
-        .glow-2 { bottom: 10%; right: -120px; background: var(--accent-2); }
 
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 28px;
         }
 
-        /* Floating Liquid Glass Navbar */
-        .floating-nav {
+        /* Top HUD Navigation */
+        .hud-nav {
             position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
+            top: 0;
+            left: 0;
+            right: 0;
             z-index: 1000;
-            width: calc(100% - 32px);
-            max-width: 1080px;
-            background: rgba(15, 19, 29, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 12px 24px;
+            padding: 18px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+            background: linear-gradient(to bottom, rgba(7, 8, 11, 0.9), rgba(7, 8, 11, 0));
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .logo {
-            font-weight: 700;
-            font-size: 18px;
-            color: var(--text-main);
+        .brand {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            color: var(--text);
             text-decoration: none;
-            letter-spacing: -0.3px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .logo-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            box-shadow: 0 0 12px var(--accent);
+        .brand-tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 3px 8px;
+            border: 1px solid var(--amber);
+            color: var(--amber);
+            border-radius: 4px;
+            text-transform: uppercase;
         }
 
-        .nav-links {
+        .nav-menu {
             display: flex;
             list-style: none;
-            gap: 28px;
+            gap: 32px;
         }
 
-        .nav-links a {
-            color: var(--text-muted);
+        .nav-menu a {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
             transition: color 0.2s ease;
         }
 
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--text-main);
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--amber);
         }
 
-        .btn-cv {
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: #050811;
+        .nav-cv {
+            font-family: var(--font-mono);
+            font-size: 12px;
             font-weight: 700;
-            font-size: 13px;
-            padding: 9px 18px;
-            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 10px 18px;
+            border-radius: 6px;
+            background: var(--amber);
+            color: #07080b;
             text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .btn-cv:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            min-height: 92vh;
-            display: flex;
-            align-items: center;
-            padding: 130px 0 80px;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 32px;
-            align-items: center;
-        }
-
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            font-size: 13px;
-            color: var(--accent);
-            margin-bottom: 20px;
-        }
-
-        .status-pulse {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 10px #22c55e;
-        }
-
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 62px);
-            line-height: 1.08;
-            letter-spacing: -1.5px;
-            margin-bottom: 20px;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 20%, var(--accent) 65%, var(--accent-2) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: var(--text-muted);
-            max-width: 560px;
-            margin-bottom: 30px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            align-items: center;
-        }
-
-        .btn-primary {
-            background: #ffffff;
-            color: #090b10;
-            padding: 13px 26px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
-            transition: transform 0.2s ease;
-        }
-
-        .btn-primary:hover {
+        .nav-cv:hover {
             transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--amber-glow);
         }
 
-        .btn-glass {
-            background: var(--surface);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 13px 24px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background 0.2s ease;
-        }
-
-        .btn-glass:hover {
-            background: var(--surface-hover);
-        }
-
-        .hero-reel-card {
+        /* FULL-SCREEN HERO VIDEO SECTION */
+        .hero-fullscreen {
             position: relative;
-            border-radius: var(--radius-lg);
+            width: 100%;
+            height: 100vh;
+            min-height: 640px;
             overflow: hidden;
-            border: 1px solid var(--border);
-            background: #111520;
-            aspect-ratio: 4 / 4.5;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 72px;
         }
 
-        .hero-reel-card video {
+        .hero-fullscreen video {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
+            z-index: 0;
         }
 
-        .reel-overlay-tag {
+        .hero-vignette {
             position: absolute;
-            bottom: 16px;
-            left: 16px;
-            right: 16px;
-            background: rgba(9, 11, 16, 0.72);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            padding: 12px 16px;
-            border-radius: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 70% 35%, rgba(7, 8, 11, 0.15) 0%, rgba(7, 8, 11, 0.78) 85%),
+                linear-gradient(to top, #07080b 6%, rgba(7, 8, 11, 0.35) 50%, rgba(7, 8, 11, 0.65) 100%);
         }
 
-        /* Section Common */
-        section {
-            padding: 85px 0;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
         }
 
-        .section-header {
-            margin-bottom: 40px;
+        .hero-grid-inner {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
+            gap: 32px;
             flex-wrap: wrap;
-            gap: 16px;
         }
 
-        .section-kicker {
-            color: var(--accent);
-            font-size: 13px;
+        .hero-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            background: var(--amber);
+        }
+
+        .hero-title {
+            font-size: clamp(40px, 6.2vw, 82px);
+            font-weight: 800;
+            line-height: 0.98;
+            letter-spacing: -2px;
+            max-width: 820px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--amber);
+        }
+
+        .hero-sub {
+            max-width: 540px;
+            color: #d1d5db;
+            font-size: 16px;
+            margin-bottom: 28px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-solid {
+            background: var(--text);
+            color: var(--bg);
+            padding: 14px 28px;
+            border-radius: 6px;
             font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-solid:hover {
+            background: var(--amber);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: rgba(7, 8, 11, 0.55);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text);
+            padding: 14px 26px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .hero-reel-trigger {
+            background: rgba(18, 21, 31, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 16px 22px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-reel-trigger:hover {
+            border-color: var(--amber);
+            transform: translateY(-2px);
+        }
+
+        .play-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--amber);
+            color: #07080b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 96px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 44px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sec-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--amber);
             letter-spacing: 1.5px;
             text-transform: uppercase;
             display: block;
             margin-bottom: 6px;
         }
 
-        .section-title {
-            font-size: clamp(28px, 3.5vw, 40px);
-            letter-spacing: -0.8px;
+        .sec-title {
+            font-size: clamp(30px, 4vw, 48px);
+            letter-spacing: -1px;
+            line-height: 1.05;
         }
 
-        /* Bento Grid System */
-        .bento-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
-        }
-
-        .bento-card:hover {
-            border-color: var(--border-glow);
-            background: var(--surface-hover);
-            transform: translateY(-3px);
-        }
-
-        /* Experiences & Education Bento */
-        .exp-bento-grid {
+        /* ABOUT + PHOTO (2.jpg) + EXPERIENCE SPLIT */
+        .about-exp-grid {
             display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 20px;
+            grid-template-columns: 380px 1fr;
+            gap: 36px;
+            align-items: start;
         }
 
-        .exp-summary { grid-column: span 12; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .exp-work { grid-column: span 7; }
-        .exp-edu { grid-column: span 5; }
-
-        .stat-pills {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .stat-pill {
-            background: rgba(255, 255, 255, 0.04);
+        .profile-card {
+            position: sticky;
+            top: 96px;
+            background: var(--card);
             border: 1px solid var(--border);
-            padding: 12px 18px;
-            border-radius: 16px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .profile-photo-wrap {
+            position: relative;
+            aspect-ratio: 4 / 4.6;
+            overflow: hidden;
+        }
+
+        .profile-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            background: rgba(7, 8, 11, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-meta {
+            padding: 22px;
+        }
+
+        .profile-meta p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .mini-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
             text-align: center;
         }
 
-        .stat-pill strong {
+        .mini-stat {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 10px 6px;
+            border-radius: 8px;
+        }
+
+        .mini-stat strong {
             display: block;
+            font-family: var(--font-display);
+            font-size: 20px;
+            color: var(--amber);
+        }
+
+        .mini-stat span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .exp-stack {
+            display: grid;
+            gap: 24px;
+        }
+
+        .panel-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .panel-box h3 {
             font-size: 22px;
-            color: var(--accent);
-            font-family: 'Space Grotesk', sans-serif;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .stat-pill span {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .timeline-item {
+        .role-row {
             padding: 16px 0;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .timeline-item:last-child {
+        .role-row:last-child {
             border-bottom: none;
             padding-bottom: 0;
         }
 
-        .timeline-role {
-            font-weight: 600;
-            font-size: 16px;
+        .role-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--text);
         }
 
-        .timeline-company {
-            color: var(--text-muted);
+        .role-org {
             font-size: 14px;
+            color: var(--muted);
         }
 
-        .timeline-year {
+        .role-date {
+            font-family: var(--font-mono);
             font-size: 12px;
+            color: var(--amber);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.25);
             padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--accent);
-            font-weight: 600;
+            border-radius: 4px;
         }
 
-        /* Portfolio Filter & Bento Grid */
-        .filter-bar {
+        /* PORTFOLIO SHOWCASE GRID + CLICK-TO-PREVIEW LIGHTBOX */
+        .filter-tabs {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .filter-btn {
-            background: var(--surface);
+        .tab-btn {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            background: var(--card);
             border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 600;
+            color: var(--muted);
+            padding: 9px 16px;
+            border-radius: 6px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--text-main);
-            color: var(--bg-dark);
-            border-color: var(--text-main);
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--amber);
+            color: #07080b;
+            border-color: var(--amber);
+            font-weight: 700;
         }
 
-        .portfolio-bento {
+        .media-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
-        .work-card {
+        .media-item {
             position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
+            background: var(--card);
             border: 1px solid var(--border);
-            background: #111520;
-            aspect-ratio: 16 / 11;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
             cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .work-card.featured {
+        .media-item.wide {
             grid-column: span 2;
-            aspect-ratio: 16 / 9;
         }
 
-        .work-card img, .work-card video {
+        .media-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--amber);
+        }
+
+        .media-item video, .media-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.45s ease;
+            display: block;
         }
 
-        .work-card:hover img, .work-card:hover video {
-            transform: scale(1.05);
-        }
-
-        .work-caption {
+        .media-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(9, 11, 16, 0.9) 10%, transparent 65%);
+            background: linear-gradient(to top, rgba(7, 8, 11, 0.92) 8%, rgba(7, 8, 11, 0.15) 60%, transparent 100%);
+            padding: 18px;
             display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 22px;
+            justify-content: space-between;
+            align-items: flex-end;
         }
 
-        .work-tag {
+        .media-cat {
+            font-family: var(--font-mono);
             font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
+            color: var(--amber);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .media-title {
+            font-size: 18px;
             font-weight: 700;
-            margin-bottom: 4px;
         }
 
-        .work-caption h3 {
-            font-size: 20px;
+        .expand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(7, 8, 11, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
-        /* Services Bento */
-        .services-bento {
+        .media-item:hover .expand-badge {
+            background: var(--amber);
+            color: #07080b;
+            border-color: var(--amber);
+        }
+
+        /* SERVICES WITH VIDEO PREVIEW */
+        .services-layout {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 28px;
+            align-items: stretch;
         }
 
-        .service-icon {
-            width: 48px;
-            height: 48px;
+        .service-reel-box {
+            position: relative;
             border-radius: 14px;
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            margin-bottom: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            min-height: 340px;
+            cursor: pointer;
         }
 
-        .service-card h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
+        .service-reel-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .service-card p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* Contact Bento */
-        .contact-bento {
+        .service-cards-stack {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 24px;
+            gap: 16px;
         }
 
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .contact-item:last-of-type {
-            border-bottom: none;
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
+        .srv-card {
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
+            padding: 22px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: border-color 0.2s ease;
+        }
+
+        .srv-card:hover {
+            border-color: var(--amber);
+        }
+
+        .srv-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--amber);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent);
+            font-size: 18px;
+            flex-shrink: 0;
         }
 
-        .social-row {
+        /* CONTACT SECTION WITH contact.gif & contact.mp4 */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 28px;
+        }
+
+        .contact-media-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-banner {
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-banner video, .contact-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-details-body {
+            padding: 24px;
+        }
+
+        .c-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .c-row span:first-child {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .socials {
             display: flex;
             gap: 10px;
-            margin-top: 22px;
+            margin-top: 20px;
         }
 
-        .social-pill {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+        .socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
             border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -550,448 +699,628 @@
             transition: all 0.2s ease;
         }
 
-        .social-pill:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-2px);
+        .socials a:hover {
+            background: var(--amber);
+            color: #07080b;
+            border-color: var(--amber);
         }
 
-        .modern-form {
-            display: grid;
-            gap: 14px;
-        }
-
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .modern-input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.04);
+        .form-card {
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 14px;
+            padding: 28px;
+        }
+
+        .field {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
             padding: 14px 16px;
-            color: var(--text-main);
+            color: var(--text);
             font-family: inherit;
             font-size: 14px;
+            margin-bottom: 14px;
             outline: none;
-            transition: border-color 0.2s ease;
         }
 
-        .modern-input:focus {
-            border-color: var(--accent);
+        .field:focus {
+            border-color: var(--amber);
         }
 
-        textarea.modern-input {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            color: #050811;
+        .submit-btn {
+            width: 100%;
+            background: var(--amber);
+            color: #07080b;
             border: none;
-            border-radius: 14px;
-            padding: 14px 24px;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: var(--font-mono);
             font-weight: 700;
-            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             cursor: pointer;
-            transition: opacity 0.2s ease;
         }
 
-        .btn-submit:hover {
-            opacity: 0.92;
+        /* FULL-SCREEN LIGHTBOX PREVIEW MODAL */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(4, 5, 8, 0.94);
+            backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            background: #0b0d14;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+        }
+
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .lightbox-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover {
+            background: var(--amber);
+            color: #07080b;
+        }
+
+        .lightbox-stage {
+            width: 100%;
+            max-height: 78vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-stage video, .lightbox-stage img {
+            width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
         }
 
         footer {
-            border-top: 1px solid var(--border);
             padding: 32px 0;
+            border-top: 1px solid var(--border);
             text-align: center;
-            color: var(--text-muted);
-            font-size: 13px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--muted);
         }
 
-        @media (max-width: 900px) {
-            .hero-grid, .contact-bento, .services-bento, .portfolio-bento {
+        @media (max-width: 960px) {
+            .about-exp-grid, .services-layout, .contact-layout {
                 grid-template-columns: 1fr;
             }
-            .exp-work, .exp-edu, .work-card.featured {
+            .profile-card {
+                position: static;
+            }
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+            .media-item.wide {
                 grid-column: span 1;
             }
-            .nav-links {
+            .nav-menu {
                 display: none;
-            }
-            .form-row-2 {
-                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
 
-    <!-- Floating Glass Navigation -->
-    <nav class="floating-nav">
-        <a href="#section-home" class="logo">
-            <span class="logo-dot"></span>
+    <!-- Top Studio HUD Nav -->
+    <nav class="hud-nav">
+        <a href="#section-home" class="brand">
             Motion Sourabh
+            <span class="brand-tag">VFX • 2D • UI</span>
         </a>
 
-        <ul class="nav-links">
-            <li><a href="#section-home" class="active">Home</a></li>
-            <li><a href="#section-experiences">Experience</a></li>
-            <li><a href="#section-portfolio">Portfolio</a></li>
-            <li><a href="#section-services">Services</a></li>
-            <li><a href="#section-contact">Contact</a></li>
+        <ul class="nav-menu">
+            <li><a href="#section-home" class="active">01 // Home</a></li>
+            <li><a href="#section-experiences">02 // Experience</a></li>
+            <li><a href="#section-portfolio">03 // Showcase</a></li>
+            <li><a href="#section-services">04 // Services</a></li>
+            <li><a href="#section-contact">05 // Contact</a></li>
         </ul>
 
-        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="btn-cv">
-            <i class="fa fa-download"></i> Download CV
+        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="nav-cv">
+            <i class="fa fa-file-pdf-o"></i> Download CV
         </a>
     </nav>
 
-    <!-- HERO SECTION -->
-    <header id="section-home" class="hero">
-        <div class="container">
-            <div class="hero-grid">
+    <!-- FULL-SCREEN HERO VIDEO SECTION -->
+    <header id="section-home" class="hero-fullscreen">
+        <video src="images/videos/videoplayback-3.mp4" loop muted autoplay playsinline poster="images/background/1.jpg"></video>
+        <div class="hero-vignette"></div>
+
+        <div class="container hero-content">
+            <div class="hero-grid-inner">
                 <div>
-                    <div class="status-badge">
-                        <span class="status-pulse"></span>
-                        Cambridge, ON • Available for Projects
-                    </div>
-                    <h1>
-                        Crafting <span class="gradient-text">2D Animation, Game VFX</span> & Motion Stories.
+                    <div class="hero-eyebrow">Cambridge, ON • Canada</div>
+                    <h1 class="hero-title">
+                        Sourabh Sharma<br>
+                        <span>2D Animator & Game VFX</span>
                     </h1>
-                    <p>
-                        Hi, I'm <strong>Sourabh Sharma</strong> — a Canada-based 2D Animator and Visual Effects Specialist bringing games, digital products, and brand stories to life.
+                    <p class="hero-sub">
+                        5+ years crafting game animations, dynamic visual effects, commercial motion graphics, and interactive game UI for studios and global brands.
                     </p>
-                    <div class="hero-actions">
-                        <a href="#section-portfolio" class="btn-primary">Explore Work</a>
-                        <a href="#section-contact" class="btn-glass">Let's Talk</a>
+                    <div class="hero-cta-group">
+                        <a href="#section-portfolio" class="btn-solid">Explore All Works</a>
+                        <a href="#section-contact" class="btn-outline">Hire / Collaborate</a>
                     </div>
                 </div>
 
-                <div class="hero-reel-card">
-                    <video src="images/videos/videoplayback-3.mp4" loop muted autoplay playsinline poster="images/background/1.jpg"></video>
-                    <div class="reel-overlay-tag">
-                        <span><strong>Showreel Preview</strong></span>
-                        <span style="color: var(--accent);">2D • VFX • UI</span>
+                <!-- Click to open hero showreel in full lightbox -->
+                <div class="hero-reel-trigger" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Main Showreel')">
+                    <div class="play-circle"><i class="fa fa-play"></i></div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 14px;">Watch Full Showreel</div>
+                        <div style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">Click for Fullscreen + Controls</div>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- EXPERIENCE & EDUCATION BENTO -->
+    <!-- ABOUT (WITH YOUR PHOTO 2.jpg) & EXPERIENCE -->
     <section id="section-experiences">
         <div class="container">
-            <div class="section-header">
+            <div class="sec-head">
                 <div>
-                    <span class="section-kicker">Background</span>
-                    <h2 class="section-title">Experience & Education</h2>
+                    <span class="sec-num">02 // Profile & Career</span>
+                    <h2 class="sec-title">Experience & Background</h2>
                 </div>
             </div>
 
-            <div class="exp-bento-grid">
-                <div class="bento-card exp-summary">
-                    <p style="max-width: 650px; color: var(--text-muted);">
-                        5+ years of experience creating game animations, visual effects, storyboards, and motion graphics for global clients. Former Game Art Team Lead and 1st-place filmmaking competition winner.
-                    </p>
-                    <div class="stat-pills">
-                        <div class="stat-pill">
-                            <strong>5+</strong>
-                            <span>Years Exp.</span>
+            <div class="about-exp-grid">
+                <!-- Left Column: Your Photo 2.jpg -->
+                <div class="profile-card">
+                    <div class="profile-photo-wrap">
+                        <img src="images/misc/2.jpg" alt="Sourabh Sharma">
+                        <div class="profile-badge">
+                            <div>
+                                <strong style="display: block; font-size: 15px;">Sourabh Sharma</strong>
+                                <span style="font-size: 12px; color: var(--muted);">Visual & Motion Designer</span>
+                            </div>
+                            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--amber);">ON, CA</span>
                         </div>
-                        <div class="stat-pill">
-                            <strong>1st</strong>
-                            <span>Film Award</span>
-                        </div>
-                        <div class="stat-pill">
-                            <strong>Global</strong>
-                            <span>Clients</span>
+                    </div>
+                    <div class="profile-meta">
+                        <p>
+                            Experienced in storyboards, 2D character animation, game VFX, and social media motion design. Led a creative team at a game studio and won 1st prize in a filmmaking competition.
+                        </p>
+                        <div class="mini-stats">
+                            <div class="mini-stat">
+                                <strong>5+</strong>
+                                <span>Years</span>
+                            </div>
+                            <div class="mini-stat">
+                                <strong>1st</strong>
+                                <span>Film Prize</span>
+                            </div>
+                            <div class="mini-stat">
+                                <strong>15+</strong>
+                                <span>Projects</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bento-card exp-work">
-                    <h3 style="margin-bottom: 14px;">Work History</h3>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">Social Media Designer</div>
-                            <div class="timeline-company">Scorpius Immigration Services · Permanent Full-time</div>
-                        </div>
-                        <span class="timeline-year">Sep 2023 – Jan 2025 · 1 yr 5 mo</span>
-                    </div>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">Team Lead — Game Art & Animation</div>
-                            <div class="timeline-company">Adhyay Studios</div>
-                        </div>
-                        <span class="timeline-year">2021 – 2022</span>
-                    </div>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">2D Animator</div>
-                            <div class="timeline-company">Big Bee Studios</div>
-                        </div>
-                        <span class="timeline-year">2018 – 2021</span>
-                    </div>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">Motion Designer</div>
-                            <div class="timeline-company">Armaan Production</div>
-                        </div>
-                        <span class="timeline-year">2018</span>
-                    </div>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">Animator & Graphic Designer</div>
-                            <div class="timeline-company">PurplePink Studios</div>
-                        </div>
-                        <span class="timeline-year">2017 – 2018</span>
-                    </div>
-                </div>
+                <!-- Right Column: Work Experience & Education -->
+                <div class="exp-stack">
+                    <div class="panel-box">
+                        <h3><i class="fa fa-briefcase" style="color: var(--amber);"></i> Work Experience</h3>
 
-                <div class="bento-card exp-edu">
-                    <h3 style="margin-bottom: 14px;">Education</h3>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">Virtual Reality Production</div>
-                            <div class="timeline-company">Conestoga College, Canada</div>
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Social Media Designer</div>
+                                <div class="role-org">Scorpius Immigration Services · Permanent Full-time</div>
+                            </div>
+                            <span class="role-date">Sep 2023 - Jan 2025 · 1 yr 5 mo</span>
                         </div>
-                        <span class="timeline-year">2022 – Present</span>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Team Lead — Game Art & Animation</div>
+                                <div class="role-org">Adhyay Studio</div>
+                            </div>
+                            <span class="role-date">2021 - 2022</span>
+                        </div>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">2D Animator</div>
+                                <div class="role-org">Big Bee Studios</div>
+                            </div>
+                            <span class="role-date">2018 - 2021</span>
+                        </div>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Motion Designer</div>
+                                <div class="role-org">Armaan Production</div>
+                            </div>
+                            <span class="role-date">2018</span>
+                        </div>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Animator & Graphic Designer</div>
+                                <div class="role-org">PurplePink Studios</div>
+                            </div>
+                            <span class="role-date">2017 - 2018</span>
+                        </div>
                     </div>
-                    <div class="timeline-item">
-                        <div>
-                            <div class="timeline-role">B.Sc. Animation & Multimedia</div>
-                            <div class="timeline-company">Chandigarh University</div>
+
+                    <div class="panel-box">
+                        <h3><i class="fa fa-graduation-cap" style="color: var(--amber);"></i> Education</h3>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Virtual Reality Production</div>
+                                <div class="role-org">Conestoga College, Canada</div>
+                            </div>
+                            <span class="role-date">2022 - Present</span>
                         </div>
-                        <span class="timeline-year">2014 – 2017</span>
+
+                        <div class="role-row">
+                            <div>
+                                <div class="role-title">Bachelor of Animation & Multimedia</div>
+                                <div class="role-org">Chandigarh University</div>
+                            </div>
+                            <span class="role-date">2014 - 2017</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PORTFOLIO BENTO -->
+    <!-- PORTFOLIO SHOWCASE (ALL VIDEOS, GIFs & GAME UI) -->
     <section id="section-portfolio">
         <div class="container">
-            <div class="section-header">
+            <div class="sec-head">
                 <div>
-                    <span class="section-kicker">Selected Works</span>
-                    <h2 class="section-title">Featured Portfolio</h2>
+                    <span class="sec-num">03 // Click Any Item to Preview Fullscreen</span>
+                    <h2 class="sec-title">Motion, GIFs & Game Art</h2>
                 </div>
 
-                <div class="filter-bar">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="motion">Animation & Video</button>
-                    <button class="filter-btn" data-filter="game">Game UI & Art</button>
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all">All (16)</button>
+                    <button class="tab-btn" data-filter="video">Videos & VFX</button>
+                    <button class="tab-btn" data-filter="gif">Animated GIFs</button>
+                    <button class="tab-btn" data-filter="game">Game UI & Art</button>
                 </div>
             </div>
 
-            <div class="portfolio-bento">
-                <div class="work-card featured" data-category="motion">
+            <div class="media-grid">
+                <!-- New Uploaded Videos -->
+                <div class="media-item wide" data-cat="video" onclick="openLightbox('video', 'images/videos/monsters.mp4', 'Monsters — Game Animation & VFX')">
                     <video src="images/videos/monsters.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Animation & VFX</span>
-                        <h3>Monsters</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Game VFX & Animation</span>
+                            <div class="media-title">Monsters</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/tower-of-might-new-update.mp4', 'Tower of Might — New Update')">
                     <video src="images/videos/tower-of-might-new-update.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Game Update Motion</span>
-                        <h3>Tower of Might New Update</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Game Promo Video</span>
+                            <div class="media-title">Tower of Might Update</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/army.mp4', 'Army — Character & Battle Motion')">
                     <video src="images/videos/army.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Motion & Action</span>
-                        <h3>Army</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">2D Game Animation</span>
+                            <div class="media-title">Army</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/army%202.mp4', 'Army 2 — Action Sequence')">
                     <video src="images/videos/army%202.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Motion & Action</span>
-                        <h3>Army 2</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">2D Game Animation</span>
+                            <div class="media-title">Army 2</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/img-3.mp4', 'Visual Motion Showcase')">
                     <video src="images/videos/img-3.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Visual Motion</span>
-                        <h3>Img-3</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Motion Design</span>
+                            <div class="media-title">Visual Motion 03</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/bandicam-2022-07-07-10-21-35-209.mp4', 'Gameplay & Engine Capture')">
                     <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Gameplay & Capture</span>
-                        <h3>Gameplay Reel</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Gameplay Capture</span>
+                            <div class="media-title">In-Game FX Demo</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="motion">
+                <!-- Animated GIFs from GitHub -->
+                <div class="media-item" data-cat="gif" onclick="openLightbox('image', 'images/videos/Food%20Delivery%20App_x264.gif', 'Food Delivery App — Motion GIF')">
+                    <img src="images/videos/Food%20Delivery%20App_x264.gif" alt="Food Delivery App GIF">
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Animated GIF • UI Motion</span>
+                            <div class="media-title">Food Delivery App</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="media-item" data-cat="gif" onclick="openLightbox('image', 'images/videos/muscle%20mountain%20product%20launch.gif', 'Muscle Mountain Product Launch GIF')">
+                    <img src="images/videos/muscle%20mountain%20product%20launch.gif" alt="Muscle Mountain Product Launch">
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Animated GIF • Product Ad</span>
+                            <div class="media-title">Muscle Mountain Launch</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="media-item" data-cat="gif" onclick="openLightbox('image', 'images/videos/matress_ad.gif', 'Mattress Commercial GIF')">
+                    <img src="images/videos/matress_ad.gif" alt="Mattress Ad GIF">
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Animated GIF • Commercial</span>
+                            <div class="media-title">Mattress Ad</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <!-- Existing Videos -->
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/video_cas.mp4', 'Visual Advertisement')">
                     <video src="images/videos/video_cas.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Motion & Commercial</span>
-                        <h3>Visual Advertisement</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Commercial Motion</span>
+                            <div class="media-title">Visual Advertisement</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="game">
-                    <img src="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg" alt="Game UI Panel">
-                    <div class="work-caption">
-                        <span class="work-tag">Game Interface</span>
-                        <h3>Game UI Panel</h3>
-                    </div>
-                </div>
-
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella — 2D Animation')">
                     <video src="images/videos/rainanimate.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">2D Animation</span>
-                        <h3>Yellow Umbrella</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">2D Animation</span>
+                            <div class="media-title">Yellow Umbrella</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="game">
-                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers Game Art">
-                    <div class="work-caption">
-                        <span class="work-tag">Game Visuals</span>
-                        <h3>Santa Delivers</h3>
-                    </div>
-                </div>
-
-                <div class="work-card" data-category="motion">
+                <div class="media-item" data-cat="video" onclick="openLightbox('video', 'images/videos/video-1.mp4', 'Social Media Influencer Motion')">
                     <video src="images/videos/video-1.mp4" loop muted autoplay playsinline></video>
-                    <div class="work-caption">
-                        <span class="work-tag">Social Media Motion</span>
-                        <h3>Influencer Reel</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Social Media Motion</span>
+                            <div class="media-title">Influencer Reel</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="game">
+                <!-- Game UI & Visual Art Images -->
+                <div class="media-item" data-cat="game" onclick="openLightbox('image', 'images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg', 'Royal Rescue — Game UI Panel')">
+                    <img src="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg" alt="Game UI Panel">
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Game Interface</span>
+                            <div class="media-title">Royal Rescue UI Panel</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="media-item" data-cat="game" onclick="openLightbox('image', 'images/ui/Santa-Delivers.jpg', 'Santa Delivers — Game Design')">
+                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers">
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Game Art & Design</span>
+                            <div class="media-title">Santa Delivers</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="media-item" data-cat="game" onclick="openLightbox('image', 'images/ui/img-1.jpg', 'London Sky — Visual Concept')">
                     <img src="images/ui/img-1.jpg" alt="London Sky">
-                    <div class="work-caption">
-                        <span class="work-tag">Visual Design</span>
-                        <h3>London Sky</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Visual Design</span>
+                            <div class="media-title">London Sky</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
 
-                <div class="work-card" data-category="game">
+                <div class="media-item" data-cat="game" onclick="openLightbox('image', 'images/ui/img-2.jpg', 'Brave Tide — Visual Design')">
                     <img src="images/ui/img-2.jpg" alt="Brave Tide">
-                    <div class="work-caption">
-                        <span class="work-tag">Concept & Layout</span>
-                        <h3>Brave Tide</h3>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Visual Design</span>
+                            <div class="media-title">Brave Tide</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SERVICES BENTO -->
+    <!-- SERVICES SECTION (WITH video-left.mp4) -->
     <section id="section-services">
         <div class="container">
-            <div class="section-header">
+            <div class="sec-head">
                 <div>
-                    <span class="section-kicker">What I Do</span>
-                    <h2 class="section-title">Services & Expertise</h2>
+                    <span class="sec-num">04 // Capabilities</span>
+                    <h2 class="sec-title">Services & Craft</h2>
                 </div>
             </div>
 
-            <div class="services-bento">
-                <div class="bento-card service-card">
-                    <div class="service-icon"><i class="fa fa-film"></i></div>
-                    <h3>2D Animation & Game VFX</h3>
-                    <p>Smooth character animations, dynamic visual effects, and frame-accurate motion built for mobile and PC games.</p>
+            <div class="services-layout">
+                <div class="service-reel-box" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Studio Craft Reel')">
+                    <video src="images/misc/video-left.mp4" loop muted autoplay playsinline></video>
+                    <div class="media-overlay">
+                        <div>
+                            <span class="media-cat">Studio Reel</span>
+                            <div class="media-title">Click to Expand</div>
+                        </div>
+                        <span class="expand-badge"><i class="fa fa-expand"></i></span>
+                    </div>
                 </div>
 
-                <div class="bento-card service-card">
-                    <div class="service-icon"><i class="fa fa-magic"></i></div>
-                    <h3>Motion Graphics & Ads</h3>
-                    <p>High-impact promotional videos, social media reels, and clean visual storytelling tailored for digital platforms.</p>
-                </div>
+                <div class="service-cards-stack">
+                    <div class="srv-card">
+                        <div class="srv-ico"><i class="fa fa-film"></i></div>
+                        <div>
+                            <h3>2D Animation & Game VFX</h3>
+                            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">
+                                Expressive 2D character cycles, combat FX, particle bursts, and frame-by-frame or Spine/rigged animation for games.
+                            </p>
+                        </div>
+                    </div>
 
-                <div class="bento-card service-card">
-                    <div class="service-icon"><i class="fa fa-gamepad"></i></div>
-                    <h3>Game UI & Visual Layouts</h3>
-                    <p>Polished game screens, HUD elements, and cohesive visual assets designed for clarity and player engagement.</p>
+                    <div class="srv-card">
+                        <div class="srv-ico"><i class="fa fa-magic"></i></div>
+                        <div>
+                            <h3>Social Media & Commercial Motion</h3>
+                            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">
+                                High-converting animated ads, brand reels, explainer GIFs, and motion templates built for Instagram, YouTube, and campaigns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="srv-card">
+                        <div class="srv-ico"><i class="fa fa-gamepad"></i></div>
+                        <div>
+                            <h3>Game UI & Visual Design</h3>
+                            <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">
+                                Reward screens, HUD layouts, promotional key art, and interactive UI polish tailored for mobile and PC titles.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CONTACT BENTO -->
+    <!-- CONTACT SECTION (WITH contact.mp4 & contact.gif) -->
     <section id="section-contact">
         <div class="container">
-            <div class="section-header">
+            <div class="sec-head">
                 <div>
-                    <span class="section-kicker">Get In Touch</span>
-                    <h2 class="section-title">Start a Project</h2>
+                    <span class="sec-num">05 // Connect</span>
+                    <h2 class="sec-title">Let's Create Together</h2>
                 </div>
             </div>
 
-            <div class="contact-bento">
-                <div class="bento-card">
-                    <h3 style="margin-bottom: 10px;">Contact Information</h3>
-                    <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 18px;">
-                        Reach out for freelance animation, game VFX, or studio collaborations.
-                    </p>
-
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fa fa-envelope-o"></i></div>
-                        <div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Email</div>
-                            <div>sourabh.s3282@gmail.com</div>
-                        </div>
+            <div class="contact-layout">
+                <div class="contact-media-card">
+                    <div class="contact-banner">
+                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" loop muted autoplay playsinline></video>
                     </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fa fa-phone"></i></div>
-                        <div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Phone</div>
-                            <div>226-808-8770</div>
+                    <div class="contact-details-body">
+                        <div class="c-row">
+                            <span>Email</span>
+                            <strong>sourabh.s3282@gmail.com</strong>
                         </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="fa fa-map-marker"></i></div>
-                        <div>
-                            <div style="font-size: 12px; color: var(--text-muted);">Location</div>
-                            <div>Cambridge, ON, Canada</div>
+                        <div class="c-row">
+                            <span>Phone</span>
+                            <strong>226-808-8770</strong>
                         </div>
-                    </div>
+                        <div class="c-row">
+                            <span>ArtStation</span>
+                            <strong>artstation.com/motionsourabh</strong>
+                        </div>
+                        <div class="c-row" style="border-bottom: none;">
+                            <span>Location</span>
+                            <strong>Cambridge, ON, Canada</strong>
+                        </div>
 
-                    <div class="social-row">
-                        <a href="https://www.artstation.com/motionsourabh" target="_blank" class="social-pill" aria-label="ArtStation"><i class="fa fa-id-card"></i></a>
-                        <a href="https://www.linkedin.com/in/motionsourabh" target="_blank" class="social-pill" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
-                        <a href="https://www.instagram.com/motion_sourabh" target="_blank" class="social-pill" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/stayraw00" target="_blank" class="social-pill" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                        <div class="socials">
+                            <a href="https://www.artstation.com/motionsourabh" target="_blank" aria-label="ArtStation"><i class="fa fa-id-card"></i></a>
+                            <a href="https://www.linkedin.com/in/motionsourabh" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com/motion_sourabh" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/stayraw00" target="_blank" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="mailto:sourabh.s3282@gmail.com" aria-label="Email"><i class="fa fa-envelope-o"></i></a>
+                        </div>
                     </div>
                 </div>
 
-                <div class="bento-card">
-                    <h3 style="margin-bottom: 18px;">Send a Direct Message</h3>
-                    <form name="contactForm" id="contact_form" class="modern-form" method="post" action="email.php">
-                        <div class="form-row-2">
-                            <input type="text" name="name" id="name" class="modern-input" placeholder="Your Name" required>
-                            <input type="email" name="email" id="email" class="modern-input" placeholder="Your Email" required>
-                        </div>
-                        <input type="text" name="phone" id="phone" class="modern-input" placeholder="Phone Number (Optional)">
-                        <textarea name="message" id="message" class="modern-input" placeholder="Tell me about your project..." required></textarea>
-                        <button type="submit" id="send_message" class="btn-submit">Send Message</button>
+                <div class="form-card">
+                    <h3 style="font-size: 24px; margin-bottom: 8px;">Send a Message</h3>
+                    <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">
+                        Have a game project, animation reel, or design role in mind? Drop a message below.
+                    </p>
+                    <form name="contactForm" id="contact_form" method="post" action="email.php">
+                        <input type="text" name="name" id="name" class="field" placeholder="Your Name" required>
+                        <input type="email" name="email" id="email" class="field" placeholder="Your Email" required>
+                        <input type="text" name="phone" id="phone" class="field" placeholder="Your Phone">
+                        <textarea name="message" id="message" rows="5" class="field" placeholder="Your Message" required></textarea>
+                        <button type="submit" id="send_message" class="submit-btn">Send Message</button>
                     </form>
                 </div>
             </div>
@@ -1000,31 +1329,89 @@
 
     <footer>
         <div class="container">
-            © 2026 Sourabh Sharma (Motion Sourabh). All rights reserved.
+            © 2026 SOURABH SHARMA — MOTION SOURABH. ALL RIGHTS RESERVED.
         </div>
     </footer>
 
-    <!-- Lightweight Vanilla JS for Portfolio Filtering -->
-    <script>
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const workCards = document.querySelectorAll('.work-card');
+    <!-- FULL-SCREEN PREVIEW LIGHTBOX MODAL -->
+    <div id="mediaLightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-inner" onclick="event.stopPropagation()">
+            <div class="lightbox-top">
+                <strong id="lightboxTitle" style="font-family: var(--font-display); font-size: 16px;">Preview</strong>
+                <button class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Close Preview">×</button>
+            </div>
+            <div id="lightboxStage" class="lightbox-stage"></div>
+        </div>
+    </div>
 
-        filterButtons.forEach(btn => {
+    <script>
+        // Portfolio Filter Tabs
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const mediaItems = document.querySelectorAll('.media-item');
+
+        tabButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                filterButtons.forEach(b => b.classList.remove('active'));
+                tabButtons.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
                 const filter = btn.getAttribute('data-filter');
-                workCards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                        card.style.display = 'block';
+                mediaItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-cat') === filter) {
+                        item.style.display = 'block';
                     } else {
-                        card.style.display = 'none';
+                        item.style.display = 'none';
                     }
                 });
             });
         });
+
+        // Full-Screen Lightbox Preview Logic
+        const lightbox = document.getElementById('mediaLightbox');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+
+        function openLightbox(type, src, title) {
+            lightboxTitle.textContent = title || 'Project Preview';
+            lightboxStage.innerHTML = '';
+
+            if (type === 'video') {
+                const vid = document.createElement('video');
+                vid.src = src;
+                vid.controls = true;
+                vid.autoplay = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                lightboxStage.appendChild(vid);
+            } else {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title || 'Preview';
+                lightboxStage.appendChild(img);
+            }
+
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function forceCloseLightbox() {
+            lightbox.classList.remove('open');
+            lightboxStage.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        function closeLightbox(e) {
+            if (e.target === lightbox) {
+                forceCloseLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                forceCloseLightbox();
+            }
+        });
     </script>
+
 </body>
 
 </html>
