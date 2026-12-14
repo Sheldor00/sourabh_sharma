@@ -310,7 +310,7 @@
             50% { opacity: 0.25; }
         }
 
-        /* Animated Main Title */
+        /* Frequency / Signal Distortion Title Animation */
         .hero-heading {
             font-family: var(--font-display);
             font-size: clamp(28px, 5vw, 66px);
@@ -318,65 +318,148 @@
             line-height: 1.05;
             letter-spacing: 0.5px;
             margin-bottom: 14px;
-            animation: titleEntrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes titleEntrance {
-            0% {
-                opacity: 0;
-                transform: translateY(22px) skewX(-5deg);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) skewX(0);
-            }
         }
 
         .hero-heading .title-line-top {
+            position: relative;
             display: inline-block;
             color: #ffffff;
-            animation: titleFloat 4.5s ease-in-out infinite;
+            animation: freqWaveTop 3.6s ease-in-out infinite;
         }
 
-        @keyframes titleFloat {
-            0%, 100% { transform: translateX(0); }
-            50% { transform: translateX(4px); }
+        .hero-heading .title-line-top::before,
+        .hero-heading .title-line-top::after {
+            content: "SOURABH SHARMA";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-heading .title-line-top::before {
+            color: var(--accent-yellow);
+            z-index: -1;
+            animation: freqSliceA 2.6s infinite;
+        }
+
+        .hero-heading .title-line-top::after {
+            color: var(--accent-amber);
+            z-index: -1;
+            animation: freqSliceB 3.1s infinite;
+        }
+
+        @keyframes freqWaveTop {
+            0%, 100% {
+                transform: translate(0, 0) skewX(0deg) scaleX(1);
+                filter: contrast(1);
+            }
+            20% {
+                transform: translate(-2px, -1px) skewX(-4deg) scaleX(1.012);
+            }
+            45% {
+                transform: translate(2px, 1px) skewX(3deg) scaleX(0.992);
+            }
+            70% {
+                transform: translate(-1px, 0) skewX(-2deg) scaleX(1.006);
+            }
         }
 
         .hero-heading .accent {
             position: relative;
             display: inline-block;
             color: var(--accent-yellow);
-            animation: yellowPulse 2.8s ease-in-out infinite;
+            animation: freqWaveAccent 3.2s ease-in-out infinite;
         }
 
-        .hero-heading .accent::before {
+        .hero-heading .accent::before,
+        .hero-heading .accent::after {
             content: "2D ANIMATOR & VFX";
             position: absolute;
             top: 0;
             left: 0;
-            color: var(--accent-amber);
-            opacity: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
-            animation: hudJitter 4.2s infinite;
+            opacity: 0;
         }
 
-        @keyframes yellowPulse {
+        .hero-heading .accent::before {
+            color: #ffffff;
+            z-index: -1;
+            animation: freqSliceA 2.2s infinite;
+        }
+
+        .hero-heading .accent::after {
+            color: var(--accent-amber);
+            z-index: -1;
+            animation: freqSliceB 2.8s infinite;
+        }
+
+        @keyframes freqWaveAccent {
             0%, 100% {
+                transform: translate(0, 0) skewX(0deg);
                 text-shadow: 0 0 14px rgba(255, 212, 0, 0.35), 0 0 28px rgba(255, 158, 0, 0.2);
-                transform: scale(1);
             }
-            50% {
-                text-shadow: 0 0 26px rgba(255, 212, 0, 0.75), 0 0 46px rgba(255, 158, 0, 0.45);
-                transform: scale(1.015);
+            25% {
+                transform: translate(2px, -1px) skewX(5deg);
+                text-shadow: -2px 0 rgba(255, 158, 0, 0.65), 2px 0 rgba(255, 255, 255, 0.45), 0 0 24px rgba(255, 212, 0, 0.65);
+            }
+            55% {
+                transform: translate(-2px, 1px) skewX(-4deg);
+                text-shadow: 2px 0 rgba(255, 158, 0, 0.65), -2px 0 rgba(255, 255, 255, 0.45), 0 0 28px rgba(255, 212, 0, 0.75);
+            }
+            80% {
+                transform: translate(1px, 0) skewX(2deg);
             }
         }
 
-        @keyframes hudJitter {
-            0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
-            90% { opacity: 0.85; transform: translate(-3px, -1px); clip-path: inset(15% 0 55% 0); }
-            92% { opacity: 0.85; transform: translate(3px, 1px); clip-path: inset(58% 0 12% 0); }
-            94% { opacity: 0; transform: translate(0, 0); }
+        @keyframes freqSliceA {
+            0%, 72%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(0 0 100% 0);
+            }
+            74% {
+                opacity: 0.75;
+                transform: translate(-4px, -1px) skewX(-6deg);
+                clip-path: inset(12% 0 58% 0);
+            }
+            78% {
+                opacity: 0.75;
+                transform: translate(4px, 1px) skewX(5deg);
+                clip-path: inset(48% 0 22% 0);
+            }
+            82% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(0 0 100% 0);
+            }
+        }
+
+        @keyframes freqSliceB {
+            0%, 54%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(100% 0 0 0);
+            }
+            56% {
+                opacity: 0.7;
+                transform: translate(4px, 1px) skewX(6deg);
+                clip-path: inset(62% 0 10% 0);
+            }
+            60% {
+                opacity: 0.7;
+                transform: translate(-3px, -1px) skewX(-5deg);
+                clip-path: inset(25% 0 46% 0);
+            }
+            64% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(100% 0 0 0);
+            }
         }
 
         .hero-desc {
@@ -763,6 +846,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         .srv-list {
@@ -1180,7 +1264,7 @@
                                 <span>Film Prize</span>
                             </div>
                             <div class="stat-cell">
-                                <strong>17+</strong>
+                                <strong>15+</strong>
                                 <span>Assets</span>
                             </div>
                         </div>
@@ -1408,17 +1492,6 @@
                 </div>
 
                 <!-- Videos -->
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video_cas.mp4', 'Visual Advertisement')">
-                    <video src="images/videos/video_cas.mp4" muted playsinline preload="metadata"></video>
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Commercial Motion</span>
-                            <div class="vault-name">Visual Advertisement</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
-                    </div>
-                </div>
-
                 <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella')">
                     <video src="images/videos/rainanimate.mp4" muted playsinline preload="metadata"></video>
                     <div class="vault-meta">
@@ -1452,17 +1525,6 @@
                         <span class="zoom-icon"><i class="fa fa-expand"></i></span>
                     </div>
                 </div>
-
-                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/blog/Mion.jpg', 'Minion Character Key Art')">
-                    <img src="images/blog/Mion.jpg" alt="Minion Character Key Art">
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Game Art</span>
-                            <div class="vault-name">Minion Character Key Art</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -1479,14 +1541,7 @@
 
             <div class="srv-grid">
                 <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Craft Reel')">
-                    <video src="images/misc/video-left.mp4" muted playsinline preload="metadata"></video>
-                    <div class="vault-meta">
-                        <div>
-                            <span class="vault-type">Craft Reel</span>
-                            <div class="vault-name">Click to Play</div>
-                        </div>
-                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
-                    </div>
+                    <video id="serviceCraftVideo" src="images/misc/video-left.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
                 </div>
 
                 <div class="srv-list">
@@ -1603,6 +1658,7 @@
         (function initHeroVideoAndHud() {
             const heroStage = document.getElementById('section-home');
             const heroVideo = document.getElementById('heroBgVideo');
+            const craftVideo = document.getElementById('serviceCraftVideo');
             const hudCanvas = document.getElementById('heroHudCanvas');
             if (!heroStage || !heroVideo || !hudCanvas) return;
 
@@ -1628,13 +1684,18 @@
                 heroStage.classList.remove('video-active');
             });
 
-            // Attempt initial play cleanly
+            if (craftVideo) {
+                craftVideo.play().catch(() => {});
+            }
+
             heroVideo.play().then(syncVideoState).catch(syncVideoState);
 
-            // If browser blocks autoplay until first touch/click, start video on first interaction
             function unlockVideoOnGesture() {
                 if (heroVideo.paused) {
                     heroVideo.play().then(syncVideoState).catch(() => {});
+                }
+                if (craftVideo && craftVideo.paused) {
+                    craftVideo.play().catch(() => {});
                 }
             }
             window.addEventListener('pointerdown', unlockVideoOnGesture, { once: true, passive: true });
@@ -1669,7 +1730,6 @@
                     const cy = size / 2;
                     const R = size * 0.42;
 
-                    // Crosshairs
                     hctx.strokeStyle = 'rgba(255, 212, 0, 0.16)';
                     hctx.lineWidth = 1;
                     hctx.beginPath();
@@ -1679,7 +1739,6 @@
                     hctx.lineTo(cx, cy + R * 1.12);
                     hctx.stroke();
 
-                    // Outer tick ring
                     hctx.save();
                     hctx.translate(cx, cy);
                     hctx.rotate(angle * 0.35);
@@ -1696,7 +1755,6 @@
                     }
                     hctx.restore();
 
-                    // Rotating segmented arcs
                     hctx.lineWidth = 3;
                     hctx.strokeStyle = 'rgba(255, 212, 0, 0.78)';
                     for (let i = 0; i < 3; i++) {
@@ -1706,7 +1764,6 @@
                         hctx.stroke();
                     }
 
-                    // Counter-rotating amber ring
                     hctx.lineWidth = 1.6;
                     hctx.strokeStyle = 'rgba(255, 158, 0, 0.65)';
                     for (let i = 0; i < 4; i++) {
@@ -1716,7 +1773,6 @@
                         hctx.stroke();
                     }
 
-                    // Rotating HUD Polygons
                     hctx.lineWidth = 1.4;
                     hctx.strokeStyle = 'rgba(255, 240, 140, 0.75)';
                     drawPolygon(cx, cy, R * 0.48, 5, angle * 1.1);
@@ -1725,7 +1781,6 @@
                     hctx.strokeStyle = 'rgba(255, 212, 0, 0.85)';
                     drawPolygon(cx, cy, R * 0.31, 3, angle * 1.8);
 
-                    // Orbiting energy node
                     const orbX = cx + Math.cos(angle * 2.2) * (R * 0.63);
                     const orbY = cy + Math.sin(angle * 2.2) * (R * 0.63);
                     hctx.beginPath();
@@ -1733,7 +1788,6 @@
                     hctx.fillStyle = '#fff394';
                     hctx.fill();
 
-                    // Pulsing Core
                     const pulse = 1 + Math.sin(angle * 4) * 0.14;
                     hctx.beginPath();
                     hctx.arc(cx, cy, R * 0.11 * pulse, 0, Math.PI * 2);
