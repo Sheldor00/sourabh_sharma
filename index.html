@@ -1,559 +1,1690 @@
 <!DOCTYPE html>
-<html lang="zxx">
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
-    <title>Sourabh Sharma</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <title>SOURABH SHARMA // 2D Animator &amp; Game VFX Artist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Sourabh Sharma — Canada-based 2D Animator, Game VFX Artist, and Motion Designer.">
+    <meta name="author" content="Sourabh Sharma">
 
-    <!--[if lt IE 9]>
-	<script src="js/html5shiv.js"></script>
-	<![endif]-->
-
-    <!-- CSS Files
-    ================================================== -->
-    <link rel="stylesheet" href="css/bootstrap.css" type="text/css">
-    <link rel="stylesheet" href="css/animate.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.carousel.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.theme.css" type="text/css">
-    <link rel="stylesheet" href="css/owl.transitions.css" type="text/css">
-    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
-    <link rel="stylesheet" href="css/style.css" type="text/css">
-	<link rel="stylesheet" href="css/coloring.css" type="text/css">
-	<link rel="stylesheet" href="css/custom.css" type="text/css">
-
-    <!-- color scheme -->
-    <link rel="stylesheet" href="css/colors/blue.css" type="text/css">
+    <!-- Gaming & VFX Studio Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        :root {
+            --bg-void: #050608;
+            --bg-panel: #0b0d13;
+            --bg-card: #10131c;
+            --border-dim: rgba(255, 255, 255, 0.09);
+            --neon-lime: #b8ff2c;
+            --neon-cyan: #00e5ff;
+            --text-main: #f3f5f8;
+            --text-dim: #8b94a5;
+            --font-hud: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .hud-title {
+            font-family: var(--font-hud);
+            text-transform: uppercase;
+        }
+
+        /* Animated VFX Background Canvas */
+        #vfx-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Game HUD Navigation */
+        .hud-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(5, 6, 8, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        /* Animated MOTION SOURABH Logo */
+        .logo-mark {
+            position: relative;
+            font-family: var(--font-hud);
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 2px 4px;
+        }
+
+        .logo-text-anim {
+            position: relative;
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, var(--neon-cyan) 50%, var(--neon-lime) 55%, #ffffff 65%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: logoSweep 5s linear infinite;
+        }
+
+        @keyframes logoSweep {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .logo-chip {
+            font-family: var(--font-code);
+            font-size: 10px;
+            padding: 3px 8px;
+            background: rgba(184, 255, 44, 0.14);
+            border: 1px solid var(--neon-lime);
+            color: var(--neon-lime);
+            clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+            animation: chipPulse 2.4s ease-in-out infinite;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .logo-mark:hover .logo-chip {
+            transform: translateX(2px) scale(1.05);
+            background: var(--neon-lime);
+            color: #050608;
+        }
+
+        @keyframes chipPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(184, 255, 44, 0);
+                border-color: var(--neon-lime);
+            }
+            50% {
+                box-shadow: 0 0 12px rgba(184, 255, 44, 0.45);
+                border-color: var(--neon-cyan);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-code);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--neon-lime);
+        }
+
+        .cv-btn {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 10px 18px;
+            background: var(--neon-lime);
+            color: #050608;
+            text-decoration: none;
+            white-space: nowrap;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cv-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(184, 255, 44, 0.45);
+        }
+
+        /* STILL HERO STAGE (PLAYS ON CLICK) */
+        .hero-stage {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 56px;
+            cursor: pointer;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-fx-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                linear-gradient(to top, rgba(5, 6, 8, 0.92) 4%, rgba(5, 6, 8, 0.25) 45%, rgba(5, 6, 8, 0.45) 100%);
+        }
+
+        .hud-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: var(--neon-cyan);
+            border-style: solid;
+            z-index: 2;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+        .tl { top: 82px; left: 24px; border-width: 2px 0 0 2px; }
+        .tr { top: 82px; right: 24px; border-width: 2px 2px 0 0; }
+        .bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
+        .br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
+
+        .hero-inner {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            cursor: default;
+        }
+
+        .hero-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            font-family: var(--font-code);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-tag::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--neon-lime);
+            box-shadow: 0 0 10px var(--neon-lime);
+            animation: blinkDot 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blinkDot {
+            50% { opacity: 0.25; }
+        }
+
+        /* Animated Main Title Screen */
+        .hero-heading {
+            font-size: clamp(30px, 5.4vw, 74px);
+            font-weight: 900;
+            line-height: 0.98;
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+            animation: titleBoot 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes titleBoot {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) skewX(-4deg);
+                filter: blur(6px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) skewX(0);
+                filter: blur(0);
+            }
+        }
+
+        .hero-heading .accent {
+            position: relative;
+            display: inline-block;
+            color: var(--neon-lime);
+            text-shadow: 0 0 24px rgba(184, 255, 44, 0.3);
+            animation: vfxGlowPulse 3.2s ease-in-out infinite;
+        }
+
+        .hero-heading .accent::before,
+        .hero-heading .accent::after {
+            content: "2D ANIMATOR & VFX";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-heading .accent::before {
+            color: var(--neon-cyan);
+            z-index: -1;
+            animation: glitchCyan 6s infinite;
+        }
+
+        .hero-heading .accent::after {
+            color: #ff2a6d;
+            z-index: -1;
+            animation: glitchRed 6s infinite;
+        }
+
+        @keyframes vfxGlowPulse {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(184, 255, 44, 0.25), 0 0 40px rgba(0, 229, 255, 0.08);
+            }
+            50% {
+                text-shadow: 0 0 32px rgba(184, 255, 44, 0.55), 0 0 55px rgba(0, 229, 255, 0.22);
+            }
+        }
+
+        @keyframes glitchCyan {
+            0%, 92%, 100% { opacity: 0; transform: translate(0, 0); }
+            93% { opacity: 0.75; transform: translate(-3px, -1px); clip-path: inset(15% 0 55% 0); }
+            95% { opacity: 0.75; transform: translate(2px, 1px); clip-path: inset(60% 0 15% 0); }
+            96% { opacity: 0; transform: translate(0, 0); }
+        }
+
+        @keyframes glitchRed {
+            0%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
+            94% { opacity: 0.7; transform: translate(3px, 1px); clip-path: inset(40% 0 30% 0); }
+            96% { opacity: 0.7; transform: translate(-2px, -1px); clip-path: inset(10% 0 70% 0); }
+            97% { opacity: 0; transform: translate(0, 0); }
+        }
+
+        .hero-desc {
+            max-width: 540px;
+            font-size: 16px;
+            color: #dde3ec;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cyber {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 13px 22px;
+            background: var(--neon-lime);
+            color: #050608;
+            text-decoration: none;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-cyber:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 13px 20px;
+            background: rgba(16, 19, 28, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .yt-reels-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .yt-reel-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(11, 13, 19, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            text-decoration: none;
+            color: var(--text-main);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .yt-reel-link:hover {
+            transform: translateX(-4px);
+            border-color: var(--neon-lime);
+        }
+
+        .yt-icon {
+            width: 36px;
+            height: 36px;
+            background: #ff0033;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* SECTIONS */
+        section {
+            position: relative;
+            padding: 88px 0;
+            border-top: 1px solid var(--border-dim);
+            background: rgba(5, 6, 8, 0.55);
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sec-label {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .sec-heading {
+            font-size: clamp(26px, 3.8vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* PROFILE (2.jpg) & EXPERIENCE */
+        .profile-exp-grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .char-sheet {
+            position: sticky;
+            top: 88px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            overflow: hidden;
+        }
+
+        .char-photo {
+            position: relative;
+            aspect-ratio: 4 / 4.5;
+            overflow: hidden;
+        }
+
+        .char-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .char-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px;
+            background: linear-gradient(to top, #0b0d13 15%, transparent 100%);
+        }
+
+        .char-body {
+            padding: 20px 22px 24px;
+        }
+
+        .char-body p {
+            color: var(--text-dim);
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stat-cell {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dim);
+            padding: 10px 6px;
+        }
+
+        .stat-cell strong {
+            display: block;
+            font-family: var(--font-hud);
+            font-size: 18px;
+            color: var(--neon-lime);
+        }
+
+        .stat-cell span {
+            font-family: var(--font-code);
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .hud-panels {
+            display: grid;
+            gap: 24px;
+        }
+
+        .hud-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            border-left: 3px solid var(--neon-lime);
+            padding: 26px;
+        }
+
+        .hud-panel h3 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+        }
+
+        .exp-entry {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .exp-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .exp-role {
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--text-main);
+        }
+
+        .exp-studio {
+            font-size: 15px;
+            color: var(--text-dim);
+        }
+
+        .exp-period {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--neon-lime);
+            background: rgba(184, 255, 44, 0.08);
+            border: 1px solid rgba(184, 255, 44, 0.28);
+            padding: 5px 12px;
+        }
+
+        /* PORTFOLIO GRID */
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .f-btn {
+            font-family: var(--font-code);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            color: var(--text-dim);
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .f-btn.active, .f-btn:hover {
+            background: var(--neon-lime);
+            color: #050608;
+            border-color: var(--neon-lime);
+            font-weight: 700;
+        }
+
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .vault-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vault-card.span-2 {
+            grid-column: span 2;
+        }
+
+        .vault-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 14px 34px rgba(0, 229, 255, 0.14);
+        }
+
+        .vault-card video, .vault-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vault-meta {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 8%, rgba(5, 6, 8, 0.12) 60%, transparent 100%);
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .vault-type {
+            font-family: var(--font-code);
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--neon-cyan);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .vault-name {
+            font-family: var(--font-hud);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .zoom-icon {
+            width: 34px;
+            height: 34px;
+            background: rgba(5, 6, 8, 0.85);
+            border: 1px solid var(--border-dim);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .vault-card:hover .zoom-icon {
+            background: var(--neon-cyan);
+            color: #050608;
+            border-color: var(--neon-cyan);
+        }
+
+        /* SERVICES */
+        .srv-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 28px;
+        }
+
+        .srv-video {
+            position: relative;
+            border: 1px solid var(--border-dim);
+            min-height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-card);
+        }
+
+        .srv-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .srv-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .srv-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            padding: 22px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: border-color 0.2s ease;
+        }
+
+        .srv-box:hover {
+            border-color: var(--neon-lime);
+        }
+
+        .srv-badge {
+            width: 44px;
+            height: 44px;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 28px;
+        }
+
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            overflow: hidden;
+        }
+
+        .contact-vid {
+            height: 210px;
+            overflow: hidden;
+            background: var(--bg-panel);
+        }
+
+        .contact-vid video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-info {
+            padding: 24px;
+        }
+
+        .info-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-dim);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .info-line span {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-dim);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--neon-lime);
+            color: #050608;
+            border-color: var(--neon-lime);
+        }
+
+        .msg-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dim);
+            padding: 28px;
+        }
+
+        .hud-input {
+            width: 100%;
+            background: var(--bg-void);
+            border: 1px solid var(--border-dim);
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 16px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .hud-input:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        .send-btn {
+            width: 100%;
+            background: var(--neon-lime);
+            color: #050608;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-hud);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* FULL-SCREEN LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(3, 4, 6, 0.95);
+            backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-box {
+            width: 100%;
+            max-width: 1120px;
+            background: var(--bg-panel);
+            border: 1px solid var(--neon-cyan);
+            overflow: hidden;
+        }
+
+        .lightbox-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .lb-close {
+            background: transparent;
+            border: 1px solid var(--border-dim);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .lb-close:hover {
+            background: var(--neon-lime);
+            color: #050608;
+        }
+
+        .lb-content {
+            background: #000;
+            max-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb-content video, .lb-content img {
+            width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        footer {
+            position: relative;
+            padding: 32px 0;
+            border-top: 1px solid var(--border-dim);
+            text-align: center;
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--text-dim);
+            background: var(--bg-void);
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 960px) {
+            .profile-exp-grid, .srv-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .char-sheet {
+                position: static;
+            }
+            .vault-grid {
+                grid-template-columns: 1fr;
+            }
+            .vault-card.span-2 {
+                grid-column: span 1;
+            }
+            .nav-links, .hud-corner {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hud-header {
+                padding: 12px 16px;
+            }
+            .logo-mark {
+                font-size: 14px;
+            }
+            .logo-chip {
+                display: none;
+            }
+            .cv-btn {
+                font-size: 10px;
+                padding: 9px 14px;
+            }
+            .hero-stage {
+                height: 100svh;
+                min-height: 580px;
+                padding-bottom: 28px;
+            }
+            .hero-fx-overlay {
+                background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 10%, rgba(5, 6, 8, 0.18) 55%, rgba(5, 6, 8, 0.35) 100%);
+            }
+            .hero-heading {
+                font-size: 28px;
+                line-height: 1.05;
+            }
+            .hero-desc {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+            .hero-btns {
+                width: 100%;
+            }
+            .btn-cyber, .btn-ghost {
+                flex: 1;
+                text-align: center;
+                padding: 12px 14px;
+            }
+            .yt-reels-box {
+                width: 100%;
+                flex-direction: row;
+            }
+            .yt-reel-link {
+                flex: 1;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .yt-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+            }
+        }
+    </style>
 </head>
 
-<body id="homepage" class="homepage">
-	
-	<div id="bg-overlay"></div>
+<body>
 
-    <div id="wrapper" class="fullwidth no-padding">
-        <div id="main">
+    <!-- Pure Code VFX Particle & Grid Canvas -->
+    <canvas id="vfx-bg-canvas"></canvas>
 
-            <!-- TOP BAR BEGIN -->
-            <div id="top-bar" class="transparent dark">
-                <a href="index.html">
-                <div id="logo" style="background-size: cover;"> 
-                    <span style="--i:1;">M</span>
-                    <span style="--i:2;">o</span> 
-                    <span style="--i:3;">t</span> 
-                    <span style="--i:4;">i</span> 
-                    <span style="--i:5;">o</span> 
-                    <span style="--i:6;">n</span> 
-                    <span style="--i:7;">&nbsp;</span>
-                    <span style="--i:7;">S</span>
-                    <span style="--i:8;">o</span>
-                    <span style="--i:9;">u</span>
-                    <span style="--i:10;">r</span>
-                    <span style="--i:11;">a</span>
-                    <span style="--i:12;">b</span>
-                    <span style="--i:13;">h</span>
-                </div></a>
+    <!-- Top Game HUD Nav -->
+    <header class="hud-header">
+        <a href="#section-home" class="logo-mark">
+            <span class="logo-text-anim">MOTION SOURABH</span>
+            <span class="logo-chip">VFX // 2D</span>
+        </a>
 
-                <nav>
-                    <ul id="mainmenu">
-                        <li><a href="#section-home" class="active"><span>01</span>Home</a></li>
-                        <li><a href="#section-experiences"><span>02</span>Experiences</a></li>
-                        <li><a href="#section-portfolio"><span>03</span>Portfolio</a></li>
-                        <li><a href="#section-services"><span>04</span>Services</a></li>
-<!--                        <li><a href="#section-blog"><span>06</span>Blog</a></li>-->
-                        <li><a href="#section-contact"><span>05</span>Contact</a></li>
-                    </ul>
-                </nav>
+        <ul class="nav-links">
+            <li><a href="#section-home" class="active">01. Home</a></li>
+            <li><a href="#section-experiences">02. Experience</a></li>
+            <li><a href="#section-portfolio">03. Showcase</a></li>
+            <li><a href="#section-services">04. Services</a></li>
+            <li><a href="#section-contact">05. Contact</a></li>
+        </ul>
 
-                <span id="menu-btn">
-					<span class="lt"></span>
-					<span class="lm"></span>
-					<span class="lb"></span>
-				</span>
+        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="cv-btn">
+            <i class="fa fa-download"></i> DOWNLOAD CV
+        </a>
+    </header>
 
-                <div id="mp-col">
-                    <a href="images/ui/2k23.pdf"  download="2k23" class="btn-download light"><span class="id-color"><i class="fa fa-file-pdf-o"></i></span>Download CV</a>
-                </div>
+    <!-- STILL HERO STAGE (PLAYS ON CLICK) -->
+    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0; background: transparent;" onclick="openLightbox('video', 'images/videos/videoplayback-3.mp4', 'Hero Showreel')">
+        <video id="heroBgVideo" class="hero-bg-video" loop muted playsinline webkit-playsinline preload="metadata" poster="images/background/1.jpg">
+            <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
+        </video>
+        <div class="hero-fx-overlay"></div>
 
-                <div class="clearfix"></div>
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
 
-            </div>
-            <!-- TOP BAR CLOSE -->
-
-            <!-- CONTENT BEGIN -->
-            <div id="content"> 
-                <div class="page-deco">226-808-8770</div>    
-                <div class="social-icons-fixed">
-                    <div class="sc-inner">
-                        <a href="https://www.facebook.com/stayraw00" target="_blank"><i class="fa fa-facebook fa-lg"></i></a>
-                        <a href="https://www.instagram.com/motion_sourabh" target="_blank"><i class="fa fa-instagram fa-lg"></i></a>
-                        <a href="https://www.artstation.com/motionsourabh" target="_blank"><i class="fa fa-id-card"></i></a>
-                        <a href="https://www.linkedin.com/in/motionsourabh" target="_blank"><i class="fa fa-linkedin fa-lg"></i></a>
-                        <a href="mailto:
-sourabh.s3282@gmail.com"><i class="fa fa-envelope-o fa-lg"></i></a>
+        <div class="container hero-inner" onclick="event.stopPropagation()">
+            <div class="hero-flex">
+                <div>
+                    <div class="hero-tag">Cambridge, ON // Game &amp; Motion Studio</div>
+                    <h1 class="hero-heading">
+                        SOURABH SHARMA<br>
+                        <span class="accent">2D ANIMATOR &amp; VFX</span>
+                    </h1>
+                    <p class="hero-desc">
+                        5+ years crafting high-impact game animations, combat visual effects, interactive UI, and motion graphics for mobile &amp; PC titles.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#section-portfolio" class="btn-cyber">EXPLORE WORK</a>
+                        <a href="#section-contact" class="btn-ghost">CONTACT ME</a>
                     </div>
                 </div>
 
-                <!-- section begin -->
-                <section id="section-home" aria-label="section" class="full-height no-top no-bottom text-light" data-bgimage="url(images/background/1.jpg)">
-                    <video src="images/videos/videoplayback-3.mp4" loop muted autoplay class="banner-v"></video>
-                    <div class="overlay-bg t50">
-                        <div class="middle">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12 text-center">
-<!--                                        <p class="lead"><span class="id-color">Hi, welcome to my personal website.</span></p>-->
-                                        <div class="spacer20"></div>
-                                        <div class="h1_big">My name Sourabh Sharma, a
-                                            <br> Canada based
-                                            <div class="typed-strings">
-                                                <p>Visual Designer</p>
-                                                <p>2D Animator</p>
-                                                <p>Game Designer</p>
-                                            </div>
-                                            <div class="typed"></div>
-                                        </div>
-                                        <div class="spacer60"></div>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Direct YouTube Showreel Links -->
+                <div class="yt-reels-box">
+                    <a href="https://www.youtube.com/watch?v=LmMwQInBtPk" target="_blank" rel="noopener" class="yt-reel-link">
+                        <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
+                        <div>
+                            <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 01</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--neon-cyan);">YouTube &rarr;</div>
                         </div>
-                    </div>
-
-                    <a href="#section-experiences" class="scroll-to">
-                        <span class="arrow bounce">
-							<i class="arrow_down"></i>
-                        </span>
                     </a>
-                    <div class="sticky-bottom"><i class="arrow_down"></i></div>
-                </section>
-                <!-- section close -->
 
-
-
-                <!-- section begin -->
-                <section id="section-experiences" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <img src="images/misc/2.jpg" alt="">
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-                                    <p class="lead">
-                                       Experience in creating storyboards, videos and motion graphics for web and other platforms for 5+ years. Produced and worked on numerous digital media projects for clients around the world. Lead a small team of 2D animators and graphic designers at a startup as a motion designer and helped the company grow its business. Received a monetary prize at a film making competition and achieved top position. 
-                                    </p>
-
-                                    <div class="spacer30"></div>
-
-                                    <div class="de_tab tab_style_2">
-                                        <ul class="de_nav">
-                                            <li class="active">
-                                                <span>Works</span>
-                                            </li>
-                                            <li>
-                                                <span>Education</span>
-                                            </li>
-                                        </ul>
-
-                                        <div class="de_tab_content text-left">
-
-                                            <div class="tab_single_content">
-                                                <div class="exp-box">
-                                                    <h5>2021 - 2022</h5>
-                                                    <h4>Team Lead at Adhyay Studio</h4> 
-                                                </div>
-                                                <div class="exp-box">
-                                                    <h5>2018 - 2021</h5>
-                                                    <h4>2D Animator at Big Bee Studios</h4> 
-                                                </div>
-                                                <div class="exp-box">
-                                                    <h5>2018</h5>
-                                                    <h4>Motion Designer at Armaan Production</h4>  
-                                                </div>
-                                                  <div class="exp-box">
-                                                    <h5>2017 - 2018  </h5>
-                                                    <h4>Animator, Graphic Designer at PurplePink Studios</h4> 
-                                                </div>
-                                            </div>
-
-                                            <div class="tab_single_content">
-						    <div class="exp-box">
-                                                    <h5>2022 - Now  </h5>
-                                                    <h4>Virtual Reality Production, Conestoga Colleges</h4> 
-                                                </div> 
-                                                     <div class="exp-box">
-                                                    <h5>2014 - 2017  </h5>
-                                                    <h4>Bachelor of Animation & Multimedia, CHANDIGARH UNIVERSITY</h4> 
-                                                </div>  
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
+                    <a href="https://www.youtube.com/watch?v=HQB2uhbhHlY" target="_blank" rel="noopener" class="yt-reel-link">
+                        <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
+                        <div>
+                            <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 02</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--neon-cyan);">YouTube &rarr;</div>
                         </div>
-                    </div>
-                </section>
-                <!-- section close -->
-
-                <!-- section begin -->
-                <section id="section-portfolio" aria-label="section-portfolio" class="fluid overwidth">
-                    <div class="container-fluid">
-                        <div id="album-carousel-2" class="owl-carousel owl-theme">
-                            <div class="carousel-item click" data-bgimage="url(images/ui/img-1.jpg)" data-url="">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>London Sky</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/ui/img-2.jpg)" data-url="images/ui/img-2.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Brave Tidet</h2>
-                                           
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/videos/video_cas.mp4)" data-url="images/videos/video_cas.mp4">  
-                                <video src="images/videos/video_cas.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Visual Advertisment</h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="carousel-item click" data-bgimage="url(images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg)" data-url="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Game UI Panel</h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="carousel-item click" data-bgimage="url(images/ui/Santa-Delivers.jpg)" data-url="images/ui/Santa-Delivers.jpg">
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Game Design</h2>
-                                            
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="carousel-item click" data-bgimage="url(images/videos/rainanimate.mp4)" data-url="images/videos/rainanimate.mp4">  
-                                <video src="images/videos/rainanimate.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Yellow Umbrella</h2>
-                                         
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="carousel-item click video-cstm" data-bgimage="url(images/videos/video-1.mp4)" data-url="images/videos/video-1.mp4">
-                                <video src="images/videos/video-1.mp4" loop muted autoplay style="object-position: 67%;"></video>
-                                <div class="mask s2 full-height">
-                                    <div class="cover">
-                                        <div class="text">
-                                            <h2>Social Media Influencer </h2>
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            
-                        </div>
-                    </div>
-					
-					<div class="pf-nav left"><i class="arrow_left"></i></div>
-					<div class="pf-nav right"><i class="arrow_right"></i></div>
-                </section>
-                <!-- section close -->
-
-                <!-- section begin
-                <section id="section-blog" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <img src="images/misc/3.jpg" alt="">
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">28</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">The Best Website Design of 2020</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">26</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">Make Better User Interface</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">24</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">The Importance Of Web Design</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">22</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">10 Web Design Tips From Experts</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="bloglist s1 item">
-                                        <div class="post-content">
-                                            <div class="date-box">
-                                                <div class="d">18</div>
-                                                <div class="m">MAR</div>
-                                            </div>
-                                            <div class="post-text">
-                                                <h3><a href="blog-single.html">Make Responsive Website Layouts</a></h3>
-                                                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </section> -->
-                <!-- section close -->
-                                <!-- section begin -->
-                                <section id="section-services" class="fluid">
-                                    <div class="container-fluid">
-                                        <div class="row-fluid table">
-                                            <div class="col-md-6 va-top">
-                                                <div class="img-fx">
-                <!--                                    <img src="images/misc/1.jpg" alt="">-->   
-                                                        <video src="images/misc/video-left.mp4" loop muted autoplay class="video-left-section"></video>
-                                                    <div class="img-url"></div>
-                                                </div>
-                                            </div>
-                
-                                            <div class="col-md-6">
-                                                <div class="content-wrap">
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_lightbulb id-color"></i>
-                                                                <h3>Visual Designer</h3> 
-                                                            </div>
-                                                            <i class="big icon_lightbulb id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_flowchart_alt id-color"></i>
-                                                                <h3>2D Animator</h3> 
-                                                            </div>
-                                                            <i class="big icon_flowchart_alt id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                    <!-- service box begin -->
-                                                    <div class="feature-box mb30">
-                                                        <div class="inner">
-                                                            <div class="text">
-                                                                <i class="icon_cogs id-color"></i>
-                                                                <h3>Game Designer</h3> 
-                                                            </div>
-                                                            <i class="big icon_cogs id-color"></i>
-                                                        </div>
-                                                    </div>
-                                                    <!-- service box close -->
-                
-                                                </div>
-                                            </div>
-                
-                                            <div class="clearfix"></div>
-                                        </div>
-                                    </div>
-                                </section>
-                                <!-- section close -->
-
-                
-
-                <!-- section begin -->
-                <section id="section-contact" class="fluid">
-                    <div class="container-fluid">
-                        <div class="row-fluid table">
-                            <div class="col-md-6 va-top">
-                                <div class="img-fx">
-                                    <video src="images/videos/contact.mp4" alt="" loop muted autoplay />
-                                    <div class="img-url"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="content-wrap">
-                                    <div class="in-box">
-                                        <ul class="data">
-                                            <li>
-                                                <div>E-mail</div>
-                                                <div>sourabh.s3282@gmail.com</div>
-                                            </li>
-                                            <li>
-                                                <div>Phone</div>
-                                                <div> 226-808-8770 </div> 
-                                            </li>
-                                            <li>
-                                                <div>Artstation</div>
-                                                <div>www.artstation.com/motionsourabh</div>
-                                            </li>
-                                            <li>
-                                                <div>Address</div>
-                                                <div>Cambridge-ON-Canada</div>
-                                            </li>
-                                        </ul>
-                                    </div>
-
-                                    <div class="spacer60"></div>
-
-                                    <h3>Send message</h3>
-                                    <div class="spacer20"></div>
-                                    <form name="contactForm" id='contact_form' class="form-transparent" method="post" action='email.php'>
-
-                                        <div class="field-set">
-                                            <input type='text' name='name' id='name' class="form-control" placeholder="Your Name">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <input type='text' name='email' id='email' class="form-control" placeholder="Your Email">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <input type='text' name='phone' id='phone' class="form-control" placeholder="Your Phone">
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div class="field-set">
-                                            <textarea name='message' id='message' class="form-control" placeholder="Your Message"></textarea>
-                                            <div class="line-fx"></div>
-                                        </div>
-
-                                        <div id='submit'>
-                                            <input type='submit' id='send_message' value='Send' class="btn btn-custom">
-                                        </div>
-                                        <div id='mail_success' class='success'>Your message has been sent successfully.
-                                        </div>
-                                        <div id='mail_fail' class='error'>Sorry, error occured this time sending your message.</div>
-
-                                    </form>
-                                </div>
-                            </div>
-
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </section>
-                <!-- section close -->
-
+                    </a>
+                </div>
             </div>
-            <!-- CONTENT CLOSE -->
-
         </div>
+    </section>
 
-        <div id="preloader">
-            <div class="s1">
-                <span></span>
-                <span></span>
+    <!-- PROFILE & EXPERIENCE -->
+    <section id="section-experiences">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">02 // Career Log</span>
+                    <h2 class="sec-heading">Experience &amp; Education</h2>
+                </div>
             </div>
+
+            <div class="profile-exp-grid">
+                <div class="char-sheet">
+                    <div class="char-photo">
+                        <img src="images/misc/2.jpg" alt="Sourabh Sharma">
+                        <div class="char-overlay">
+                            <strong style="font-family: var(--font-hud); font-size: 16px; display: block;">SOURABH SHARMA</strong>
+                            <span style="font-family: var(--font-code); font-size: 11px; color: var(--neon-lime);">GAME VFX &amp; MOTION ARTIST</span>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <p>
+                            Specialized in 2D character animation, game VFX, storyboards, and digital motion design. Former Game Art Team Lead and 1st-place filmmaking competition winner.
+                        </p>
+                        <div class="stat-bar">
+                            <div class="stat-cell">
+                                <strong>5+</strong>
+                                <span>Years</span>
+                            </div>
+                            <div class="stat-cell">
+                                <strong>1ST</strong>
+                                <span>Film Prize</span>
+                            </div>
+                            <div class="stat-cell">
+                                <strong>17+</strong>
+                                <span>Assets</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-panels">
+                    <div class="hud-panel">
+                        <h3>Work Experience</h3>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Social Media Designer</div>
+                                <div class="exp-studio">Scorpius Immigration Services</div>
+                            </div>
+                            <span class="exp-period">2023 - 2025</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Team Lead — Game Art &amp; Animation</div>
+                                <div class="exp-studio">Adhyay Studio</div>
+                            </div>
+                            <span class="exp-period">2021 - 2022</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">2D Animator</div>
+                                <div class="exp-studio">Big Bee Studios</div>
+                            </div>
+                            <span class="exp-period">2018 - 2021</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Motion Designer</div>
+                                <div class="exp-studio">Armaan Production</div>
+                            </div>
+                            <span class="exp-period">2018</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Animator &amp; Graphic Designer</div>
+                                <div class="exp-studio">PurplePink Studios</div>
+                            </div>
+                            <span class="exp-period">2017 - 2018</span>
+                        </div>
+                    </div>
+
+                    <div class="hud-panel" style="border-left-color: var(--neon-cyan);">
+                        <h3>Education</h3>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Virtual Reality Production</div>
+                                <div class="exp-studio">Conestoga College, Canada</div>
+                            </div>
+                            <span class="exp-period" style="color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.08);">2022 - 2023</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Bachelor of Animation &amp; Multimedia</div>
+                                <div class="exp-studio">Chandigarh University</div>
+                            </div>
+                            <span class="exp-period" style="color: var(--neon-cyan); border-color: rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.08);">2014 - 2017</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SHOWCASE -->
+    <section id="section-portfolio">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">03 // Production Vault</span>
+                    <h2 class="sec-heading">Portfolio &amp; VFX Reels</h2>
+                </div>
+
+                <div class="filter-group">
+                    <button class="f-btn active" data-filter="all">All</button>
+                    <button class="f-btn" data-filter="video">Videos &amp; VFX</button>
+                    <button class="f-btn" data-filter="gif">Animated GIFs</button>
+                    <button class="f-btn" data-filter="game">Game UI &amp; Art</button>
+                </div>
+            </div>
+
+            <div class="vault-grid">
+                <div class="vault-card span-2" data-cat="video" onclick="openLightbox('video', 'images/videos/1123.mp4', 'VFX Sequence 1123')">
+                    <video src="images/videos/1123.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Featured VFX &amp; Motion</span>
+                            <div class="vault-name">VFX Sequence 1123</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/monsters.mp4', 'Monsters — Game Animation & VFX')">
+                    <video src="images/videos/monsters.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game VFX &amp; Animation</span>
+                            <div class="vault-name">Monsters</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/tower-of-might-new-update.mp4', 'Tower of Might — New Update')">
+                    <video src="images/videos/tower-of-might-new-update.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game Promo</span>
+                            <div class="vault-name">Tower of Might Update</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army.mp4', 'Army — Battle Animation')">
+                    <video src="images/videos/army.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Game Animation</span>
+                            <div class="vault-name">Army</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army%202.mp4', 'Army 2 — Combat Sequence')">
+                    <video src="images/videos/army%202.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Game Animation</span>
+                            <div class="vault-name">Army 2</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/img-3.mp4', 'Visual Motion 03')">
+                    <video src="images/videos/img-3.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Motion Graphics</span>
+                            <div class="vault-name">Visual Motion 03</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/bandicam-2022-07-07-10-21-35-209.mp4', 'In-Game FX Demo')">
+                    <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Gameplay Capture</span>
+                            <div class="vault-name">In-Game FX Demo</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/Food%20Delivery%20App_x264.gif', 'Food Delivery App — Animated GIF')">
+                    <img src="images/videos/Food%20Delivery%20App_x264.gif" alt="Food Delivery App">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Food Delivery App</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/muscle%20mountain%20product%20launch.gif', 'Muscle Mountain Product Launch')">
+                    <img src="images/videos/muscle%20mountain%20product%20launch.gif" alt="Muscle Mountain Launch">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Muscle Mountain Launch</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/matress_ad.gif', 'Mattress Commercial GIF')">
+                    <img src="images/videos/matress_ad.gif" alt="Mattress Ad">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Mattress Ad</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video_cas.mp4', 'Visual Advertisement')">
+                    <video src="images/videos/video_cas.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Commercial Motion</span>
+                            <div class="vault-name">Visual Advertisement</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella')">
+                    <video src="images/videos/rainanimate.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Animation</span>
+                            <div class="vault-name">Yellow Umbrella</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video-1.mp4', 'Social Media Motion')">
+                    <video src="images/videos/video-1.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Social Motion</span>
+                            <div class="vault-name">Influencer Reel</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg', 'Royal Rescue — Game UI Panel')">
+                    <img src="images/ui/ROYAL-RESCUE-MATCH-RESULTS-SOLO-win-4th-mothership.jpg" alt="Game UI Panel">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game UI</span>
+                            <div class="vault-name">Royal Rescue UI Panel</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/Santa-Delivers.jpg', 'Santa Delivers — Game Design')">
+                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game Art</span>
+                            <div class="vault-name">Santa Delivers</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/img-1.jpg', 'London Sky')">
+                    <img src="images/ui/img-1.jpg" alt="London Sky">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Visual Art</span>
+                            <div class="vault-name">London Sky</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/img-2.jpg', 'Brave Tide')">
+                    <img src="images/ui/img-2.jpg" alt="Brave Tide">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Visual Art</span>
+                            <div class="vault-name">Brave Tide</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="section-services">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">04 // Specialties</span>
+                    <h2 class="sec-heading">Services &amp; VFX Pipeline</h2>
+                </div>
+            </div>
+
+            <div class="srv-grid">
+                <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Studio Craft Reel')">
+                    <video src="images/misc/video-left.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Studio Reel</span>
+                            <div class="vault-name">Click to Play</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="srv-list">
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-bolt"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game VFX &amp; 2D Animation</h3>
+                            <p style="color: var(--text-dim);">
+                                Dynamic combat effects, particle bursts, character animation cycles, and Spine/frame-by-frame motion built for mobile and PC games.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-film"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Motion Graphics &amp; Social Media Ads</h3>
+                            <p style="color: var(--text-dim);">
+                                High-retention video ads, animated GIFs, promo trailers, and social media visual campaigns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-gamepad"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game UI &amp; Key Art</h3>
+                            <p style="color: var(--text-dim);">
+                                Match result screens, HUD panels, promotional banners, and polished visual assets for games.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="section-contact">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">05 // Comms</span>
+                    <h2 class="sec-heading">Start a Project</h2>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <div class="contact-vid" onclick="openLightbox('video', 'images/videos/contact.mp4', 'Contact Showreel')" style="cursor: pointer;">
+                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" muted playsinline preload="metadata"></video>
+                    </div>
+                    <div class="contact-info">
+                        <div class="info-line">
+                            <span>Email</span>
+                            <strong>sourabh.s3282@gmail.com</strong>
+                        </div>
+                        <div class="info-line">
+                            <span>Phone</span>
+                            <strong>226-808-8770</strong>
+                        </div>
+                        <div class="info-line">
+                            <span>ArtStation</span>
+                            <strong>artstation.com/motionsourabh</strong>
+                        </div>
+                        <div class="info-line" style="border-bottom: none;">
+                            <span>Location</span>
+                            <strong>Cambridge, ON, Canada</strong>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://www.artstation.com/motionsourabh" target="_blank" aria-label="ArtStation"><i class="fa fa-id-card"></i></a>
+                            <a href="https://www.linkedin.com/in/motionsourabh" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com/motion_sourabh" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/stayraw00" target="_blank" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="mailto:sourabh.s3282@gmail.com" aria-label="Email"><i class="fa fa-envelope-o"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="msg-panel">
+                    <h3 style="font-size: 20px; margin-bottom: 16px;">Send a Message</h3>
+                    <form name="contactForm" id="contact_form" method="post" action="email.php">
+                        <input type="text" name="name" id="name" class="hud-input" placeholder="Your Name" required>
+                        <input type="email" name="email" id="email" class="hud-input" placeholder="Your Email" required>
+                        <input type="text" name="phone" id="phone" class="hud-input" placeholder="Your Phone">
+                        <textarea name="message" id="message" rows="5" class="hud-input" placeholder="Tell me about your game or animation project..." required></textarea>
+                        <button type="submit" id="send_message" class="send-btn">TRANSMIT MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 SOURABH SHARMA // MOTION SOURABH. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="mediaLightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-box" onclick="event.stopPropagation()">
+            <div class="lightbox-bar">
+                <strong id="lightboxTitle" style="font-family: var(--font-hud); font-size: 14px;">Preview</strong>
+                <button class="lb-close" onclick="forceCloseLightbox()" aria-label="Close">&times;</button>
+            </div>
+            <div id="lightboxStage" class="lb-content"></div>
         </div>
     </div>
 
-    <!-- Javascript Files
-    ================================================== -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.isotope.min.js"></script>
-    <script src="js/easing.js"></script>
-    <script src="js/owl.carousel.js"></script>
-    <script src="js/jquery.countTo.js"></script>
-    <script src="js/validation.js"></script>
-    <script src="js/wow.min.js"></script>
-    <script src="js/jquery.magnific-popup.min.js"></script>
-    <script src="js/enquire.min.js"></script>
-    <script src="js/jquery.stellar.min.js"></script>
-    <script src="js/jquery.plugin.js"></script>
-    <script src="js/jquery.scrollTo.min.js"></script>
-    <script src="js/typed.js"></script>
-    <script src="js/typed-custom.js"></script>
-    <script src="js/designesia.js"></script>
+    <script>
+        // 1. Pure Code Animated VFX Particle & Energy Grid
+        const canvas = document.getElementById('vfx-bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const mouse = { x: null, y: null };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        const count = Math.min(65, Math.floor(window.innerWidth / 24));
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.65,
+                vy: (Math.random() - 0.5) * 0.65,
+                r: Math.random() * 2 + 1,
+                lime: i % 3 === 0
+            });
+        }
+
+        function animateVFX() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 130) {
+                        p.x -= dx * 0.008;
+                        p.y -= dy * 0.008;
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.lime ? 'rgba(184, 255, 44, 0.45)' : 'rgba(0, 229, 255, 0.4)';
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const q = particles[j];
+                    const d = Math.hypot(p.x - q.x, p.y - q.y);
+                    if (d < 115) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${0.12 * (1 - d / 115)})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateVFX);
+        }
+        animateVFX();
+
+        // 2. Portfolio Filter Tabs
+        const filterBtns = document.querySelectorAll('.f-btn');
+        const vaultCards = document.querySelectorAll('.vault-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                vaultCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Fullscreen Lightbox Preview (Plays Only When Clicked)
+        const lightbox = document.getElementById('mediaLightbox');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+
+        function openLightbox(type, src, title) {
+            lightboxTitle.textContent = title || 'Preview';
+            lightboxStage.innerHTML = '';
+
+            if (type === 'video') {
+                const vid = document.createElement('video');
+                vid.src = src;
+                vid.controls = true;
+                vid.autoplay = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                lightboxStage.appendChild(vid);
+            } else {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title || 'Preview';
+                lightboxStage.appendChild(img);
+            }
+
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function forceCloseLightbox() {
+            lightbox.classList.remove('open');
+            lightboxStage.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        function closeLightbox(e) {
+            if (e.target === lightbox) {
+                forceCloseLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                forceCloseLightbox();
+            }
+        });
+    </script>
 
 </body>
 
-</html> eh code ae mai kuch images v remove krniya ohdi place te manu video chahdi ae
+</html>
