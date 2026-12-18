@@ -1192,10 +1192,15 @@
             radial-gradient(700px 420px at 50% 38%,rgba(124,77,255,.22),transparent 65%)}
         .hero-bg-video{filter:saturate(1.15) contrast(1.05)}
         .hero-tag{color:var(--neon-cyan)!important;text-shadow:0 0 14px rgba(0,229,255,.75);letter-spacing:2px}
-        .hero-heading{font-weight:900;letter-spacing:.5px;line-height:1.02;
-            text-shadow:0 0 26px rgba(0,229,255,.28),0 4px 30px rgba(0,0,0,.7)}
-        .title-line-top{background:linear-gradient(92deg,#fff 10%,#bffcff 45%,var(--neon-cyan) 80%);
-            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+        .hero-heading{font-family:var(--font-hud);font-size:clamp(30px,5.2vw,62px);
+            font-weight:900;letter-spacing:normal;line-height:1.08;
+            text-shadow:0 2px 10px rgba(0,0,0,.75),0 0 14px rgba(0,229,255,.35)}
+        .hero-heading .title-line-top{color:#ffffff;background:none;
+            -webkit-background-clip:initial;background-clip:initial;
+            -webkit-text-fill-color:#ffffff;animation:none;
+            text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 16px rgba(0,229,255,.45)}
+        .hero-heading .title-line-top::before,
+        .hero-heading .title-line-top::after{content:none;display:none;animation:none}
         .hero-desc{color:#d6ddf2;text-shadow:0 2px 14px rgba(0,0,0,.8)}
         .btn-cyber{background:linear-gradient(90deg,var(--accent-yellow),#ff7a00)!important;
             box-shadow:0 0 22px rgba(255,170,0,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
@@ -1289,7 +1294,7 @@
         .lightbox-bar{background:linear-gradient(90deg,rgba(0,229,255,.14),rgba(255,46,166,.12))}
 
         @media (max-width:640px){
-            .hero-heading{font-size:clamp(34px,11vw,52px)}
+            .hero-heading{font-size:clamp(27px,7.3vw,40px);letter-spacing:normal;line-height:1.12}
             .sec-heading{font-size:clamp(26px,8vw,38px)}
             .vault-card{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
             body::after{display:none}
