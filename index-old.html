@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>SOURABH SHARMA // 2D Animator &amp; Game VFX Artist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Sourabh Sharma — Canada-based 2D Animator, Game VFX Artist, and Motion Designer.">
+    <meta name="author" content="Sourabh Sharma">
+
+    <!-- Angular / Gaming & VFX Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik+Glitch&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        :root {
+            --bg-void: #0d0d10;
+            --bg-panel: #1a1a1d;
+            --bg-card: #151519;
+            --border-dim: rgba(255, 255, 255, 0.1);
+            --accent-yellow: #ffd400;
+            --accent-amber: #ff9e00;
+            --accent-gold-dim: rgba(255, 212, 0, 0.14);
+            --accent-slate: #4e4e50;
+            --text-main: #f5f4f0;
+            --text-dim: #9e9d99;
+            --font-display: 'Rubik Glitch', 'Orbitron', sans-serif;
+            --font-hud: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+            --font-code: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.55;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .hud-title {
+            font-family: var(--font-hud);
+            text-transform: uppercase;
+        }
+
+        /* Background Subtle Particle Canvas */
+        #vfx-bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Game HUD Navigation */
+        .hud-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(26, 26, 29, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .logo-mark {
+            position: relative;
+            font-family: var(--font-hud);
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 2px 4px;
+        }
+
+        .logo-text-anim {
+            position: relative;
+            color: #ffffff;
+            background: linear-gradient(90deg, #ffffff 0%, #ffffff 38%, var(--accent-yellow) 50%, var(--accent-amber) 54%, #ffffff 66%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+            animation: logoSweep 5s linear infinite;
+        }
+
+        @keyframes logoSweep {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .logo-chip {
+            font-family: var(--font-code);
+            font-size: 10px;
+            padding: 3px 8px;
+            background: var(--accent-gold-dim);
+            border: 1px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+            animation: chipPulse 2.4s ease-in-out infinite;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .logo-mark:hover .logo-chip {
+            transform: translateX(2px) scale(1.05);
+            background: var(--accent-yellow);
+            color: #0d0d10;
+        }
+
+        @keyframes chipPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 rgba(255, 212, 0, 0);
+                border-color: var(--accent-yellow);
+            }
+            50% {
+                box-shadow: 0 0 12px rgba(255, 212, 0, 0.5);
+                border-color: #fff08a;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-code);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-yellow);
+        }
+
+        .cv-btn {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 10px 18px;
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            text-decoration: none;
+            white-space: nowrap;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .cv-btn:hover {
+            background: #ffe033;
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(255, 212, 0, 0.45);
+        }
+
+        /* HERO STAGE: CENTRE GEOMETRIC HUD WHILE VIDEO LOADS -> BG VIDEO WHEN PLAYING */
+        .hero-stage {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 640px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 52px;
+            background-color: var(--bg-void);
+            background-image:
+                linear-gradient(rgba(255, 212, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 212, 0, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.65s ease;
+            pointer-events: none;
+        }
+
+        .hero-stage.video-active .hero-bg-video {
+            opacity: 1;
+        }
+
+        /* Pure Code Centre Geometric HUD Canvas */
+        #heroHudCanvas {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(460px, 86vw);
+            height: min(460px, 86vw);
+            z-index: 1;
+            opacity: 1;
+            transition: opacity 0.55s ease;
+            pointer-events: none;
+        }
+
+        .hero-stage.video-active #heroHudCanvas {
+            opacity: 0;
+        }
+
+        .hero-fx-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 212, 0, 0.06) 0%, transparent 55%),
+                linear-gradient(to top, rgba(13, 13, 16, 0.96) 6%, rgba(13, 13, 16, 0.22) 55%, rgba(13, 13, 16, 0.52) 100%);
+        }
+
+        .hud-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: var(--accent-yellow);
+            border-style: solid;
+            z-index: 3;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        .tl { top: 82px; left: 24px; border-width: 2px 0 0 2px; }
+        .tr { top: 82px; right: 24px; border-width: 2px 2px 0 0; }
+        .bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
+        .br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
+
+        .hero-inner {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+        }
+
+        .hero-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            font-family: var(--font-code);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-yellow);
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-tag::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: var(--accent-yellow);
+            box-shadow: 0 0 10px var(--accent-yellow);
+            animation: blinkDot 1.4s steps(2, start) infinite;
+        }
+
+        @keyframes blinkDot {
+            50% { opacity: 0.25; }
+        }
+
+        /* Frequency / Signal Distortion Title Animation */
+        .hero-heading {
+            font-family: var(--font-display);
+            font-size: clamp(28px, 5vw, 66px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .hero-heading .title-line-top {
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+            animation: freqWaveTop 3.6s ease-in-out infinite;
+        }
+
+        .hero-heading .title-line-top::before,
+        .hero-heading .title-line-top::after {
+            content: "SOURABH SHARMA";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-heading .title-line-top::before {
+            color: var(--accent-yellow);
+            z-index: -1;
+            animation: freqSliceA 2.6s infinite;
+        }
+
+        .hero-heading .title-line-top::after {
+            color: var(--accent-amber);
+            z-index: -1;
+            animation: freqSliceB 3.1s infinite;
+        }
+
+        @keyframes freqWaveTop {
+            0%, 100% {
+                transform: translate(0, 0) skewX(0deg) scaleX(1);
+                filter: contrast(1);
+            }
+            20% {
+                transform: translate(-2px, -1px) skewX(-4deg) scaleX(1.012);
+            }
+            45% {
+                transform: translate(2px, 1px) skewX(3deg) scaleX(0.992);
+            }
+            70% {
+                transform: translate(-1px, 0) skewX(-2deg) scaleX(1.006);
+            }
+        }
+
+        .hero-heading .accent {
+            position: relative;
+            display: inline-block;
+            color: var(--accent-yellow);
+            animation: freqWaveAccent 3.2s ease-in-out infinite;
+        }
+
+        .hero-heading .accent::before,
+        .hero-heading .accent::after {
+            content: "2D ANIMATOR & VFX";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .hero-heading .accent::before {
+            color: #ffffff;
+            z-index: -1;
+            animation: freqSliceA 2.2s infinite;
+        }
+
+        .hero-heading .accent::after {
+            color: var(--accent-amber);
+            z-index: -1;
+            animation: freqSliceB 2.8s infinite;
+        }
+
+        @keyframes freqWaveAccent {
+            0%, 100% {
+                transform: translate(0, 0) skewX(0deg);
+                text-shadow: 0 0 14px rgba(255, 212, 0, 0.35), 0 0 28px rgba(255, 158, 0, 0.2);
+            }
+            25% {
+                transform: translate(2px, -1px) skewX(5deg);
+                text-shadow: -2px 0 rgba(255, 158, 0, 0.65), 2px 0 rgba(255, 255, 255, 0.45), 0 0 24px rgba(255, 212, 0, 0.65);
+            }
+            55% {
+                transform: translate(-2px, 1px) skewX(-4deg);
+                text-shadow: 2px 0 rgba(255, 158, 0, 0.65), -2px 0 rgba(255, 255, 255, 0.45), 0 0 28px rgba(255, 212, 0, 0.75);
+            }
+            80% {
+                transform: translate(1px, 0) skewX(2deg);
+            }
+        }
+
+        @keyframes freqSliceA {
+            0%, 72%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(0 0 100% 0);
+            }
+            74% {
+                opacity: 0.75;
+                transform: translate(-4px, -1px) skewX(-6deg);
+                clip-path: inset(12% 0 58% 0);
+            }
+            78% {
+                opacity: 0.75;
+                transform: translate(4px, 1px) skewX(5deg);
+                clip-path: inset(48% 0 22% 0);
+            }
+            82% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(0 0 100% 0);
+            }
+        }
+
+        @keyframes freqSliceB {
+            0%, 54%, 100% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(100% 0 0 0);
+            }
+            56% {
+                opacity: 0.7;
+                transform: translate(4px, 1px) skewX(6deg);
+                clip-path: inset(62% 0 10% 0);
+            }
+            60% {
+                opacity: 0.7;
+                transform: translate(-3px, -1px) skewX(-5deg);
+                clip-path: inset(25% 0 46% 0);
+            }
+            64% {
+                opacity: 0;
+                transform: translate(0, 0);
+                clip-path: inset(100% 0 0 0);
+            }
+        }
+
+        .hero-desc {
+            max-width: 540px;
+            font-size: 16px;
+            color: #e4e3df;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cyber {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 13px 22px;
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            text-decoration: none;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-cyber:hover {
+            background: #ffe033;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            font-family: var(--font-hud);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 13px 20px;
+            background: rgba(26, 26, 29, 0.82);
+            border: 1px solid rgba(255, 212, 0, 0.35);
+            color: var(--text-main);
+            text-decoration: none;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        .yt-reels-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .yt-reel-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            background: rgba(26, 26, 29, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 212, 0, 0.38);
+            text-decoration: none;
+            color: var(--text-main);
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .yt-reel-link:hover {
+            transform: translateX(-4px);
+            border-color: var(--accent-yellow);
+        }
+
+        .yt-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* SECTIONS */
+        section {
+            position: relative;
+            padding: 88px 0;
+            border-top: 1px solid var(--border-dim);
+            background: rgba(13, 13, 16, 0.72);
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sec-label {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--accent-yellow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .sec-heading {
+            font-size: clamp(26px, 3.8vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* PROFILE & EXPERIENCE */
+        .profile-exp-grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .char-sheet {
+            position: sticky;
+            top: 88px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            overflow: hidden;
+        }
+
+        .char-photo {
+            position: relative;
+            aspect-ratio: 4 / 4.5;
+            overflow: hidden;
+        }
+
+        .char-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .char-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px;
+            background: linear-gradient(to top, #1a1a1d 15%, transparent 100%);
+        }
+
+        .char-body {
+            padding: 20px 22px 24px;
+        }
+
+        .char-body p {
+            color: var(--text-dim);
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .stat-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .stat-cell {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dim);
+            padding: 10px 6px;
+        }
+
+        .stat-cell strong {
+            display: block;
+            font-family: var(--font-hud);
+            font-size: 18px;
+            color: var(--accent-yellow);
+        }
+
+        .stat-cell span {
+            font-family: var(--font-code);
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .hud-panels {
+            display: grid;
+            gap: 24px;
+        }
+
+        .hud-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            border-left: 3px solid var(--accent-yellow);
+            padding: 26px;
+        }
+
+        .hud-panel h3 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            color: var(--text-main);
+        }
+
+        /* Aligned Dates */
+        .exp-entry {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-dim);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .exp-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .exp-entry > div:first-child {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .exp-role {
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--text-main);
+        }
+
+        .exp-studio {
+            font-size: 15px;
+            color: var(--text-dim);
+        }
+
+        .exp-period {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--accent-yellow);
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(255, 212, 0, 0.42);
+            padding: 6px 12px;
+            min-width: 125px;
+            text-align: center;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* PORTFOLIO GRID */
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .f-btn {
+            font-family: var(--font-code);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            color: var(--text-dim);
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .f-btn.active, .f-btn:hover {
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
+            font-weight: 700;
+        }
+
+        .vault-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .vault-card {
+            position: relative;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vault-card.span-2 {
+            grid-column: span 2;
+        }
+
+        .vault-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 14px 34px rgba(255, 212, 0, 0.16);
+        }
+
+        .vault-card video, .vault-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vault-meta {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 13, 16, 0.94) 8%, rgba(26, 26, 29, 0.14) 60%, transparent 100%);
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .vault-type {
+            font-family: var(--font-code);
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--accent-yellow);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .vault-name {
+            font-family: var(--font-hud);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .zoom-icon {
+            width: 34px;
+            height: 34px;
+            background: rgba(13, 13, 16, 0.88);
+            border: 1px solid var(--border-dim);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .vault-card:hover .zoom-icon {
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
+        }
+
+        /* SERVICES */
+        .srv-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 28px;
+        }
+
+        .srv-video {
+            position: relative;
+            border: 1px solid var(--border-dim);
+            min-height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-panel);
+        }
+
+        .srv-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .srv-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .srv-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            padding: 22px 24px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: border-color 0.2s ease;
+        }
+
+        .srv-box:hover {
+            border-color: var(--accent-yellow);
+        }
+
+        .srv-badge {
+            width: 44px;
+            height: 44px;
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(255, 212, 0, 0.42);
+            color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 28px;
+        }
+
+        .contact-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            overflow: hidden;
+        }
+
+        .contact-vid {
+            height: 210px;
+            overflow: hidden;
+            background: var(--bg-void);
+        }
+
+        .contact-vid video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-info {
+            padding: 24px;
+        }
+
+        .info-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-dim);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .info-line span {
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-dim);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border-color: var(--accent-yellow);
+        }
+
+        .msg-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-dim);
+            padding: 28px;
+        }
+
+        .hud-input {
+            width: 100%;
+            background: var(--bg-void);
+            border: 1px solid var(--border-dim);
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            font-size: 16px;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .hud-input:focus {
+            border-color: var(--accent-yellow);
+        }
+
+        .send-btn {
+            width: 100%;
+            background: var(--accent-yellow);
+            color: #0d0d10;
+            border: none;
+            padding: 15px;
+            font-family: var(--font-hud);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .send-btn:hover {
+            background: #ffe033;
+        }
+
+        /* FULL-SCREEN LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(10, 10, 13, 0.95);
+            backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-box {
+            width: 100%;
+            max-width: 1120px;
+            background: var(--bg-panel);
+            border: 1px solid var(--accent-yellow);
+            overflow: hidden;
+        }
+
+        .lightbox-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-dim);
+        }
+
+        .lb-close {
+            background: transparent;
+            border: 1px solid var(--border-dim);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .lb-close:hover {
+            background: var(--accent-yellow);
+            color: #0d0d10;
+        }
+
+        .lb-content {
+            background: #000;
+            max-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb-content video, .lb-content img {
+            width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        footer {
+            position: relative;
+            padding: 32px 0;
+            border-top: 1px solid var(--border-dim);
+            text-align: center;
+            font-family: var(--font-code);
+            font-size: 12px;
+            color: var(--text-dim);
+            background: var(--bg-void);
+        }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 960px) {
+            .profile-exp-grid, .srv-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .char-sheet {
+                position: static;
+            }
+            .vault-grid {
+                grid-template-columns: 1fr;
+            }
+            .vault-card.span-2 {
+                grid-column: span 1;
+            }
+            .nav-links, .hud-corner {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hud-header {
+                padding: 12px 16px;
+            }
+            .logo-mark {
+                font-size: 14px;
+            }
+            .logo-chip {
+                display: none;
+            }
+            .cv-btn {
+                font-size: 10px;
+                padding: 9px 14px;
+            }
+            .hero-stage {
+                height: 100svh;
+                min-height: 600px;
+                padding-bottom: 28px;
+            }
+            #heroHudCanvas {
+                top: 37%;
+                width: 310px;
+                height: 310px;
+            }
+            .hero-heading {
+                font-size: 26px;
+                line-height: 1.08;
+            }
+            .hero-desc {
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+            .hero-btns {
+                width: 100%;
+            }
+            .btn-cyber, .btn-ghost {
+                flex: 1;
+                text-align: center;
+                padding: 12px 14px;
+            }
+            .yt-reels-box {
+                width: 100%;
+                flex-direction: row;
+            }
+            .yt-reel-link {
+                flex: 1;
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .yt-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+            }
+            .exp-role {
+                font-size: 17px;
+            }
+            .exp-period {
+                min-width: 105px;
+                padding: 5px 8px;
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Low-Memory Background Particle Canvas -->
+    <canvas id="vfx-bg-canvas"></canvas>
+
+    <!-- Top Game HUD Nav -->
+    <header class="hud-header">
+        <a href="#section-home" class="logo-mark">
+            <span class="logo-text-anim">MOTION SOURABH</span>
+            <span class="logo-chip">VFX // 2D</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#section-home" class="active">01. Home</a></li>
+            <li><a href="#section-experiences">02. Experience</a></li>
+            <li><a href="#section-portfolio">03. Showcase</a></li>
+            <li><a href="#section-services">04. Services</a></li>
+            <li><a href="#section-contact">05. Contact</a></li>
+        </ul>
+
+        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="cv-btn">
+            <i class="fa fa-download"></i> DOWNLOAD CV
+        </a>
+    </header>
+
+    <!-- HERO STAGE: GEOMETRIC HUD RUNS UNTIL GAME TITLE VIDEO PLAYS IN BACKGROUND -->
+    <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0;">
+        <video id="heroBgVideo" class="hero-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+            <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
+        </video>
+
+        <canvas id="heroHudCanvas"></canvas>
+        <div class="hero-fx-overlay"></div>
+
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+
+        <div class="container hero-inner">
+            <div class="hero-flex">
+                <div>
+                    <div class="hero-tag">Cambridge, ON // Game VFX &amp; Motion Artist</div>
+                    <h1 class="hero-heading">
+                        <span class="title-line-top">SOURABH SHARMA</span><br>
+                        <span class="accent">2D ANIMATOR &amp; VFX</span>
+                    </h1>
+                    <p class="hero-desc">
+                        5+ years crafting high-impact game animations, combat visual effects, interactive UI, and motion graphics for mobile &amp; PC titles.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#section-portfolio" class="btn-cyber">EXPLORE WORK</a>
+                        <a href="#section-contact" class="btn-ghost">CONTACT ME</a>
+                    </div>
+                </div>
+
+                <!-- Direct YouTube Showreel Links -->
+                <div class="yt-reels-box">
+                    <a href="https://www.youtube.com/watch?v=LmMwQInBtPk" target="_blank" rel="noopener" class="yt-reel-link">
+                        <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
+                        <div>
+                            <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 01</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--accent-yellow);">YouTube &rarr;</div>
+                        </div>
+                    </a>
+
+                    <a href="https://www.youtube.com/watch?v=HQB2uhbhHlY" target="_blank" rel="noopener" class="yt-reel-link">
+                        <div class="yt-icon"><i class="fa fa-youtube-play"></i></div>
+                        <div>
+                            <div style="font-family: var(--font-hud); font-size: 12px; font-weight: 700;">SHOWREEL 02</div>
+                            <div style="font-family: var(--font-code); font-size: 10px; color: var(--accent-yellow);">YouTube &rarr;</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFILE & EXPERIENCE -->
+    <section id="section-experiences">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">02 // Career Log</span>
+                    <h2 class="sec-heading">Experience &amp; Education</h2>
+                </div>
+            </div>
+
+            <div class="profile-exp-grid">
+                <div class="char-sheet">
+                    <div class="char-photo">
+                        <img src="images/misc/2.jpg" alt="Sourabh Sharma">
+                        <div class="char-overlay">
+                            <strong style="font-family: var(--font-hud); font-size: 16px; display: block;">SOURABH SHARMA</strong>
+                            <span style="font-family: var(--font-code); font-size: 11px; color: var(--accent-yellow);">GAME VFX &amp; MOTION ARTIST</span>
+                        </div>
+                    </div>
+                    <div class="char-body">
+                        <p>
+                            Specialized in 2D character animation, game VFX, storyboards, and digital motion design. Former Game Art Team Lead and 1st-place filmmaking competition winner.
+                        </p>
+                        <div class="stat-bar">
+                            <div class="stat-cell">
+                                <strong>5+</strong>
+                                <span>Years</span>
+                            </div>
+                            <div class="stat-cell">
+                                <strong>1ST</strong>
+                                <span>Film Prize</span>
+                            </div>
+                            <div class="stat-cell">
+                                <strong>15+</strong>
+                                <span>Assets</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hud-panels">
+                    <div class="hud-panel">
+                        <h3>Work Experience</h3>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Social Media Designer</div>
+                                <div class="exp-studio">Scorpius Immigration Services</div>
+                            </div>
+                            <span class="exp-period">2023 - 2025</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Team Lead — Game Art &amp; Animation</div>
+                                <div class="exp-studio">Adhyay Studio</div>
+                            </div>
+                            <span class="exp-period">2021 - 2022</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">2D Animator</div>
+                                <div class="exp-studio">Big Bee Studios</div>
+                            </div>
+                            <span class="exp-period">2018 - 2021</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Motion Designer</div>
+                                <div class="exp-studio">Armaan Production</div>
+                            </div>
+                            <span class="exp-period">2018</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Animator &amp; Graphic Designer</div>
+                                <div class="exp-studio">PurplePink Studios</div>
+                            </div>
+                            <span class="exp-period">2017 - 2018</span>
+                        </div>
+                    </div>
+
+                    <div class="hud-panel" style="border-left-color: var(--accent-amber);">
+                        <h3>Education</h3>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Virtual Reality Production</div>
+                                <div class="exp-studio">Conestoga College, Canada</div>
+                            </div>
+                            <span class="exp-period">2022 - 2023</span>
+                        </div>
+
+                        <div class="exp-entry">
+                            <div>
+                                <div class="exp-role">Bachelor of Animation &amp; Multimedia</div>
+                                <div class="exp-studio">Chandigarh University</div>
+                            </div>
+                            <span class="exp-period">2014 - 2017</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SHOWCASE -->
+    <section id="section-portfolio">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">03 // Production Vault</span>
+                    <h2 class="sec-heading">Portfolio &amp; VFX Reels</h2>
+                </div>
+
+                <div class="filter-group">
+                    <button class="f-btn active" data-filter="all">All</button>
+                    <button class="f-btn" data-filter="video">Videos &amp; VFX</button>
+                    <button class="f-btn" data-filter="gif">Animated GIFs</button>
+                    <button class="f-btn" data-filter="game">Game UI &amp; Art</button>
+                </div>
+            </div>
+
+            <div class="vault-grid">
+                <div class="vault-card span-2" data-cat="video" onclick="openLightbox('video', 'images/videos/1123.mp4', 'VFX Sequence 1123')">
+                    <video src="images/videos/1123.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Featured VFX &amp; Motion</span>
+                            <div class="vault-name">VFX Sequence 1123</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/monsters.mp4', 'Monsters — Game Animation & VFX')">
+                    <video src="images/videos/monsters.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game VFX &amp; Animation</span>
+                            <div class="vault-name">Monsters</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/tower-of-might-new-update.mp4', 'Tower of Might — New Update')">
+                    <video src="images/videos/tower-of-might-new-update.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game Promo</span>
+                            <div class="vault-name">Tower of Might Update</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army.mp4', 'Army — Battle Animation')">
+                    <video src="images/videos/army.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Game Animation</span>
+                            <div class="vault-name">Army</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army%202.mp4', 'Army 2 — Combat Sequence')">
+                    <video src="images/videos/army%202.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Game Animation</span>
+                            <div class="vault-name">Army 2</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/img-3.mp4', 'Visual Motion 03')">
+                    <video src="images/videos/img-3.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Motion Graphics</span>
+                            <div class="vault-name">Visual Motion 03</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/bandicam-2022-07-07-10-21-35-209.mp4', 'In-Game FX Demo')">
+                    <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Gameplay Capture</span>
+                            <div class="vault-name">In-Game FX Demo</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <!-- Animated GIFs -->
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/Food%20Delivery%20App_x264.gif', 'Food Delivery App — Animated GIF')">
+                    <img src="images/videos/Food%20Delivery%20App_x264.gif" alt="Food Delivery App">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Food Delivery App</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/muscle%20mountain%20product%20launch.gif', 'Muscle Mountain Product Launch')">
+                    <img src="images/videos/muscle%20mountain%20product%20launch.gif" alt="Muscle Mountain Launch">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Muscle Mountain Launch</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/matress_ad.gif', 'Mattress Commercial GIF')">
+                    <img src="images/videos/matress_ad.gif" alt="Mattress Ad">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Mattress Ad</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Collage.gif', 'Collage Motion GIF')">
+                    <img src="images/ui/Collage.gif" alt="Collage Motion GIF">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Collage Motion GIF</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Fire01.gif', 'Fire VFX Loop 01')">
+                    <img src="images/ui/Fire01.gif" alt="Fire VFX Loop 01">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Animated GIF</span>
+                            <div class="vault-name">Fire VFX Loop 01</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+
+                <!-- Videos -->
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella')">
+                    <video src="images/videos/rainanimate.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">2D Animation</span>
+                            <div class="vault-name">Yellow Umbrella</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video-1.mp4', 'Social Media Motion')">
+                    <video src="images/videos/video-1.mp4" muted playsinline preload="metadata"></video>
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Social Motion</span>
+                            <div class="vault-name">Influencer Reel</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-play"></i></span>
+                    </div>
+                </div>
+
+                <!-- Game UI & Art -->
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/Santa-Delivers.jpg', 'Santa Delivers — Game Design')">
+                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers">
+                    <div class="vault-meta">
+                        <div>
+                            <span class="vault-type">Game Art</span>
+                            <div class="vault-name">Santa Delivers</div>
+                        </div>
+                        <span class="zoom-icon"><i class="fa fa-expand"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="section-services">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">04 // Specialties</span>
+                    <h2 class="sec-heading">Services &amp; VFX Pipeline</h2>
+                </div>
+            </div>
+
+            <div class="srv-grid">
+                <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Craft Reel')">
+                    <video id="serviceCraftVideo" src="images/misc/video-left.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+                </div>
+
+                <div class="srv-list">
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-bolt"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game VFX &amp; 2D Animation</h3>
+                            <p style="color: var(--text-dim);">
+                                Dynamic combat effects, particle bursts, character animation cycles, and Spine/frame-by-frame motion built for mobile and PC games.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-film"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Motion Graphics &amp; Social Media Ads</h3>
+                            <p style="color: var(--text-dim);">
+                                High-retention video ads, animated GIFs, promo trailers, and social media visual campaigns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="srv-box">
+                        <div class="srv-badge"><i class="fa fa-gamepad"></i></div>
+                        <div>
+                            <h3 style="font-size: 18px; margin-bottom: 6px;">Game UI &amp; Key Art</h3>
+                            <p style="color: var(--text-dim);">
+                                Match result screens, HUD panels, promotional banners, and polished visual assets for games.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="section-contact">
+        <div class="container">
+            <div class="section-top">
+                <div>
+                    <span class="sec-label">05 // Comms</span>
+                    <h2 class="sec-heading">Start a Project</h2>
+                </div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-box">
+                    <div class="contact-vid" onclick="openLightbox('video', 'images/videos/contact.mp4', 'Contact Showreel')" style="cursor: pointer;">
+                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" muted playsinline preload="metadata"></video>
+                    </div>
+                    <div class="contact-info">
+                        <div class="info-line">
+                            <span>Email</span>
+                            <strong>sourabh.s3282@gmail.com</strong>
+                        </div>
+                        <div class="info-line">
+                            <span>Phone</span>
+                            <strong>226-808-8770</strong>
+                        </div>
+                        <div class="info-line">
+                            <span>ArtStation</span>
+                            <strong>artstation.com/motionsourabh</strong>
+                        </div>
+                        <div class="info-line" style="border-bottom: none;">
+                            <span>Location</span>
+                            <strong>Cambridge, ON, Canada</strong>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://www.artstation.com/motionsourabh" target="_blank" aria-label="ArtStation"><i class="fa fa-id-card"></i></a>
+                            <a href="https://www.linkedin.com/in/motionsourabh" target="_blank" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                            <a href="https://www.instagram.com/motion_sourabh" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/stayraw00" target="_blank" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="mailto:sourabh.s3282@gmail.com" aria-label="Email"><i class="fa fa-envelope-o"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="msg-panel">
+                    <h3 style="font-size: 20px; margin-bottom: 16px;">Send a Message</h3>
+                    <form name="contactForm" id="contact_form" method="post" action="email.php">
+                        <input type="text" name="name" id="name" class="hud-input" placeholder="Your Name" required>
+                        <input type="email" name="email" id="email" class="hud-input" placeholder="Your Email" required>
+                        <input type="text" name="phone" id="phone" class="hud-input" placeholder="Your Phone">
+                        <textarea name="message" id="message" rows="5" class="hud-input" placeholder="Tell me about your game or animation project..." required></textarea>
+                        <button type="submit" id="send_message" class="send-btn">TRANSMIT MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2026 SOURABH SHARMA // MOTION SOURABH. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="mediaLightbox" class="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-box" onclick="event.stopPropagation()">
+            <div class="lightbox-bar">
+                <strong id="lightboxTitle" style="font-family: var(--font-hud); font-size: 14px;">Preview</strong>
+                <button class="lb-close" onclick="forceCloseLightbox()" aria-label="Close">&times;</button>
+            </div>
+            <div id="lightboxStage" class="lb-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Hero Background Video + Centre Geometric HUD Handshake
+        (function initHeroVideoAndHud() {
+            const heroStage = document.getElementById('section-home');
+            const heroVideo = document.getElementById('heroBgVideo');
+            const craftVideo = document.getElementById('serviceCraftVideo');
+            const hudCanvas = document.getElementById('heroHudCanvas');
+            if (!heroStage || !heroVideo || !hudCanvas) return;
+
+            const hctx = hudCanvas.getContext('2d');
+            let size = 440;
+            let dpr = 1;
+            let angle = 0;
+            let isVideoPlaying = false;
+
+            function syncVideoState() {
+                const playing = !heroVideo.paused && !heroVideo.ended && heroVideo.readyState >= 2;
+                isVideoPlaying = playing;
+                heroStage.classList.toggle('video-active', playing);
+            }
+
+            heroVideo.addEventListener('playing', syncVideoState);
+            heroVideo.addEventListener('canplay', () => {
+                heroVideo.play().then(syncVideoState).catch(syncVideoState);
+            });
+            heroVideo.addEventListener('pause', syncVideoState);
+            heroVideo.addEventListener('error', () => {
+                isVideoPlaying = false;
+                heroStage.classList.remove('video-active');
+            });
+
+            if (craftVideo) {
+                craftVideo.play().catch(() => {});
+            }
+
+            heroVideo.play().then(syncVideoState).catch(syncVideoState);
+
+            function unlockVideoOnGesture() {
+                if (heroVideo.paused) {
+                    heroVideo.play().then(syncVideoState).catch(() => {});
+                }
+                if (craftVideo && craftVideo.paused) {
+                    craftVideo.play().catch(() => {});
+                }
+            }
+            window.addEventListener('pointerdown', unlockVideoOnGesture, { once: true, passive: true });
+
+            function setupHud() {
+                const rect = hudCanvas.getBoundingClientRect();
+                size = Math.max(260, Math.floor(rect.width || 440));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                hudCanvas.width = size * dpr;
+                hudCanvas.height = size * dpr;
+                hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            setupHud();
+            window.addEventListener('resize', setupHud);
+
+            function drawPolygon(cx, cy, radius, sides, rot) {
+                hctx.beginPath();
+                for (let i = 0; i <= sides; i++) {
+                    const a = rot + (i * Math.PI * 2) / sides;
+                    const x = cx + Math.cos(a) * radius;
+                    const y = cy + Math.sin(a) * radius;
+                    if (i === 0) hctx.moveTo(x, y);
+                    else hctx.lineTo(x, y);
+                }
+                hctx.stroke();
+            }
+
+            function renderHud() {
+                if (!document.hidden && !isVideoPlaying) {
+                    hctx.clearRect(0, 0, size, size);
+                    const cx = size / 2;
+                    const cy = size / 2;
+                    const R = size * 0.42;
+
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.16)';
+                    hctx.lineWidth = 1;
+                    hctx.beginPath();
+                    hctx.moveTo(cx - R * 1.12, cy);
+                    hctx.lineTo(cx + R * 1.12, cy);
+                    hctx.moveTo(cx, cy - R * 1.12);
+                    hctx.lineTo(cx, cy + R * 1.12);
+                    hctx.stroke();
+
+                    hctx.save();
+                    hctx.translate(cx, cy);
+                    hctx.rotate(angle * 0.35);
+                    const ticks = 60;
+                    for (let i = 0; i < ticks; i++) {
+                        const a = (i * Math.PI * 2) / ticks;
+                        const inner = i % 5 === 0 ? R * 0.91 : R * 0.95;
+                        hctx.beginPath();
+                        hctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
+                        hctx.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+                        hctx.strokeStyle = i % 5 === 0 ? 'rgba(255, 212, 0, 0.7)' : 'rgba(255, 212, 0, 0.25)';
+                        hctx.lineWidth = i % 5 === 0 ? 1.5 : 1;
+                        hctx.stroke();
+                    }
+                    hctx.restore();
+
+                    hctx.lineWidth = 3;
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.78)';
+                    for (let i = 0; i < 3; i++) {
+                        const start = angle * 0.9 + (i * Math.PI * 2) / 3;
+                        hctx.beginPath();
+                        hctx.arc(cx, cy, R * 0.78, start, start + Math.PI * 0.42);
+                        hctx.stroke();
+                    }
+
+                    hctx.lineWidth = 1.6;
+                    hctx.strokeStyle = 'rgba(255, 158, 0, 0.65)';
+                    for (let i = 0; i < 4; i++) {
+                        const start = -angle * 1.25 + (i * Math.PI) / 2;
+                        hctx.beginPath();
+                        hctx.arc(cx, cy, R * 0.63, start, start + 0.55);
+                        hctx.stroke();
+                    }
+
+                    hctx.lineWidth = 1.4;
+                    hctx.strokeStyle = 'rgba(255, 240, 140, 0.75)';
+                    drawPolygon(cx, cy, R * 0.48, 5, angle * 1.1);
+                    hctx.strokeStyle = 'rgba(255, 180, 0, 0.55)';
+                    drawPolygon(cx, cy, R * 0.48, 5, -angle * 1.1 + Math.PI / 5);
+                    hctx.strokeStyle = 'rgba(255, 212, 0, 0.85)';
+                    drawPolygon(cx, cy, R * 0.31, 3, angle * 1.8);
+
+                    const orbX = cx + Math.cos(angle * 2.2) * (R * 0.63);
+                    const orbY = cy + Math.sin(angle * 2.2) * (R * 0.63);
+                    hctx.beginPath();
+                    hctx.arc(orbX, orbY, 3.5, 0, Math.PI * 2);
+                    hctx.fillStyle = '#fff394';
+                    hctx.fill();
+
+                    const pulse = 1 + Math.sin(angle * 4) * 0.14;
+                    hctx.beginPath();
+                    hctx.arc(cx, cy, R * 0.11 * pulse, 0, Math.PI * 2);
+                    hctx.strokeStyle = '#ffd400';
+                    hctx.lineWidth = 2;
+                    hctx.stroke();
+
+                    hctx.beginPath();
+                    hctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                    hctx.fillStyle = '#ffd400';
+                    hctx.fill();
+
+                    angle += 0.012;
+                }
+                requestAnimationFrame(renderHud);
+            }
+
+            renderHud();
+        })();
+
+        // 2. Low-Memory Subtle Background Particles
+        const canvas = document.getElementById('vfx-bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const count = Math.min(36, Math.floor(window.innerWidth / 38));
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.45,
+                vy: (Math.random() - 0.5) * 0.45,
+                r: Math.random() * 1.8 + 0.8,
+                gold: i % 3 === 0
+            });
+        }
+
+        function animateVFX() {
+            if (!document.hidden) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.gold ? 'rgba(255, 212, 0, 0.42)' : 'rgba(158, 157, 153, 0.25)';
+                    ctx.fill();
+                }
+            }
+            requestAnimationFrame(animateVFX);
+        }
+        animateVFX();
+
+        // 3. Portfolio Filter Tabs
+        const filterBtns = document.querySelectorAll('.f-btn');
+        const vaultCards = document.querySelectorAll('.vault-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                vaultCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-cat') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Fullscreen Lightbox Preview (Plays Only When Clicked)
+        const lightbox = document.getElementById('mediaLightbox');
+        const lightboxStage = document.getElementById('lightboxStage');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+
+        function openLightbox(type, src, title) {
+            lightboxTitle.textContent = title || 'Preview';
+            lightboxStage.innerHTML = '';
+
+            if (type === 'video') {
+                const vid = document.createElement('video');
+                vid.src = src;
+                vid.controls = true;
+                vid.autoplay = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                lightboxStage.appendChild(vid);
+            } else {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title || 'Preview';
+                lightboxStage.appendChild(img);
+            }
+
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function forceCloseLightbox() {
+            lightbox.classList.remove('open');
+            lightboxStage.innerHTML = '';
+            document.body.style.overflow = '';
+        }
+
+        function closeLightbox(e) {
+            if (e.target === lightbox) {
+                forceCloseLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                forceCloseLightbox();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

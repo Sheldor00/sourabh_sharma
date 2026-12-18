@@ -1150,6 +1150,189 @@
                 font-size: 11px;
             }
         }
+    
+        /* ===== GAMING AESTHETIC UPGRADE (local preview, 2026-12-18) =====
+           Dark neon game-UI skin. Content/order unchanged; pure CSS. */
+        :root{
+            --bg-void:#05060f; --bg-panel:#0b0e1e; --bg-card:#0d1124;
+            --border-dim:rgba(0,229,255,.16);
+            --accent-yellow:#ffd400; --accent-amber:#ff9e00;
+            --neon-cyan:#00e5ff; --neon-magenta:#ff2ea6; --neon-violet:#7c4dff;
+            --text-main:#f4f7ff; --text-dim:#a7b0c8;
+        }
+        html{scrollbar-color:var(--neon-cyan) #05060f}
+        ::selection{background:var(--neon-magenta);color:#fff}
+        body{
+            background:
+              radial-gradient(900px 500px at 85% -5%,rgba(124,77,255,.20),transparent 60%),
+              radial-gradient(800px 480px at -10% 30%,rgba(0,229,255,.12),transparent 60%),
+              radial-gradient(700px 500px at 110% 75%,rgba(255,46,166,.10),transparent 60%),
+              var(--bg-void);
+            background-attachment:fixed;
+        }
+        /* subtle scanlines over everything except lightbox */
+        body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:900;
+            background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 3px)}
+        .hud-header{background:rgba(5,7,20,.82);border-bottom:1px solid rgba(0,229,255,.28);
+            box-shadow:0 0 24px rgba(0,229,255,.14),0 10px 40px rgba(0,0,0,.5)}
+        .nav-links a{position:relative;padding:4px 2px}
+        .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;
+            background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta));
+            box-shadow:0 0 10px var(--neon-cyan);transition:width .25s ease}
+        .nav-links a:hover,.nav-links a.active{color:#fff;text-shadow:0 0 12px rgba(0,229,255,.8)}
+        .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+        .cv-btn{background:linear-gradient(90deg,var(--accent-yellow),var(--accent-amber));
+            box-shadow:0 0 18px rgba(255,180,0,.45)}
+        .cv-btn:hover{box-shadow:0 0 30px rgba(255,180,0,.75)}
+        .logo-chip{border-color:var(--neon-cyan);color:var(--neon-cyan);background:rgba(0,229,255,.08)}
+
+        .hero-stage{background-image:
+            linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),
+            linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px),
+            radial-gradient(700px 420px at 50% 38%,rgba(124,77,255,.22),transparent 65%)}
+        .hero-bg-video{filter:saturate(1.15) contrast(1.05)}
+        .hero-tag{color:var(--neon-cyan)!important;text-shadow:0 0 14px rgba(0,229,255,.75);letter-spacing:2px}
+        .hero-heading{font-weight:900;letter-spacing:.5px;line-height:1.02;
+            text-shadow:0 0 26px rgba(0,229,255,.28),0 4px 30px rgba(0,0,0,.7)}
+        .title-line-top{background:linear-gradient(92deg,#fff 10%,#bffcff 45%,var(--neon-cyan) 80%);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+        .hero-desc{color:#d6ddf2;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+        .btn-cyber{background:linear-gradient(90deg,var(--accent-yellow),#ff7a00)!important;
+            box-shadow:0 0 22px rgba(255,170,0,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
+        .btn-cyber:hover{box-shadow:0 0 36px rgba(255,170,0,.85);transform:translateY(-2px)}
+        .btn-ghost{border:1px solid rgba(0,229,255,.55)!important;color:#dff9ff!important;
+            background:rgba(0,229,255,.06);box-shadow:inset 0 0 18px rgba(0,229,255,.12)}
+        .btn-ghost:hover{background:rgba(0,229,255,.16);box-shadow:0 0 26px rgba(0,229,255,.45)}
+        .yt-reel-link{background:rgba(8,11,28,.78)!important;border:1px solid rgba(255,46,166,.4)!important;
+            backdrop-filter:blur(8px);transition:transform .2s ease,box-shadow .2s ease}
+        .yt-reel-link:hover{transform:translateX(-4px);box-shadow:0 0 24px rgba(255,46,166,.4)}
+        .hud-corner{border-color:var(--neon-cyan)!important;filter:drop-shadow(0 0 6px rgba(0,229,255,.8))}
+
+        section{position:relative}
+        .sec-label{color:var(--neon-cyan)!important;text-shadow:0 0 12px rgba(0,229,255,.7);letter-spacing:3px}
+        .sec-heading{font-weight:900;letter-spacing:.5px;
+            background:linear-gradient(92deg,#fff 15%,#c9f6ff 48%,var(--neon-cyan) 78%,var(--neon-magenta) 115%);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+            filter:drop-shadow(0 0 16px rgba(0,229,255,.22))}
+        .section-top{border-bottom:1px solid rgba(0,229,255,.18);padding-bottom:18px}
+
+        /* character sheet / avatar */
+        .char-sheet{background:linear-gradient(160deg,rgba(0,229,255,.10),rgba(124,77,255,.10) 55%,rgba(255,46,166,.08));
+            border:1px solid rgba(0,229,255,.4);padding:10px;
+            clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+            box-shadow:0 0 34px rgba(0,229,255,.20)}
+        .char-photo{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+        .char-overlay{background:linear-gradient(to top,rgba(3,4,14,.94),transparent)!important}
+        .stat-bar{gap:10px}
+        .stat-cell{background:rgba(10,14,34,.82)!important;border:1px solid rgba(0,229,255,.28)!important;
+            clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+        .exp-entry{border-left:2px solid rgba(0,229,255,.25);padding-left:16px;position:relative;
+            transition:border-color .2s ease,background .2s ease}
+        .exp-entry:hover{border-left-color:var(--neon-magenta);background:linear-gradient(90deg,rgba(255,46,166,.07),transparent 65%)}
+        .exp-role{color:#fff}
+        .exp-period{color:var(--neon-cyan)!important;border:1px solid rgba(0,229,255,.35);
+            padding:2px 9px;background:rgba(0,229,255,.07);white-space:nowrap}
+
+        /* vault / game cards */
+        .f-btn{background:rgba(10,14,34,.8)!important;border:1px solid rgba(0,229,255,.3)!important;color:#cfe9ff!important;
+            clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+            transition:all .2s ease}
+        .f-btn:hover{border-color:var(--neon-cyan)!important;box-shadow:0 0 16px rgba(0,229,255,.35);color:#fff!important}
+        .f-btn.active{background:linear-gradient(90deg,var(--accent-yellow),#ff7a00)!important;color:#0d0d10!important;
+            border-color:transparent!important;box-shadow:0 0 20px rgba(255,170,0,.55);font-weight:700}
+        .vault-card{background:#070a1a;border:1px solid rgba(0,229,255,.24);
+            clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+            transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+        .vault-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+            background:linear-gradient(115deg,transparent 55%,rgba(0,229,255,.14) 78%,transparent 92%);
+            transform:translateX(-120%);transition:transform .6s ease}
+        .vault-card:hover{transform:translateY(-6px);border-color:var(--neon-cyan);
+            box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 28px rgba(0,229,255,.38)}
+        .vault-card:hover::before{transform:translateX(120%)}
+        .vault-card video,.vault-card img{transition:transform .45s ease,filter .45s ease}
+        .vault-card:hover video,.vault-card:hover img{transform:scale(1.05);filter:saturate(1.18)}
+        .vault-meta{background:linear-gradient(to top,rgba(2,3,12,.96) 6%,rgba(2,3,12,.28) 55%,transparent)!important;z-index:3}
+        .vault-type{color:var(--neon-cyan)!important;text-shadow:0 0 10px rgba(0,229,255,.8);letter-spacing:1.6px}
+        .vault-name{color:#fff;font-size:16px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+        .zoom-icon{background:linear-gradient(135deg,var(--neon-magenta),var(--neon-violet))!important;
+            border:none!important;color:#fff!important;border-radius:50%;
+            box-shadow:0 0 18px rgba(255,46,166,.65);transition:transform .2s ease}
+        .vault-card:hover .zoom-icon{transform:scale(1.14)}
+
+        /* services + contact panels */
+        .srv-video,.contact-vid{border:1px solid rgba(255,46,166,.38);
+            clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+            box-shadow:0 0 28px rgba(255,46,166,.18)}
+        .srv-box,.contact-box,.msg-panel{background:linear-gradient(155deg,rgba(13,17,40,.92),rgba(7,9,24,.94))!important;
+            border:1px solid rgba(0,229,255,.24)!important;
+            clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+            transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+        .srv-box:hover{border-color:rgba(0,229,255,.6)!important;transform:translateY(-3px);
+            box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 24px rgba(0,229,255,.28)}
+        .srv-badge{background:linear-gradient(135deg,rgba(0,229,255,.2),rgba(255,46,166,.2))!important;
+            border:1px solid rgba(0,229,255,.5)!important;color:var(--neon-cyan)!important;
+            box-shadow:0 0 16px rgba(0,229,255,.3)}
+        .hud-input{background:rgba(5,8,22,.9)!important;border:1px solid rgba(0,229,255,.28)!important;color:#fff!important}
+        .hud-input:focus{outline:none;border-color:var(--neon-cyan)!important;box-shadow:0 0 0 3px rgba(0,229,255,.18),0 0 18px rgba(0,229,255,.3)}
+        .send-btn{background:linear-gradient(90deg,var(--neon-magenta),var(--neon-violet))!important;color:#fff!important;
+            box-shadow:0 0 22px rgba(255,46,166,.5)}
+        .send-btn:hover{box-shadow:0 0 34px rgba(255,46,166,.8)}
+        .social-links a{border:1px solid rgba(0,229,255,.35)!important;color:#dff9ff!important;
+            clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+        .social-links a:hover{background:rgba(0,229,255,.16)!important;box-shadow:0 0 18px rgba(0,229,255,.45);color:#fff!important}
+        footer{border-top:1px solid rgba(0,229,255,.2)!important;background:rgba(4,5,16,.85)}
+
+        .lightbox{background:rgba(2,3,12,.96)!important}
+        .lightbox-box{border:1px solid rgba(0,229,255,.55)!important;
+            box-shadow:0 0 44px rgba(0,229,255,.35),0 30px 80px rgba(0,0,0,.7);
+            clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+        .lightbox-bar{background:linear-gradient(90deg,rgba(0,229,255,.14),rgba(255,46,166,.12))}
+
+        @media (max-width:640px){
+            .hero-heading{font-size:clamp(34px,11vw,52px)}
+            .sec-heading{font-size:clamp(26px,8vw,38px)}
+            .vault-card{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+            body::after{display:none}
+        }
+        @media (prefers-reduced-motion:reduce){
+            .vault-card,.vault-card video,.vault-card img,.vault-card::before{transition:none}
+            .logo-text-anim,.logo-chip{animation:none}
+        }
+
+    
+        /* software arsenal */
+        .software-arsenal{margin-top:44px}
+        .software-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+        .software-head h3{font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:.5px;color:#fff;
+            text-shadow:0 0 18px rgba(0,229,255,.35)}
+        .software-head p{color:var(--text-dim);font-family:var(--font-code);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+        .software-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+        .software-card{position:relative;padding:18px 16px 15px;overflow:hidden;
+            background:linear-gradient(155deg,rgba(13,17,40,.94),rgba(7,9,24,.96));
+            border:1px solid rgba(0,229,255,.24);
+            clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+            transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+        .software-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+            background:linear-gradient(90deg,var(--neon-cyan),var(--neon-magenta),var(--accent-yellow));opacity:.85}
+        .software-card:hover{transform:translateY(-4px);border-color:rgba(0,229,255,.65);
+            box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 24px rgba(0,229,255,.30)}
+        .software-icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+            font-family:var(--font-hud);font-weight:900;font-size:19px;color:#071018;margin-bottom:13px;
+            background:linear-gradient(135deg,var(--neon-cyan),#7c4dff);color:#fff;
+            clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+            box-shadow:0 0 18px rgba(0,229,255,.4);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+        .software-card:nth-child(3n+2) .software-icon{background:linear-gradient(135deg,var(--neon-magenta),#ff7a00);box-shadow:0 0 18px rgba(255,46,166,.42)}
+        .software-card:nth-child(3n) .software-icon{background:linear-gradient(135deg,var(--accent-yellow),#ff7a00);color:#141000;box-shadow:0 0 18px rgba(255,180,0,.42)}
+        .software-name{font-family:var(--font-hud);font-weight:800;font-size:15px;color:#fff;line-height:1.25}
+        .software-level{display:inline-block;margin-top:8px;font-family:var(--font-code);font-size:10.5px;
+            letter-spacing:1.2px;text-transform:uppercase;color:var(--neon-cyan);
+            border:1px solid rgba(0,229,255,.35);background:rgba(0,229,255,.07);padding:3px 8px}
+        .software-level.basic{color:#ffd9f1;border-color:rgba(255,46,166,.45);background:rgba(255,46,166,.08)}
+        @media (max-width:640px){.software-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+            .software-card{padding:14px 12px 12px}.software-icon{width:44px;height:44px;font-size:16px}}
+
+    .zoom-icon i{display:none}.zoom-icon::before{content:"\25B6";font-size:12px;color:#fff}
+        .vault-card[data-cat="game"] .zoom-icon::before{content:"\2922"}
     </style>
 </head>
 
@@ -1173,15 +1356,15 @@
             <li><a href="#section-contact">05. Contact</a></li>
         </ul>
 
-        <a href="images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="cv-btn">
+        <a href="https://sheldor00.github.io/sourabh_sharma/images/ui/2k23.pdf" download="Sourabh_Sharma_CV" class="cv-btn">
             <i class="fa fa-download"></i> DOWNLOAD CV
         </a>
     </header>
 
     <!-- HERO STAGE: GEOMETRIC HUD RUNS UNTIL GAME TITLE VIDEO PLAYS IN BACKGROUND -->
     <section id="section-home" class="hero-stage" style="border-top: none; padding-top: 0;">
-        <video id="heroBgVideo" class="hero-bg-video" autoplay loop muted playsinline webkit-playsinline preload="auto">
-            <source src="images/videos/videoplayback-3.mp4" type="video/mp4">
+        <video id="heroBgVideo" class="hero-bg-video preview-video" loop muted playsinline webkit-playsinline preload="none" poster="assets/posters/hero.webp">
+            <source data-src="assets/previews/hero.mp4" type="video/mp4">
         </video>
 
         <canvas id="heroHudCanvas"></canvas>
@@ -1244,7 +1427,7 @@
             <div class="profile-exp-grid">
                 <div class="char-sheet">
                     <div class="char-photo">
-                        <img src="images/misc/2.jpg" alt="Sourabh Sharma">
+                        <img src="assets/profile.webp" alt="Sourabh Sharma" loading="lazy" decoding="async">
                         <div class="char-overlay">
                             <strong style="font-family: var(--font-hud); font-size: 16px; display: block;">SOURABH SHARMA</strong>
                             <span style="font-family: var(--font-code); font-size: 11px; color: var(--accent-yellow);">GAME VFX &amp; MOTION ARTIST</span>
@@ -1337,6 +1520,27 @@
                     </div>
                 </div>
             </div>
+            <!-- SOFTWARE ARSENAL -->
+            <div class="software-arsenal" aria-label="Software">
+                <div class="software-head">
+                    <div>
+                        <span class="sec-label">Loadout // Tools of the Trade</span>
+                        <h3>Software Arsenal</h3>
+                    </div>
+                    <p>Motion &bull; VFX &bull; Game Art</p>
+                </div>
+                <div class="software-grid">
+                    <div class="software-card"><div class="software-icon">Ae</div><div class="software-name">After Effects</div><span class="software-level">Core Tool</span></div>
+                    <div class="software-card"><div class="software-icon">Pr</div><div class="software-name">Premiere Pro</div><span class="software-level">Professional</span></div>
+                    <div class="software-card"><div class="software-icon">Ps</div><div class="software-name">Photoshop</div><span class="software-level">Professional</span></div>
+                    <div class="software-card"><div class="software-icon">Ai</div><div class="software-name">Illustrator</div><span class="software-level">Professional</span></div>
+                    <div class="software-card"><div class="software-icon">Bl</div><div class="software-name">Blender</div><span class="software-level">Working Knowledge</span></div>
+                    <div class="software-card"><div class="software-icon">Un</div><div class="software-name">Unity</div><span class="software-level">VR Experience</span></div>
+                    <div class="software-card"><div class="software-icon">Fl</div><div class="software-name">Adobe Flash / Animate</div><span class="software-level">2D Animation</span></div>
+                    <div class="software-card"><div class="software-icon">Sp</div><div class="software-name">Spine</div><span class="software-level basic">Basic</span></div>
+                    <div class="software-card"><div class="software-icon">Fi</div><div class="software-name">Figma</div><span class="software-level basic">Basic</span></div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1358,8 +1562,8 @@
             </div>
 
             <div class="vault-grid">
-                <div class="vault-card span-2" data-cat="video" onclick="openLightbox('video', 'images/videos/1123.mp4', 'VFX Sequence 1123')">
-                    <video src="images/videos/1123.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card span-2" data-cat="video" onclick="openLightbox('video', 'assets/full/vfx-1123.mp4', 'VFX Sequence 1123')">
+                    <video class="preview-video" data-src="assets/previews/vfx-1123.mp4" poster="assets/posters/vfx-1123.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Featured VFX &amp; Motion</span>
@@ -1369,8 +1573,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/monsters.mp4', 'Monsters — Game Animation & VFX')">
-                    <video src="images/videos/monsters.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/monsters.mp4', 'Monsters — Game Animation & VFX')">
+                    <video class="preview-video" data-src="assets/previews/monsters.mp4" poster="assets/posters/monsters.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Game VFX &amp; Animation</span>
@@ -1380,8 +1584,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/tower-of-might-new-update.mp4', 'Tower of Might — New Update')">
-                    <video src="images/videos/tower-of-might-new-update.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/tower-of-might.mp4', 'Tower of Might — New Update')">
+                    <video class="preview-video" data-src="assets/previews/tower-of-might.mp4" poster="assets/posters/tower-of-might.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Game Promo</span>
@@ -1391,8 +1595,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army.mp4', 'Army — Battle Animation')">
-                    <video src="images/videos/army.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/army.mp4', 'Army — Battle Animation')">
+                    <video class="preview-video" data-src="assets/previews/army.mp4" poster="assets/posters/army.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Game Animation</span>
@@ -1402,8 +1606,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/army%202.mp4', 'Army 2 — Combat Sequence')">
-                    <video src="images/videos/army%202.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/army-2.mp4', 'Army 2 — Combat Sequence')">
+                    <video class="preview-video" data-src="assets/previews/army-2.mp4" poster="assets/posters/army-2.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Game Animation</span>
@@ -1413,8 +1617,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/img-3.mp4', 'Visual Motion 03')">
-                    <video src="images/videos/img-3.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/visual-motion-03.mp4', 'Visual Motion 03')">
+                    <video class="preview-video" data-src="assets/previews/visual-motion-03.mp4" poster="assets/posters/visual-motion-03.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Motion Graphics</span>
@@ -1424,8 +1628,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/bandicam-2022-07-07-10-21-35-209.mp4', 'In-Game FX Demo')">
-                    <video src="images/videos/bandicam-2022-07-07-10-21-35-209.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/in-game-fx.mp4', 'In-Game FX Demo')">
+                    <video class="preview-video" data-src="assets/previews/in-game-fx.mp4" poster="assets/posters/in-game-fx.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Gameplay Capture</span>
@@ -1436,8 +1640,8 @@
                 </div>
 
                 <!-- Animated GIFs -->
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/Food%20Delivery%20App_x264.gif', 'Food Delivery App — Animated GIF')">
-                    <img src="images/videos/Food%20Delivery%20App_x264.gif" alt="Food Delivery App">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('video', 'assets/full/food-delivery-app.mp4', 'Food Delivery App — Animated GIF')">
+                    <video class="preview-video" data-src="assets/previews/food-delivery-app.mp4" poster="assets/posters/food-delivery-app.webp" loop muted playsinline preload="none" aria-label="Food Delivery App"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
@@ -1447,8 +1651,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/muscle%20mountain%20product%20launch.gif', 'Muscle Mountain Product Launch')">
-                    <img src="images/videos/muscle%20mountain%20product%20launch.gif" alt="Muscle Mountain Launch">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('video', 'assets/full/muscle-mountain.mp4', 'Muscle Mountain Product Launch')">
+                    <video class="preview-video" data-src="assets/previews/muscle-mountain.mp4" poster="assets/posters/muscle-mountain.webp" loop muted playsinline preload="none" aria-label="Muscle Mountain Launch"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
@@ -1458,8 +1662,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/videos/matress_ad.gif', 'Mattress Commercial GIF')">
-                    <img src="images/videos/matress_ad.gif" alt="Mattress Ad">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('video', 'assets/full/mattress-ad.mp4', 'Mattress Commercial GIF')">
+                    <video class="preview-video" data-src="assets/previews/mattress-ad.mp4" poster="assets/posters/mattress-ad.webp" loop muted playsinline preload="none" aria-label="Mattress Ad"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
@@ -1469,8 +1673,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Collage.gif', 'Collage Motion GIF')">
-                    <img src="images/ui/Collage.gif" alt="Collage Motion GIF">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('video', 'assets/full/collage.mp4', 'Collage Motion GIF')">
+                    <video class="preview-video" data-src="assets/previews/collage.mp4" poster="assets/posters/collage.webp" loop muted playsinline preload="none" aria-label="Collage Motion GIF"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
@@ -1480,8 +1684,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="gif" onclick="openLightbox('image', 'images/ui/Fire01.gif', 'Fire VFX Loop 01')">
-                    <img src="images/ui/Fire01.gif" alt="Fire VFX Loop 01">
+                <div class="vault-card" data-cat="gif" onclick="openLightbox('video', 'assets/full/fire.mp4', 'Fire VFX Loop 01')">
+                    <video class="preview-video" data-src="assets/previews/fire.mp4" poster="assets/posters/fire.webp" loop muted playsinline preload="none" aria-label="Fire VFX Loop 01"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Animated GIF</span>
@@ -1492,8 +1696,8 @@
                 </div>
 
                 <!-- Videos -->
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/rainanimate.mp4', 'Yellow Umbrella')">
-                    <video src="images/videos/rainanimate.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/yellow-umbrella.mp4', 'Yellow Umbrella')">
+                    <video class="preview-video" data-src="assets/previews/yellow-umbrella.mp4" poster="assets/posters/yellow-umbrella.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">2D Animation</span>
@@ -1503,8 +1707,8 @@
                     </div>
                 </div>
 
-                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'images/videos/video-1.mp4', 'Social Media Motion')">
-                    <video src="images/videos/video-1.mp4" muted playsinline preload="metadata"></video>
+                <div class="vault-card" data-cat="video" onclick="openLightbox('video', 'assets/full/social-media-motion.mp4', 'Social Media Motion')">
+                    <video class="preview-video" data-src="assets/previews/social-media-motion.mp4" poster="assets/posters/social-media-motion.webp" loop muted playsinline preload="none"></video>
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Social Motion</span>
@@ -1515,8 +1719,8 @@
                 </div>
 
                 <!-- Game UI & Art -->
-                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'images/ui/Santa-Delivers.jpg', 'Santa Delivers — Game Design')">
-                    <img src="images/ui/Santa-Delivers.jpg" alt="Santa Delivers">
+                <div class="vault-card" data-cat="game" onclick="openLightbox('image', 'assets/santa-delivers.webp', 'Santa Delivers — Game Design')">
+                    <img src="assets/santa-delivers.webp" alt="Santa Delivers" loading="lazy" decoding="async">
                     <div class="vault-meta">
                         <div>
                             <span class="vault-type">Game Art</span>
@@ -1540,8 +1744,8 @@
             </div>
 
             <div class="srv-grid">
-                <div class="srv-video" onclick="openLightbox('video', 'images/misc/video-left.mp4', 'Craft Reel')">
-                    <video id="serviceCraftVideo" src="images/misc/video-left.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto"></video>
+                <div class="srv-video" onclick="openLightbox('video', 'assets/full/craft-reel.mp4', 'Craft Reel')">
+                    <video id="serviceCraftVideo" class="preview-video" data-src="assets/previews/craft-reel.mp4" poster="assets/posters/craft-reel.webp" loop muted playsinline webkit-playsinline preload="none"></video>
                 </div>
 
                 <div class="srv-list">
@@ -1591,8 +1795,8 @@
 
             <div class="contact-grid">
                 <div class="contact-box">
-                    <div class="contact-vid" onclick="openLightbox('video', 'images/videos/contact.mp4', 'Contact Showreel')" style="cursor: pointer;">
-                        <video src="images/videos/contact.mp4" poster="images/videos/contact.gif" muted playsinline preload="metadata"></video>
+                    <div class="contact-vid" onclick="openLightbox('video', 'assets/full/contact-showreel.mp4', 'Contact Showreel')" style="cursor: pointer;">
+                        <video class="preview-video" data-src="assets/previews/contact-showreel.mp4" poster="assets/posters/contact-showreel.webp" loop muted playsinline preload="none"></video>
                     </div>
                     <div class="contact-info">
                         <div class="info-line">
@@ -1676,7 +1880,7 @@
 
             heroVideo.addEventListener('playing', syncVideoState);
             heroVideo.addEventListener('canplay', () => {
-                heroVideo.play().then(syncVideoState).catch(syncVideoState);
+                if(heroVideo.dataset.loaded){heroVideo.play().then(syncVideoState).catch(syncVideoState);}
             });
             heroVideo.addEventListener('pause', syncVideoState);
             heroVideo.addEventListener('error', () => {
@@ -1684,17 +1888,15 @@
                 heroStage.classList.remove('video-active');
             });
 
-            if (craftVideo) {
-                craftVideo.play().catch(() => {});
-            }
+            /* craft preview handled by IntersectionObserver controller */
 
-            heroVideo.play().then(syncVideoState).catch(syncVideoState);
+            if(heroVideo.dataset.loaded){heroVideo.play().then(syncVideoState).catch(syncVideoState);}
 
             function unlockVideoOnGesture() {
-                if (heroVideo.paused) {
+                if (heroVideo.paused && heroVideo.dataset.loaded) {
                     heroVideo.play().then(syncVideoState).catch(() => {});
                 }
-                if (craftVideo && craftVideo.paused) {
+                if (craftVideo && craftVideo.paused && craftVideo.dataset.loaded) {
                     craftVideo.play().catch(() => {});
                 }
             }
@@ -1919,6 +2121,31 @@
         });
     </script>
 
+
+    <script>
+    // Optimized previews: load+play (muted loop) only when visible, pause offscreen.
+    (function(){
+      const vids=document.querySelectorAll('video.preview-video');
+      function load(v){
+        if(v.dataset.loaded) return;
+        const src=v.dataset.src || (v.querySelector('source')||{}).dataset?.src;
+        if(src && !v.src){ v.src=src; }
+        v.dataset.loaded='1'; v.load();
+      }
+      if(!('IntersectionObserver' in window)){ vids.forEach(v=>{load(v);v.play().catch(()=>{});}); return; }
+      const io=new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+          const v=e.target;
+          if(e.isIntersecting){ load(v); v.play().catch(()=>{}); }
+          else if(!v.paused){ v.pause(); }
+        });
+      },{rootMargin:'200px 0px',threshold:0.15});
+      vids.forEach(v=>io.observe(v));
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden) vids.forEach(v=>{if(!v.paused)v.pause();});
+      });
+    })();
+    </script>
 </body>
 
 </html>
