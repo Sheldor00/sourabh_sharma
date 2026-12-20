@@ -33,7 +33,11 @@
   #stage {
     position: relative;
     width: min(520px, 100vw);
-    height: min(100dvh, 940px);
+    /* svh (not dvh): the stage must NOT resize when the phone browser
+       toolbar shows/hides — that resize cleared the canvas and flashed
+       a glitch frame through the whole game. svh stays put. */
+    height: min(100vh, 940px);
+    height: min(100svh, 940px);
     overflow: hidden;
     background: #150826;
     box-shadow: 0 24px 70px rgba(0,0,0,.55);
@@ -42,7 +46,7 @@
     -webkit-user-select: none;
   }
   @media (min-width: 560px) and (min-height: 700px) {
-    #stage { border-radius: 22px; height: min(96dvh, 920px); }
+    #stage { border-radius: 22px; height: min(96vh, 920px); height: min(96svh, 920px); }
   }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
@@ -2008,7 +2012,9 @@
   /* ================= Setup ================= */
   var stage = document.getElementById("stage");
   var canvas = document.getElementById("game");
-  var ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+  // No desynchronized:true — it tears/flickers on Samsung/Android Chrome
+  // and in-app webviews, which read as a glitch over the whole game.
+  var ctx = canvas.getContext("2d", { alpha: false });
 
   var W = 420;                 // logical width
   var viewH = 740;             // logical height (adapts to screen)
@@ -2081,23 +2087,24 @@
      particles. A struggling phone settles where it holds 60fps. */
   var PERF_START = (window.innerWidth <= 760 ||
     (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) ? 1 : 0;
-  var PERF = { tier: PERF_START, floor: PERF_START, ema: 16.7, cool: 0, good: 0, bad: 0 };
+  var PERF = { tier: PERF_START, floor: PERF_START, ema: 16.7, cool: 150, good: 0, bad: 0 }; // opening grace: first-paint/font jank is not lag
   var DPR_CAPS = [1.5, 1.2, 1.0, 0.85];
   var shadowOK = false; // set in resize(): desktop-only glow (see below)
   function perfTick(ms) {
     if (!(ms > 0) || ms > 100) return; // tab switch / first frame
     PERF.ema += (ms - PERF.ema) * 0.15;
-    // Three genuinely dropped frames in a row: step down NOW instead
-    // of waiting for the average to catch up — that wait was the lag
-    // the player felt at the start of every heavy effect.
+    // Step down only on SUSTAINED slowness (average under ~40fps, or a
+    // long run of dropped frames), then wait ~5s before judging again.
+    // The old hair trigger stepped down during every heavy effect and
+    // each step resized the canvas — repeated glitch pops mid-game.
     PERF.bad = ms > 30 ? PERF.bad + 1 : 0;
-    if (PERF.cool > 0) { PERF.cool--; return; }
-    if ((PERF.ema > 19.5 || PERF.bad >= 3) && PERF.tier < 3) {
-      PERF.tier++; PERF.cool = 45; PERF.good = 0; PERF.bad = 0; resize();
+    if (PERF.cool > 0) { PERF.cool--; PERF.bad = 0; return; }
+    if ((PERF.ema > 25 || PERF.bad >= 8) && PERF.tier < 3) {
+      PERF.tier++; PERF.cool = 300; PERF.good = 0; PERF.bad = 0; resize(true);
     } else if (PERF.ema < 12.8 && PERF.tier > PERF.floor) {
       // only high-refresh screens can prove headroom this way; never
       // climb above the starting tier, so quality can't oscillate
-      if (++PERF.good > 300) { PERF.tier--; PERF.cool = 240; PERF.good = 0; resize(); }
+      if (++PERF.good > 300) { PERF.tier--; PERF.cool = 300; PERF.good = 0; resize(true); }
     } else PERF.good = 0;
   }
   // shadowBlur is the single most expensive canvas op on mobile GPUs:
@@ -2114,18 +2121,26 @@
     ctx.shadowBlur = heavy ? 0 : Math.min(v, 10);
   }
 
-  function resize() {
+  function resize(inFrame) {
     shadowOK = window.innerWidth > 760 &&
       !(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     var r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     var dpr = Math.min(window.devicePixelRatio || 1, DPR_CAPS[PERF.tier]);
-    canvas.width = Math.round(r.width * dpr);
-    canvas.height = Math.round(r.height * dpr);
+    var pw = Math.round(r.width * dpr), ph = Math.round(r.height * dpr);
     var scale = r.width / W;
     viewH = r.height / scale;
     canvas._scale = scale * dpr;
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+      // Assigning the size cleared the canvas: repaint right now (the
+      // governor passes inFrame — its resize is already followed by
+      // this frame's draw) so a blank/glitch frame is never presented.
+      if (!inFrame && typeof player !== "undefined" && player) draw();
+    }
   }
-  window.addEventListener("resize", resize);
+  window.addEventListener("resize", function () { resize(false); });
   resize();
 
   /* ================= Helpers ================= */
@@ -10604,7 +10619,10 @@
 
     // camera only travels down
     var targetCam = player.y - playerScreenY();
-    if (targetCam > camY) camY += (targetCam - camY) * Math.min(1, dt * (plunging() ? 20 : 9));
+    if (targetCam > camY) {
+      camY += (targetCam - camY) * Math.min(1, dt * (plunging() ? 20 : 9));
+      if (targetCam - camY < 0.05) camY = targetCam;
+    }
     // CAMERA MOVEMENT: zoom IN on the hero while he stands, charges a
     // power/staff, or fights Emperor Kargon; zoom OUT while he
     // plunges or falls fast so the floors below stay readable. camX
@@ -10624,6 +10642,7 @@
       actionCamT -= dt;
       if (actionCamFoe && !actionCamFoe.dead) updateActionCamFocus();
       actionCamBlend += (1 - actionCamBlend) * Math.min(1, dt * 8);
+      if (actionCamBlend > 0.99) actionCamBlend = 1;
     } else {
       actionCamBlend += (0 - actionCamBlend) * Math.min(1, dt * 3.2);
       if (actionCamBlend < 0.01) { actionCamBlend = 0; actionCamFoe = null; actionCamFloor = null; }
@@ -10631,8 +10650,10 @@
     if (actionCamBlend > 0 && !reducedMotion && !plunging() && player.chargeT < 0)
       zoomTarget = Math.max(zoomTarget, (1 + (actionCamZoom - 1) * actionCamBlend) * VIEW_ZOOM);
     camZoom += (zoomTarget - camZoom) * Math.min(1, dt * (actionCamT > 0 ? 7.5 : 2.7));
+    if (Math.abs(zoomTarget - camZoom) < 0.0012) camZoom = zoomTarget;
     var camXTarget = reducedMotion ? 0 : clamp((player.x - W / 2) * 0.09, -13, 13);
     camX += (camXTarget - camX) * Math.min(1, dt * 3.2);
+    if (Math.abs(camXTarget - camX) < 0.05) camX = camXTarget;
 
     if (!fireEnabled()) {
       // FREE THROW mode: fire chase off — keep the fire line far
@@ -19698,7 +19719,7 @@
     requestAnimationFrame(frame);
     if (!lastTs) lastTs = ts;
     var rawMs = ts - lastTs;
-    var dt = Math.min(rawMs / 1000, 0.05);
+    var dt = Math.min(rawMs / 1000, 0.0334); // hitch cap: no world-teleport judder
     lastRawDt = dt;
     lastTs = ts;
     // Dramatic slow-motion (mini boss / Emperor death, power-up,
